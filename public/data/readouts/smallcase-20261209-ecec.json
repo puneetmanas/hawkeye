@@ -1,0 +1,621 @@
+{
+ "id": "smallcase-20261209-ecec",
+ "sample": false,
+ "generatedAt": "2026-12-11T18:01:39.496Z",
+ "window": {
+  "label": "11 Nov 2026 to 11 Dec 2026",
+  "days": 30,
+  "postsDays": 90
+ },
+ "company": {
+  "name": "smallcase",
+  "website": "https://smallcase.com",
+  "domain": "smallcase.com",
+  "industry": "Fintech",
+  "focus": "Model portfolios, mutual funds, and stocks",
+  "hq": "Bengaluru, India",
+  "employees": "201–500",
+  "founded": 2015,
+  "linkedinUrl": "https://www.linkedin.com/company/smallcase"
+ },
+ "summary": {
+  "stats": [
+   {
+    "label": "Employees",
+    "value": "201–500"
+   },
+   {
+    "label": "Open roles found",
+    "value": "8"
+   },
+   {
+    "label": "Customer rating",
+    "value": "4.6",
+    "unit": "/ 5"
+   },
+   {
+    "label": "Positive mood",
+    "value": "15",
+    "unit": "%"
+   }
+  ],
+  "takeaways": [
+   {
+    "tone": "pos",
+    "text": "App Store and Google Play users rate smallcase 4.6 out of 5 across 145,850 ratings."
+   },
+   {
+    "tone": "neu",
+    "text": "At least 8 roles are open across product and design, customer support, and risk and compliance."
+   },
+   {
+    "tone": "neg",
+    "text": "App performance and hidden charges are each cited as a negative point in 13 reviews."
+   }
+  ]
+ },
+ "people": {
+  "facts": [
+   {
+    "label": "Employees",
+    "value": "201–500"
+   },
+   {
+    "label": "Headquarters",
+    "value": "Bengaluru"
+   },
+   {
+    "label": "LinkedIn followers",
+    "value": "182,176"
+   },
+   {
+    "label": "Industry",
+    "value": "Financial Services"
+   }
+  ],
+  "linkedinUrl": "https://www.linkedin.com/company/smallcase",
+  "companyPosts": {
+   "total": 10,
+   "days": 90,
+   "perMonth": 3,
+   "capped": true,
+   "spanDays": 42,
+   "medianReactions": 7,
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    1,
+    2,
+    1
+   ],
+   "weekLabels": [
+    "12 Sept",
+    "",
+    "",
+    "",
+    "10 Oct",
+    "",
+    "",
+    "",
+    "7 Nov",
+    "",
+    "",
+    "",
+    "5 Dec"
+   ],
+   "topics": [
+    {
+     "label": "Market updates",
+     "count": 5
+    },
+    {
+     "label": "Investment insights",
+     "count": 2
+    },
+    {
+     "label": "Industry news",
+     "count": 2
+    },
+    {
+     "label": "Brand promotion",
+     "count": 1
+    }
+   ]
+  },
+  "leaders": [
+   {
+    "initials": "VK",
+    "name": "Vasanth Kamath",
+    "title": "Founder",
+    "lastPosted": "Not in the last 3 months",
+    "summary": "",
+    "profile": "https://www.linkedin.com/in/vasanthskamath",
+    "postUrl": ""
+   },
+   {
+    "initials": "RG",
+    "name": "Rohan Gupta",
+    "title": "Founder",
+    "lastPosted": "Not in the last 3 months",
+    "summary": "",
+    "profile": "https://www.linkedin.com/in/rohan-gupta-39442018",
+    "postUrl": ""
+   },
+   {
+    "initials": "SA",
+    "name": "Satvik Arora",
+    "title": "Director",
+    "lastPosted": "5 weeks ago",
+    "summary": "Discuss recent geopolitical shifts, introduce a portfolio manager on the platform, and explore strategies for building a diversified global investment portfolio.",
+    "profile": "https://www.linkedin.com/in/satvik-arora",
+    "postUrl": "https://www.linkedin.com/posts/satvik-arora_8-months-into-the-iran-war-and-the-fastest-activity-7523675639464325120-G04B"
+   }
+  ]
+ },
+ "hiring": {
+  "total": 8,
+  "complete": false,
+  "days": 30,
+  "pace": "Unknown",
+  "largestTeam": "Product",
+  "note": "Product and design has the most openings, 2 of 8. These are the roles found on job sites, so the company may have more, and hiring pace cannot be judged from a partial count.",
+  "functions": [
+   {
+    "label": "Product and design",
+    "count": 2
+   },
+   {
+    "label": "Customer support",
+    "count": 2
+   },
+   {
+    "label": "Risk and compliance",
+    "count": 1
+   },
+   {
+    "label": "Finance and legal",
+    "count": 1
+   },
+   {
+    "label": "Marketing",
+    "count": 1
+   },
+   {
+    "label": "Sales and partnerships",
+    "count": 1
+   }
+  ],
+  "seniority": [
+   {
+    "label": "Senior",
+    "count": 6
+   },
+   {
+    "label": "Mid level",
+    "count": 2
+   }
+  ],
+  "locations": [
+   {
+    "label": "Bengaluru",
+    "count": 7
+   },
+   {
+    "label": "Greater Bengaluru Area",
+    "count": 1
+   }
+  ],
+  "sources": [
+   {
+    "label": "LinkedIn",
+    "count": 8
+   }
+  ],
+  "reading": "",
+  "recent": [
+   {
+    "title": "Product Manager - Partner Platforms",
+    "meta": "Product and design, Bengaluru, Karnataka, India",
+    "posted": "4 days ago",
+    "source": "LinkedIn",
+    "url": "https://in.linkedin.com/jobs/view/product-manager-partner-platforms-at-smallcase-4499251409"
+   },
+   {
+    "title": "Senior Customer Support Associate",
+    "meta": "Customer support, Bengaluru, Karnataka, India",
+    "posted": "4 days ago",
+    "source": "LinkedIn",
+    "url": "https://in.linkedin.com/jobs/view/senior-customer-support-associate-at-smallcase-4498073646"
+   },
+   {
+    "title": "Senior Brand Designer",
+    "meta": "Product and design, Bengaluru, Karnataka, India",
+    "posted": "8 days ago",
+    "source": "LinkedIn",
+    "url": "https://in.linkedin.com/jobs/view/senior-brand-designer-at-smallcase-4497305914"
+   },
+   {
+    "title": "Director/Senior Director - Finance",
+    "meta": "Finance and legal, Bengaluru, Karnataka, India",
+    "posted": "8 days ago",
+    "source": "LinkedIn",
+    "url": "https://in.linkedin.com/jobs/view/director-senior-director-finance-at-smallcase-4498223405"
+   },
+   {
+    "title": "Associate - Content Marketing",
+    "meta": "Marketing, Bengaluru, Karnataka, India",
+    "posted": "11 days ago",
+    "source": "LinkedIn",
+    "url": "https://in.linkedin.com/jobs/view/associate-content-marketing-at-smallcase-4496503014"
+   }
+  ]
+ },
+ "reviews": {
+  "rating": "4.6",
+  "total": 145850,
+  "url": "https://www.trustpilot.com/review/smallcase.com",
+  "sources": [
+   {
+    "name": "Trustpilot",
+    "app": "",
+    "rating": "3.5",
+    "total": 2,
+    "url": "https://www.trustpilot.com/review/smallcase.com"
+   },
+   {
+    "name": "App Store",
+    "app": "smallcase - Save & Invest",
+    "rating": "4.8",
+    "total": 31848,
+    "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
+   },
+   {
+    "name": "Google Play",
+    "app": "smallcase - Save & Invest",
+    "rating": "4.5",
+    "total": 114000,
+    "url": "https://play.google.com/store/apps/details?id=com.smallcase.android"
+   }
+  ],
+  "distribution": null,
+  "distributionSource": "",
+  "positive": {
+   "sample": 21,
+   "themes": [
+    {
+     "label": "Ease of use",
+     "count": 12
+    },
+    {
+     "label": "Investment options",
+     "count": 4
+    },
+    {
+     "label": "Portfolio tools",
+     "count": 4
+    },
+    {
+     "label": "Customer support",
+     "count": 1
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Very easy to navigate app. Real customer service that listened and addressed my issues",
+     "meta": "5 stars, App Store, 6 weeks ago",
+     "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
+    },
+    {
+     "text": "I really like the networth section. I hope you could fetch bond data as well.",
+     "meta": "5 stars, App Store, 3 months ago",
+     "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
+    }
+   ],
+   "replied": 5,
+   "fetched": 6
+  },
+  "negative": {
+   "sample": 30,
+   "themes": [
+    {
+     "label": "App performance",
+     "count": 13
+    },
+    {
+     "label": "Hidden charges",
+     "count": 13
+    },
+    {
+     "label": "Customer support",
+     "count": 3
+    },
+    {
+     "label": "Broker syncing",
+     "count": 1
+    }
+   ],
+   "quotes": [
+    {
+     "text": "After recent Diwali update app stopped opening rebalance page.",
+     "meta": "1 star, App Store, 6 weeks ago",
+     "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
+    },
+    {
+     "text": "All top performing plans and advisors make you losses. Better use your own research in investing realised after investing month on month as per suggestions and rebalancing as per windmills brokers. Beware !!!",
+     "meta": "1 star, App Store, 2 months ago",
+     "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
+    }
+   ],
+   "replied": 15,
+   "fetched": 15
+  },
+  "replies": [
+   {
+    "label": "Positive reviews answered",
+    "value": "5 of latest 6"
+   },
+   {
+    "label": "Negative reviews answered",
+    "value": "15 of latest 15"
+   }
+  ]
+ },
+ "conversations": {
+  "capped": false,
+  "relevant": 55,
+  "weekly": [
+   {
+    "label": "11–17 Nov",
+    "count": 10
+   },
+   {
+    "label": "18–24 Nov",
+    "count": 7
+   },
+   {
+    "label": "25 Nov–1 Dec",
+    "count": 13
+   },
+   {
+    "label": "2–11 Dec",
+    "count": 25
+   }
+  ],
+  "trend": "Mentions grew 2.2 times in the last two weeks.",
+  "mood": {
+   "positive": 8,
+   "neutral": 42,
+   "negative": 5
+  },
+  "themes": [
+   {
+    "label": "Portfolio performance",
+    "tone": "pos",
+    "count": 10,
+    "share": "60% positive",
+    "quote": "🔥Our Focused Alpha Smallcase comprising of well-researched, high-conviction, and carefully-tracked stocks has hit another ATH 🥇Outperformance clearly visible 📈Portfolio is up 42.08% in 8 months vs. 27.34% for Smallcap Index 🔗…",
+    "where": "X, 7 days ago",
+    "url": "https://x.com/MrTalkStock/status/2128704550387523934"
+   },
+   {
+    "label": "Investment strategy",
+    "tone": "neu",
+    "count": 37,
+    "share": "97% neutral",
+    "quote": "Now all smallcase pms and ra start giving buy calls on ai proxies",
+    "where": "X, 3 weeks ago",
+    "url": "https://x.com/SureshKBN/status/2124867963279094134"
+   },
+   {
+    "label": "Platform technical issues",
+    "tone": "neu",
+    "count": 5,
+    "share": "60% neutral",
+    "quote": "Smallcase bahut jald LIVE karne wale hain Keep patience.",
+    "where": "X, 3 weeks ago",
+    "url": "https://x.com/Rishikesh_ADX/status/2123691445118963898"
+   },
+   {
+    "label": "High transaction costs",
+    "tone": "neg",
+    "count": 2,
+    "share": "100% negative",
+    "quote": "After staying invested in @WeekendInvestng portfolios for 4-5 years via @smallcaseHQ , It mostly felt like a scam and underperformed the index. Heavy rebalances, upwards of 1L paid every year in duties/charges for 🥜 returns.",
+    "where": "X, 5 weeks ago",
+    "url": "https://x.com/alphayush/status/2119641086612443498"
+   }
+  ],
+  "where": [
+   {
+    "label": "X, posts",
+    "count": 38
+   },
+   {
+    "label": "X, replies",
+    "count": 7
+   },
+   {
+    "label": "r/FinancialAdviceIndia",
+    "count": 2
+   },
+   {
+    "label": "r/StockMarketIndia",
+    "count": 1
+   },
+   {
+    "label": "r/IndianStocks",
+    "count": 1
+   }
+  ]
+ },
+ "keywords": {
+  "posts": 99,
+  "canCompare": false,
+  "scope": "stock market investing and portfolio management discussions",
+  "places": [
+   {
+    "label": "X, posts",
+    "count": 50
+   },
+   {
+    "label": "r/DalalStreetTalks",
+    "count": 14
+   },
+   {
+    "label": "r/personalfinance",
+    "count": 13
+   },
+   {
+    "label": "r/StockMarketIndia",
+    "count": 13
+   },
+   {
+    "label": "r/IndiaInvestments",
+    "count": 9
+   }
+  ],
+  "top": [
+   {
+    "label": "Warren Buffett",
+    "count": 9
+   },
+   {
+    "label": "US stocks",
+    "count": 6
+   },
+   {
+    "label": "Berkshire Hathaway",
+    "count": 2
+   },
+   {
+    "label": "QQQ",
+    "count": 2
+   }
+  ],
+  "rising": [],
+  "traction": [
+   {
+    "label": "US stocks",
+    "value": "7.1K",
+    "posts": 6
+   },
+   {
+    "label": "Warren Buffett",
+    "value": "4.8K",
+    "posts": 9
+   }
+  ],
+  "topics": [
+   {
+    "label": "Investing legend legacy",
+    "description": "Community members mourn the passing of legendary investor warren buffett and reflect on his foundational lessons for long term wealth building",
+    "url": "https://x.com/Forbes/status/2127945190199742577",
+    "where": "X, posts"
+   },
+   {
+    "label": "Extended trading hours",
+    "description": "Discussions focus on major market structure updates as us stocks prepare to trade twenty three hours a day across five days a week",
+    "url": "https://x.com/insiderwave/status/2126737812321956061",
+    "where": "X, posts"
+   },
+   {
+    "label": "Artificial intelligence impact",
+    "description": "Traders debate the shifting valuations and sector rotation dynamics affecting technology and artificial intelligence related assets",
+    "url": "https://x.com/PolymarketMoney/status/2130046943170896075",
+    "where": "X, posts"
+   }
+  ]
+ },
+ "news": [
+  {
+   "type": "Regulation",
+   "publisher": "ET Government",
+   "date": "10 Dec 2026",
+   "headline": "SEBI ends silent vetoes in REITs and InvITs: Voting rules shift, retail investors face higher stakes",
+   "why": "New voting rules increase retail investor risks in REITs and InvITs, impacting thematic portfolio offerings.",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPQTl3aEZSN3JZZml2Zzc3UHJlckFfTWJCNTVzOE1xNW53cXhuSDRCaXhOUTBYRmxTWHQyN2RaY29kdGZJckZUSnlVX3RzeHRjdjFkZ2ttLU5uWXFQNS1XMVBlOXhLdThPN1MxQ2N5TzlybndZdzlKZU9ldWgxVUJfSjdPanJldnZpa2s5STU1SnpGWnNqVzEyZjdiMmNDWEVTbGFEV2JKZl9YbFMtQmxnWDEzSndydW9ZLUNMdnVqNl9yTEJWajhyTUZHTGRiNjl0QnBHTTNoRXhRaURydkVDSURjZldqdlJoaUpJVjE1VjlHYVHSAfgBQVVfeXFMTUpzVFhkMTdNRkpLd050VHVtalFpOEF0bDgwWEo0RGx5dTF2VzhRZW0yZWhORG1wNUJPWmJiYkZmWVdkM0UxX2stdjdvdUo0RUdlZkRLeDFXWFl3RWJGeTRvdVd5Tk44eDZrSmhfbmU3Zmt3dTl5UGR3SGhVMEpmOU43UDBVUkx2ZGlKdWIxcm8wRmZRaDg0R0dtT01RNlVSSUNxSTlFQnpLdGdSamZsOG9Yd1o0TTlPeVRueDYzMUtGcGtESWQ3Uzc2Tk1FbVp5bUNFX095QlEySmxyczhSTEp3c3hGX3lzUDl3SFR0N1dfSGUzblZuVm4?oc=5"
+  },
+  {
+   "type": "Industry",
+   "publisher": "Trade Brains",
+   "date": "4 Dec 2026",
+   "headline": "5 Commodity Mutual Funds to Watch in 2026: Check 1-Year, 3-Year and 5-Year Returns",
+   "why": "Performance tracking of commodity funds helps platforms guide users on asset allocation and diversification strategies.",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQXRNSmJPYWlUOXBLc2lzS2Y2UEh1X2U1Vl9nMUtxNmtWbTh5dGhNaU95VkhTbnB4VnI1VjM2bU5sOTlWc3E2TXhGZFdIOFZlUXBoWnZ0dHdJV0hqbXlyeG44Y1EzMWlyQlB3OVVkbHhieV9DMDFra3JEUXhER20yVVB1SFlZd0dxZFhrMjZ3OEIyOWR0NjQ5akZXQW5kemoyb0MyMUJvNG4tOERyWHpaaUhMYnJUYlpLRXc?oc=5"
+  },
+  {
+   "type": "Industry",
+   "publisher": "The Economic Times",
+   "date": "4 Dec 2026",
+   "headline": "ETMarkets Smart Talk | Autos, power and consumer durables look attractive as earnings outpace stock prices",
+   "why": "Strong earnings in key sectors guide model portfolio curation toward attractive equity segments.",
+   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPVFlMVGRCQWZQN292elBfcTBKMW00ZFktYThwaDdHMHB2VjktYkdZU281ckMyQm4wb3R4OGdLeXhlTXNQV1ZoS2dXUDIxaHJtX183OE52ZUR4Z0FIU0Z5bUgtZ3NZYnF6QVpxamZoOTZJMzBlaFhHOU5kMExfZ1lYbXNkUTZwaVh3MWtBSVVDUjNqMW9NdlhBSGFRbERkeDhfNHY2V2tfcDVaamZkMzVvLThCRWxFb1NGcVJuVHdYU1hpSEotUWJDY2R2MklVbWNieXJjU005ZGFadWJEN1ZsX1RtS2k5eXZnanlUMHM1WXZ4TXlWcUs5bjkwN0FZZmU0OENKd3JVS1JXRUl0d0toRHdUbVQzTVXSAZwCQVVfeXFMUEdZRS1ZWWFnVUpGUFhkMWJYcXNkVUFEU19uNkNTMkVrVFIwN2lDS1NsWnlMQm9JSnV1SU9LMWFtaTZUYWJkVWs3eUxPVzJnRjNMazhMUFFXWFJuNFZ3dVYtX0tETHlkSkJhRkxycExUSFlGNUhSR1FrQ3FzWnhjeGtmdXZRY2lzZUtnaW4yN1hiMmFkeDFvTmxtZVpkanlfVVhHNlFQRWxTMFBpWHNrZWxGN1AtQ29ZM3Bya0swZkVvdDhwSVFLRkRXN3hyQTFsQThLZkV2ZTJLQ1d2VDJKOFNJazEwS2FMdThrd3VKV1B6MHVOR3ljWkFvaFladElZRl9rd3FkUWZ5NVlya1JKdm9wY01QYk1GUXc4ZWU?oc=5"
+  },
+  {
+   "type": "Regulation",
+   "publisher": "MediaNama",
+   "date": "24 Nov 2026",
+   "headline": "SEBI warns of fake trading apps in WhatsApp investment scams",
+   "why": "Regulatory warnings against scams protect retail investors, reinforcing the security of legitimate wealth platforms.",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPazFjSFZLaWs3UkZBUU5aREotd2lmaEVxNmR5aGVnSnp0eVRGME9icl9pdGZXMTFhSDJyNUpsNTNnNl9HZjlXS29wLWtJWGpKTzBRRFJibWFXV1FucnlxUGl2YWVySTRtTEpCQVNSR21oN1piRTdXR1NhblpKLUlBYWE5Tk4?oc=5"
+  },
+  {
+   "type": "Industry",
+   "publisher": "Trade Brains",
+   "date": "20 Nov 2026",
+   "headline": "Kotak, Invesco India and SBI Contra Funds Deliver Up to 17.6% CAGR: See How ₹10 Lakh Grows to Over ₹50 Lakh in 10 Years",
+   "why": "Long term mutual fund returns highlight wealth creation trends, influencing investor trust in structured baskets.",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcE45UUtERG5GeF9VbzQ1c09lb2JwZnVRakVJZmR6SkU5ZGpIMG1ZNDBxMnZ6cWM2STJ3STAxbmUwcUlFNzBXVG83X3FybWNaaF9hUkJSaFp0NlBNQzRQdHEyQk5MbGZUM2o3dV9IMHhlcGVyX2JCUE5ONkpNR0ZKN3FQMlRVX0FiZ1k3S2R3OXBMX1NfZjlFUjdyMDRaWFEwZUJUM2Q5QkFmT3pIN3lpVTZkYmMxSHNYWnMzbU9EZE5MVjBuVU1JMm9wekZ6QWxwd3BzWXFDRTZkbF9IZ2NQLXg4bGdndw?oc=5"
+  }
+ ],
+ "coverage": [
+  {
+   "section": "Company and people",
+   "basis": "LinkedIn company page, and the latest posts of 3 leaders: founders, plus the senior people who post most recently",
+   "period": "Last 90 days"
+  },
+  {
+   "section": "Hiring",
+   "basis": "8 roles found in job listings on LinkedIn and Wellfound",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "Customer reviews",
+   "basis": "Trustpilot, App Store and Google Play: ratings from 145,850 reviews, plus the newest positive and negative reviews from each",
+   "period": "Newest reviews"
+  },
+  {
+   "section": "Social sentiment",
+   "basis": "55 relevant posts about the company on Reddit and X, from 85 found",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "Trending keywords",
+   "basis": "99 trending posts in r/DalalStreetTalks, r/personalfinance, r/StockMarketIndia, r/IndiaInvestments and top posts on X about the company's market",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "News",
+   "basis": "Published news coverage of the company and its sector, linked to each original article",
+   "period": "Last 30 days"
+  }
+ ],
+ "verification": {
+  "removed": {
+   "people": 0,
+   "apps": 0,
+   "reviewSites": 0,
+   "roles": 0
+  },
+  "checked": 11,
+  "failed": false
+ }
+}

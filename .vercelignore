@@ -1,0 +1,7 @@
+/.env
+/.env.*
+/data
+/server.js
+/start.bat
+*.log
+/README.md

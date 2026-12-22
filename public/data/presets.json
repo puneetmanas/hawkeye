@@ -1,0 +1,23 @@
+[
+  {
+    "id": "brex-20261210-3358",
+    "name": "Brex",
+    "industry": "Fintech",
+    "summary": "Corporate cards and spend management, San Francisco",
+    "sample": false
+  },
+  {
+    "id": "firecrawl-20261209-98a3",
+    "name": "Firecrawl",
+    "industry": "Developer tools",
+    "summary": "Web scraping and search for AI agents, San Francisco",
+    "sample": false
+  },
+  {
+    "id": "smallcase-20261209-ecec",
+    "name": "smallcase",
+    "industry": "Fintech",
+    "summary": "Model portfolios for stock and ETF investing, Bengaluru",
+    "sample": false
+  }
+]

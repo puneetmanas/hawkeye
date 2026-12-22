@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawkeye: outside-in company intelligence</title>
+<meta name="description" content="Hawkeye connects the signals scattered across the internet to give you a sharper read on any business. One company. One consolidated readout.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hawkeye">
+<meta property="og:url" content="https://gethawkeye.vercel.app/">
+<meta property="og:title" content="Hawkeye: outside-in company intelligence">
+<meta property="og:description" content="One company. One consolidated readout: leaders, hiring, customer reviews, social sentiment, trending keywords and news, from publicly available sources.">
+<meta property="og:image" content="https://gethawkeye.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hawkeye. Every company has a public story. Not all of it is on its website.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="nav-wrap nav-wrap--sticky" id="nav">
+  <header class="nav">
+    <a class="brand" href="index.html"><span data-logo></span>Hawkeye</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#covers">What you get</a>
+      <a href="#samples">Sample readouts</a>
+    </nav>
+    <a class="btn btn--primary" href="#lookup" data-to-lookup>Get a readout</a>
+  </header>
+</div>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="sky" id="sky" aria-hidden="true">
+      <div class="sky__stars"></div>
+      <div class="sky__arc"></div>
+    </div>
+
+    <div class="hero__inner container">
+      <p class="eyebrow eyebrow--pill" data-enter style="--i:0">Outside-in company intelligence</p>
+      <h1 id="hero-title" data-enter style="--i:1"><span class="h1-line">Every company has a public story.</span> <span class="h1-line">Not all of it is on its website.</span></h1>
+      <p class="hero__lead" data-enter style="--i:2">Hawkeye connects the signals scattered across the internet <br class="br-wide">to give you a sharper read on any business.</p>
+      <form class="lookup" id="lookup" novalidate data-enter style="--i:3">
+        <p class="hero__sub">One company. One consolidated readout.</p>
+        <label for="site" class="sr-only">Company website</label>
+        <div class="lookup__bar">
+          <input id="site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="company.com" aria-describedby="site-error">
+          <button class="btn btn--primary btn--lg" type="submit">Get readout</button>
+        </div>
+        <p class="lookup__error" id="site-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="showcase container" aria-label="Preview of a sample readout for Kitepay, a fictional company">
+    <figure class="preview" id="preview">
+      <div class="preview__head">
+        <div>
+          <p class="preview__name">Kitepay</p>
+          <p class="preview__meta">Fintech, Bengaluru</p>
+        </div>
+        <span class="tag tag--accent">Sample readout</span>
+      </div>
+      <dl class="stats stats--boxed">
+        <div><dt class="stat__label">Employees</dt><dd class="stat__value">201–500</dd></div>
+        <div><dt class="stat__label">Open roles</dt><dd class="stat__value" data-count="18">18</dd></div>
+        <div><dt class="stat__label">Customer rating</dt><dd class="stat__value"><span data-count="3.8" data-decimals="1">3.8</span> <span class="unit">/ 5</span></dd></div>
+        <div><dt class="stat__label">Positive mood</dt><dd class="stat__value"><span data-count="46">46</span><span class="unit">%</span></dd></div>
+      </dl>
+      <div class="preview__split">
+        <div>
+          <h3>What customers like</h3>
+          <ul class="bars" aria-label="Top themes in the 20 newest positive reviews">
+            <li class="bar"><span class="bar__label">Fast onboarding</span><span class="bar__track" aria-hidden="true"><span class="bar__fill bar__fill--pos" style="width:88.9%;--i:0"></span></span><span class="bar__value">8</span></li>
+            <li class="bar"><span class="bar__label">Low fees</span><span class="bar__track" aria-hidden="true"><span class="bar__fill bar__fill--pos" style="width:66.7%;--i:1"></span></span><span class="bar__value">6</span></li>
+            <li class="bar"><span class="bar__label">Helpful account team</span><span class="bar__track" aria-hidden="true"><span class="bar__fill bar__fill--pos" style="width:44.4%;--i:2"></span></span><span class="bar__value">4</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>What customers dislike</h3>
+          <ul class="bars" aria-label="Top themes in the 20 newest negative reviews">
+            <li class="bar"><span class="bar__label">Settlement delays</span><span class="bar__track" aria-hidden="true"><span class="bar__fill bar__fill--neg" style="width:100%;--i:3"></span></span><span class="bar__value">9</span></li>
+            <li class="bar"><span class="bar__label">Slow support replies</span><span class="bar__track" aria-hidden="true"><span class="bar__fill bar__fill--neg" style="width:66.7%;--i:4"></span></span><span class="bar__value">6</span></li>
+            <li class="bar"><span class="bar__label">Unclear loan terms</span><span class="bar__track" aria-hidden="true"><span class="bar__fill bar__fill--neg" style="width:33.3%;--i:5"></span></span><span class="bar__value">3</span></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="section container" id="how" aria-labelledby="how-title">
+    <div class="section__head section__head--center">
+      <h2 id="how-title">From scattered signals to a sharper picture.</h2>
+      <p>The interesting information about a company rarely lives in one place. Here’s how Hawkeye brings it together.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step" data-reveal style="--i:0">
+        <span class="step__num">01</span>
+        <h3>Start with a company</h3>
+        <p>Drop in a website. Yours, a competitor’s, a potential partner’s or a prospective employer’s — any company with an online public presence.</p>
+      </li>
+      <li class="step" data-reveal style="--i:1">
+        <span class="step__num">02</span>
+        <h3>Set the context</h3>
+        <p>Confirm the company and its industry. Hawkeye uses that context to keep the research focused and avoid chasing the wrong signals.</p>
+      </li>
+      <li class="step" data-reveal style="--i:2">
+        <span class="step__num">03</span>
+        <h3>Connect the dots</h3>
+        <p>Get a consolidated readout of company signals, customer patterns and industry trends. Explore the underlying sources behind each finding.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section container" id="covers" aria-labelledby="covers-title">
+    <div class="section__head section__head--center">
+      <h2 id="covers-title">One readout. Six lenses. Less guesswork.</h2>
+      <p>A company’s website is its own narrative. The interesting part is what emerges when you look elsewhere.</p>
+    </div>
+    <ul class="covers">
+      <li class="cover spot"><span class="cover__icon" data-icon="company"></span><h3>Company and people</h3><p>Size, location, leaders and what they post about.</p></li>
+      <li class="cover spot"><span class="cover__icon" data-icon="hiring"></span><h3>Hiring</h3><p>Open roles by team, seniority and location, and what they suggest.</p></li>
+      <li class="cover spot"><span class="cover__icon" data-icon="reviews"></span><h3>Customer reviews</h3><p>What customers like and dislike, and the themes behind the rating.</p></li>
+      <li class="cover spot"><span class="cover__icon" data-icon="conversations"></span><h3>Social sentiment</h3><p>What people say about the company on Reddit and X: volume, mood and the main themes.</p></li>
+      <li class="cover spot"><span class="cover__icon" data-icon="keywords"></span><h3>Trending keywords</h3><p>What communities around the company talk about, and which terms draw the most engagement.</p></li>
+      <li class="cover spot"><span class="cover__icon" data-icon="news"></span><h3>News</h3><p>Recent regulatory and industry news, with why each item matters.</p></li>
+    </ul>
+    <div class="promises spot">
+      <div class="promise">
+        <span class="cover__icon" data-icon="radar"></span>
+        <div><h3>Beyond AI search</h3><p>Built from public sources that are hard for AI search to reach, then collected and analysed in a single run.</p></div>
+      </div>
+      <div class="promise">
+        <span class="cover__icon" data-icon="gaps"></span>
+        <div><h3>Honest about gaps</h3><p>When there is too little data for a figure, the readout says so instead of guessing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="samples" aria-labelledby="samples-title">
+    <div class="section__head section__head--center">
+      <h2 id="samples-title">Explore sample readouts</h2>
+    </div>
+    <div class="samples" id="sample-list"></div>
+  </section>
+
+  <section class="section container" aria-labelledby="cta-title">
+    <div class="cta">
+      <h2 id="cta-title"><span>The information is already out there.</span> <span>Hawkeye brings it together.</span></h2>
+      <p>Know what is already being said before you explore an idea, <br class="br-wide">research a competitor or approach a partner.</p>
+      <a class="btn btn--primary btn--lg" href="#lookup" data-to-lookup>Get a readout <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <p>Hawkeye is a personal project, built from publicly available information.</p>
+      <p class="made">Made with <span role="img" aria-label="brains">🧠</span> and <img src="assets/claude-code.png" alt="Claude Code" width="20" height="20"> by <a href="https://www.linkedin.com/in/puneetmanas2002" target="_blank" rel="noopener noreferrer">Puneet Manas</a></p>
+    </div>
+    <div class="footer__col footer__col--right">
+      <p>For informational purposes only, not a substitute for due diligence.</p>
+      <p>Not affiliated with or endorsed by the third-party sources referenced in the readouts.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

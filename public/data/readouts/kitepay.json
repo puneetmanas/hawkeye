@@ -1,0 +1,567 @@
+{
+  "id": "kitepay",
+  "sample": true,
+  "generatedAt": "2026-12-09T14:20:00+05:30",
+  "window": {
+    "label": "9 Nov to 8 Dec 2026",
+    "days": 30,
+    "postsDays": 90
+  },
+  "company": {
+    "name": "Kitepay",
+    "website": "https://kitepay.example",
+    "domain": "kitepay.example",
+    "industry": "Fintech",
+    "focus": "Payments and small-business lending",
+    "hq": "Bengaluru, India",
+    "employees": "201–500",
+    "founded": 2019,
+    "followers": 48200
+  },
+  "summary": {
+    "stats": [
+      {
+        "label": "Employees",
+        "value": "201–500"
+      },
+      {
+        "label": "Open roles",
+        "value": "18"
+      },
+      {
+        "label": "Customer rating",
+        "value": "3.8",
+        "unit": "/ 5"
+      },
+      {
+        "label": "Positive mood",
+        "value": "46",
+        "unit": "%"
+      }
+    ],
+    "takeaways": [
+      {
+        "tone": "pos",
+        "text": "Customers rate Kitepay for speed and price: fast onboarding and low fees lead its positive reviews.",
+        "section": "reviews",
+        "sectionLabel": "Reviews"
+      },
+      {
+        "tone": "pos",
+        "text": "Online conversation leans positive: 46% of 96 relevant posts are positive and 23% are negative.",
+        "section": "conversations",
+        "sectionLabel": "Conversations"
+      },
+      {
+        "tone": "neu",
+        "text": "Hiring points to growth in lending: 9 of 18 open roles are in sales, partnerships, collections or risk.",
+        "section": "hiring",
+        "sectionLabel": "Hiring"
+      },
+      {
+        "tone": "neg",
+        "text": "Settlement delays are the main complaint, raised in 9 of the 20 newest negative reviews and in 16 posts.",
+        "section": "reviews",
+        "sectionLabel": "Reviews"
+      },
+      {
+        "tone": "pos",
+        "text": "The regulator is pushing faster, cash-flow-based loans to small businesses, the market Kitepay lends to.",
+        "section": "news",
+        "sectionLabel": "News"
+      }
+    ]
+  },
+  "people": {
+    "facts": [
+      {
+        "label": "Employees",
+        "value": "201–500"
+      },
+      {
+        "label": "Headquarters",
+        "value": "Bengaluru"
+      },
+      {
+        "label": "Founded",
+        "value": "2019"
+      },
+      {
+        "label": "LinkedIn followers",
+        "value": "48,200"
+      }
+    ],
+    "companyPosts": {
+      "total": 9,
+      "days": 90,
+      "perMonth": 3,
+      "medianReactions": 210,
+      "weekly": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "weekLabels": [
+        "10 Sep",
+        "",
+        "",
+        "",
+        "8 Oct",
+        "",
+        "",
+        "",
+        "5 Nov",
+        "",
+        "",
+        "",
+        "3 Dec"
+      ],
+      "topics": [
+        {
+          "label": "Product launches",
+          "count": 4
+        },
+        {
+          "label": "Hiring and culture",
+          "count": 2
+        },
+        {
+          "label": "Funding and press",
+          "count": 2
+        },
+        {
+          "label": "Customer stories",
+          "count": 1
+        }
+      ]
+    },
+    "leaders": [
+      {
+        "initials": "AM",
+        "name": "Aarav Menon",
+        "title": "Co-founder and CEO",
+        "lastPosted": "4 days ago",
+        "summary": "Celebrates a new lending partnership, shares growth milestones and invites merchants to a webinar on small-business credit."
+      },
+      {
+        "initials": "KS",
+        "name": "Kabir Shah",
+        "title": "Chief Business Officer",
+        "lastPosted": "9 days ago",
+        "summary": "Announces two merchant partnerships and highlights the sales team’s expansion into Mumbai."
+      },
+      {
+        "initials": "IR",
+        "name": "Ishita Rao",
+        "title": "Co-founder and CTO",
+        "lastPosted": "34 days ago",
+        "summary": "Focuses on hiring engineers for the payments and settlements teams."
+      },
+      {
+        "initials": "NP",
+        "name": "Neha Pillai",
+        "title": "Head of Customer Experience",
+        "lastPosted": "Over 90 days ago",
+        "summary": ""
+      }
+    ]
+  },
+  "hiring": {
+    "total": 18,
+    "days": 30,
+    "pace": "High",
+    "largestTeam": "Sales",
+    "note": "Sales and partnerships has the most openings, 6 of 18. In total, 18 openings is about 4 to 9% of a 201–500 person team, which is high for its size.",
+    "functions": [
+      {
+        "label": "Sales and partnerships",
+        "count": 6
+      },
+      {
+        "label": "Engineering",
+        "count": 4
+      },
+      {
+        "label": "Collections and risk",
+        "count": 3
+      },
+      {
+        "label": "Customer support",
+        "count": 2
+      },
+      {
+        "label": "Operations",
+        "count": 2
+      },
+      {
+        "label": "Marketing",
+        "count": 1
+      }
+    ],
+    "seniority": [
+      {
+        "label": "Entry level",
+        "count": 7
+      },
+      {
+        "label": "Mid level",
+        "count": 8
+      },
+      {
+        "label": "Senior",
+        "count": 3
+      }
+    ],
+    "locations": [
+      {
+        "label": "Bengaluru",
+        "count": 11
+      },
+      {
+        "label": "Mumbai",
+        "count": 4
+      },
+      {
+        "label": "Remote",
+        "count": 3
+      }
+    ],
+    "reading": "Half the openings (9 of 18) are in sales, partnerships, collections and risk, which fits a push to grow lending.",
+    "recent": [
+      {
+        "title": "Senior Manager, Lending Partnerships",
+        "meta": "Sales and partnerships, Mumbai",
+        "posted": "4 days ago"
+      },
+      {
+        "title": "Collections Specialist",
+        "meta": "Collections and risk, Bengaluru",
+        "posted": "1 week ago"
+      },
+      {
+        "title": "Backend Engineer, Settlements",
+        "meta": "Engineering, Bengaluru",
+        "posted": "2 weeks ago"
+      }
+    ]
+  },
+  "reviews": {
+    "rating": 3.8,
+    "total": 1140,
+    "distribution": [
+      {
+        "stars": 5,
+        "pct": 55
+      },
+      {
+        "stars": 4,
+        "pct": 15
+      },
+      {
+        "stars": 3,
+        "pct": 6
+      },
+      {
+        "stars": 2,
+        "pct": 6
+      },
+      {
+        "stars": 1,
+        "pct": 18
+      }
+    ],
+    "positive": {
+      "sample": 20,
+      "themes": [
+        {
+          "label": "Fast onboarding",
+          "count": 8
+        },
+        {
+          "label": "Low fees",
+          "count": 6
+        },
+        {
+          "label": "Helpful account team",
+          "count": 4
+        },
+        {
+          "label": "Easy UPI collections",
+          "count": 2
+        }
+      ],
+      "quotes": [
+        {
+          "text": "Account was live the same afternoon. KYC took ten minutes.",
+          "meta": "5 stars, 2 weeks ago"
+        },
+        {
+          "text": "Fees are much lower than my old card machine provider.",
+          "meta": "5 stars, 1 month ago"
+        }
+      ]
+    },
+    "negative": {
+      "sample": 20,
+      "themes": [
+        {
+          "label": "Settlement delays",
+          "count": 9
+        },
+        {
+          "label": "Slow support replies",
+          "count": 6
+        },
+        {
+          "label": "Unclear loan terms",
+          "count": 3
+        },
+        {
+          "label": "App login errors",
+          "count": 2
+        }
+      ],
+      "quotes": [
+        {
+          "text": "Money from Friday’s sales still wasn’t settled on Tuesday.",
+          "meta": "1 star, 2 days ago"
+        },
+        {
+          "text": "Raised three tickets and got three automatic replies.",
+          "meta": "1 star, 5 days ago"
+        }
+      ]
+    },
+    "replies": [
+      {
+        "label": "Positive reviews answered",
+        "value": "6 of latest 20"
+      },
+      {
+        "label": "Negative reviews answered",
+        "value": "9 of latest 20"
+      }
+    ]
+  },
+  "conversations": {
+    "relevant": 96,
+    "weekly": [
+      {
+        "label": "9–15 Nov",
+        "count": 12
+      },
+      {
+        "label": "16–22 Nov",
+        "count": 15
+      },
+      {
+        "label": "23–29 Nov",
+        "count": 27
+      },
+      {
+        "label": "30 Nov–8 Dec",
+        "count": 42
+      }
+    ],
+    "trend": "Mentions grew 2.6 times in the last two weeks.",
+    "mood": {
+      "positive": 44,
+      "neutral": 30,
+      "negative": 22
+    },
+    "themes": [
+      {
+        "label": "Fast onboarding",
+        "tone": "pos",
+        "count": 21,
+        "share": "86% positive",
+        "quote": "Onboarded my shop in 20 minutes. Genuinely impressed.",
+        "where": "X, 3 weeks ago"
+      },
+      {
+        "label": "Low fees",
+        "tone": "pos",
+        "count": 14,
+        "share": "79% positive",
+        "quote": "Switched from my bank’s card machine and I pay about half the fees.",
+        "where": "Reddit, 1 week ago"
+      },
+      {
+        "label": "Settlement delays",
+        "tone": "neg",
+        "count": 16,
+        "share": "81% negative",
+        "quote": "Day four of waiting for my settlement. Support says it has been escalated.",
+        "where": "X, 3 days ago"
+      },
+      {
+        "label": "Customer support",
+        "tone": "neg",
+        "count": 9,
+        "share": "56% negative",
+        "quote": "Their chatbot sends you back to the help pages every time.",
+        "where": "Reddit, 6 days ago"
+      }
+    ],
+    "where": [
+      {
+        "label": "X, replies to support",
+        "count": 41
+      },
+      {
+        "label": "X, other posts",
+        "count": 24
+      },
+      {
+        "label": "r/IndiaBusiness",
+        "count": 14
+      },
+      {
+        "label": "r/smallbusinessindia",
+        "count": 9
+      },
+      {
+        "label": "r/india",
+        "count": 8
+      }
+    ]
+  },
+  "keywords": {
+    "posts": 140,
+    "scope": "UPI payments and small-business lending in India",
+    "top": [
+      {
+        "label": "UPI",
+        "count": 64
+      },
+      {
+        "label": "credit line",
+        "count": 33
+      },
+      {
+        "label": "merchant",
+        "count": 31
+      },
+      {
+        "label": "RBI",
+        "count": 29
+      },
+      {
+        "label": "BNPL",
+        "count": 22
+      },
+      {
+        "label": "settlement",
+        "count": 18
+      }
+    ],
+    "rising": [
+      {
+        "label": "UPI credit line",
+        "change": "3.4×"
+      },
+      {
+        "label": "ONDC",
+        "change": "2.6×"
+      },
+      {
+        "label": "cash-flow lending",
+        "change": "2.2×"
+      },
+      {
+        "label": "card tokenisation",
+        "change": "New"
+      }
+    ],
+    "topics": [
+      {
+        "label": "Credit on UPI",
+        "description": "People compare credit lines linked to UPI and ask how lenders price them for small merchants."
+      },
+      {
+        "label": "Faster small-business loans",
+        "description": "Posts discuss lenders approving loans from cash-flow data instead of collateral."
+      },
+      {
+        "label": "Payment security rules",
+        "description": "Users react to tighter reporting and fraud rules for digital payments."
+      }
+    ]
+  },
+  "news": [
+    {
+      "type": "Industry",
+      "publisher": "Moneycontrol",
+      "date": "1 Dec 2026",
+      "headline": "UPI daily transactions hit record 824 million in November, even as growth slows to near five-year low",
+      "why": "Record volumes in its core market, but slower growth means more competition for each merchant.",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxORjExd1Y2QXdDN2x4Z0s5R0xDbk9jRUFSM01CXzZJemZYMmpDUXlIYlJBbjdzYk90dDVaU1dkYVNQR1pZeXg1bUg5amJLR2piUkFOYWpSR05vUVdSVTZFT0szME02M29LemU5cVFJVkNzYkRNZlhaSTU2TWNfeW5Wb0NkSGVod0hmRTAyWUI5dDg4YmpwX1JIckFpXzRWcHVRb3ZEOGdrM2NleFRMQlhVdXpyOXlXU1czU3IteFg5NzlDQmFEVG0xb3dmZUNpVmloU0hMN21XbEJ4Y1g0ekZWeU0yQ3dYUm5qU0RtSUN3?oc=5"
+    },
+    {
+      "type": "Regulation",
+      "publisher": "BusinessLine",
+      "date": "27 Nov 2026",
+      "headline": "RBI pushes faster MSME loans and cash-flow-based digital lending",
+      "why": "Supports the small-business lending Kitepay offers, and may raise the bar on how fast loans are approved.",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZmthNHJlWUNXRTlKMmptZ0xadWc0ZWJxR0Y4Uy1pWVJGczY2TWF2ejJHenhPbTVtVWFaUVUwTzNEMEl5YVFzOHYzWV9CNUxXOUJ6SjY1d18wME83a1RGOWZGVXhJZ3NDOVpJcmZTQklFY1BPOXNHckZZY0hzNnNHdkRBZEJRbVB4Q0R2Tk94aDlUSVpWYnNIamZCZlZ3T2g1MUhtVGxNUDhhWHA5VzMySVZjb3lzT1dzMFJySWdWMVZkQ2cxa09GSVZJSHZhRkRSYVdWYmZjR0FNSm5veXfSAeQBQVVfeXFMT1NBcG85aXlNZWtUYS1JVXpEWGVwSTZUMGRlR3BYaHJXRS1JN0Y5S3BUYnVVNy02QUh0Y3FaQk9MUlh1c2NpQWFTVENRcWFhcUxPb3lVUXNXUzJ6WGJ6aDU3VWFpWFNMdXpDcnEyd3A5Y3RhMUxtZTJJTThVbEl3U0trcmtUQnlfMDN4dkZvZU1YRFJfSmJhbnpOdnpTZjNxdmNoNjlodmJqZTlwZ2I4Q21ocnRob08tUWRRQk0tZ0RtX1VCSVBQZjg2Y3ozY0ZUcDlkeEJHYmZ4bEN1SzNzRDRERGpz?oc=5"
+    },
+    {
+      "type": "Industry",
+      "publisher": "ETBFSI",
+      "date": "18 Nov 2026",
+      "headline": "ONDC lines up BNPL, business loans and loan against mutual funds as credit network scales",
+      "why": "A new route for small-business credit that could bring rival lenders to its merchants.",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOVjhabEVjQncyOEhLdzVfVksxSjh2N1dZS0lLeWlWV1pkdTZEYWgzRjk4WjNHRFV3djU4bnNhQUUyLTl0LWZ1TDlpMVpDSXN0cTF2NzVwcndVa3QtQjVFMUVzNDJkZldDbUJZd3E3ODY5clcwWDd5U3lqTWtoTHA0MmlibG1xbVBHZ2lmUnh2TjZ4a1QzaUdLd0MwaUxPeW00UmtkUjVOaDJJeGJpQ3VDYWpoWDBUbGNkaWw1bEhISGtBTE9lVVFLWUlMS0Y5VHR6MUVhZThXclR6Y1Z1ME9aaNIB5gFBVV95cUxNQUhXTUoyQkVLbi1VSWJJdHJBQV9TSHk3emE5eGdqeFB5NUJ4VWNPSEl5aDh3STlkZXFfa3ZfWTEzTndDeUlNX2d2algtRXBVOUxUMm5McVdGbVBTZ3lWZUFiM0FQSGt1NGU4a0JwcWZHMFozNTlacTN5dDdIRXFCOXdvVzVqaV9FS0p1U1lySXl4dUVpVDliRnRFOE5ZaXR6R2RvNlNBS3p3VHpRS3NpUHNUN3NacGdPNndsZmFqdUNxbTdpeFhrS1ZjZWFqakFZMjdJdUxZeDhKbVZ2b2VGOGU5Nng0Zw?oc=5"
+    },
+    {
+      "type": "Regulation",
+      "publisher": "The Times of India",
+      "date": "15 Nov 2026",
+      "headline": "RBI's 6-hour reporting rule to help curb cyber threats, fraud in digital payments: Experts",
+      "why": "Tighter incident reporting for digital payments firms adds compliance work but can build merchant trust.",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPOVFReDhxdm9zZlNac3dDcUotTGM5S2xpNlZLbVRkMjh3MkJBUmt4aFpHcWM5elJDM2ItZjc2Q2ptTzdGSVhlX2RlVlNzQWVrZE9aT3R3LURCcEFKVGs1UlA2SUQ3eXFzb0NqSTlVYzNxcnA2THhpdFRVblBvSV83SW5DczdUWG9XQmhla2VDdUFsbTJPSUxqWlRUazNuNHdJS1VSQ0ZJdlM3cmxMMlNPNlYwQUlNdDV6QnpRZlJwLW81R1V0VVlhZWdHMTN5Qzc3Q055VEtuVHcwOWp2MUY0czJhMUc0N1lHZkNJRFlqRUVoakdkWFlzNTNHWmU2ODdkeUY40gGIAkFVX3lxTE9WN2I5cHNZenRocTJfbDVvYXlyY2dzVklqSlhBZFRqeHlqRmEtSnVoTFlaMlZXWi1JTlJqbndkamlvcWVWU2pBbHNmdGd6dGFYQVNHODllTGVxUmVEUkowYl9obmZjREN5SXZremV5aTZHX21nUlAzV0xvWVNxR0p5ZldGM3F0cUlQVEp3SUo3YzdLUE5lYnFLWHRkRWVJalVnNU5kb0JRQTlnS2lkUUpMUURXZXlPMU5yUWxfNWZIMXVWbEdpcVNNV3JsODZTUGhkMG9fVFkta3pOUEVmWGYzcWdYel9HblNnNkZmQ2EzSnVVM2xRNGF6ZWZTMF82VzJvM09hSHFZcw?oc=5"
+    }
+  ],
+  "coverage": [
+    {
+      "section": "Company and people",
+      "basis": "LinkedIn company page, the company website and the latest public posts by 4 leaders",
+      "period": "Last 90 days"
+    },
+    {
+      "section": "Hiring",
+      "basis": "Open roles posted on LinkedIn",
+      "period": "Last 30 days"
+    },
+    {
+      "section": "Customer reviews",
+      "basis": "Trustpilot: all-time rating, the 20 newest positive and 20 newest negative reviews",
+      "period": "Newest reviews"
+    },
+    {
+      "section": "Social sentiment",
+      "basis": "96 relevant posts on Reddit and X",
+      "period": "Last 30 days"
+    },
+    {
+      "section": "Trending keywords",
+      "basis": "140 posts about the wider market on Reddit and X",
+      "period": "Last 30 days"
+    },
+    {
+      "section": "News",
+      "basis": "Published news coverage of the company and its sector, linked to each original article",
+      "period": "Last 30 days"
+    }
+  ]
+}

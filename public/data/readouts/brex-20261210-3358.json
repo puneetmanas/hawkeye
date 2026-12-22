@@ -1,0 +1,633 @@
+{
+ "id": "brex-20261210-3358",
+ "sample": false,
+ "generatedAt": "2026-12-11T17:59:13.664Z",
+ "window": {
+  "label": "11 Nov 2026 to 11 Dec 2026",
+  "days": 30,
+  "postsDays": 90
+ },
+ "company": {
+  "name": "Brex",
+  "website": "https://brex.com",
+  "domain": "brex.com",
+  "industry": "Fintech",
+  "focus": "Corporate cards and spend management software",
+  "hq": "San Francisco, CA, United States",
+  "employees": "1,001–5,000",
+  "founded": 2017,
+  "linkedinUrl": "https://www.linkedin.com/company/brexhq"
+ },
+ "summary": {
+  "stats": [
+   {
+    "label": "Employees",
+    "value": "1,001–5,000"
+   },
+   {
+    "label": "Open roles",
+    "value": "116"
+   },
+   {
+    "label": "Customer rating",
+    "value": "4.6",
+    "unit": "/ 5"
+   },
+   {
+    "label": "Positive mood",
+    "value": "69",
+    "unit": "%"
+   }
+  ],
+  "takeaways": [
+   {
+    "tone": "pos",
+    "text": "App Store and Google Play users rate Brex 4.8 out of 5 and 4.5 out of 5 respectively across a combined 11,038 ratings."
+   },
+   {
+    "tone": "pos",
+    "text": "Brex social media mentions show 22 positive posts out of 32 relevant posts, driven largely by the Brex Assistant launch."
+   },
+   {
+    "tone": "neu",
+    "text": "116 roles are open at Brex, with 31 of them located in sales and partnerships."
+   },
+   {
+    "tone": "neg",
+    "text": "Trustpilot reviewers rate Brex 1.6 out of 5 across 580 reviews."
+   }
+  ]
+ },
+ "people": {
+  "facts": [
+   {
+    "label": "Employees",
+    "value": "1,001–5,000"
+   },
+   {
+    "label": "Headquarters",
+    "value": "San Francisco"
+   },
+   {
+    "label": "LinkedIn followers",
+    "value": "337,211"
+   },
+   {
+    "label": "Industry",
+    "value": "Financial Services"
+   }
+  ],
+  "linkedinUrl": "https://www.linkedin.com/company/brexhq",
+  "companyPosts": {
+   "total": 10,
+   "days": 90,
+   "perMonth": 3,
+   "capped": true,
+   "spanDays": 9,
+   "medianReactions": 54,
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    6
+   ],
+   "weekLabels": [
+    "12 Sept",
+    "",
+    "",
+    "",
+    "10 Oct",
+    "",
+    "",
+    "",
+    "7 Nov",
+    "",
+    "",
+    "",
+    "5 Dec"
+   ],
+   "topics": [
+    {
+     "label": "Product launches",
+     "count": 6
+    },
+    {
+     "label": "Hiring and culture",
+     "count": 2
+    },
+    {
+     "label": "Events",
+     "count": 1
+    },
+    {
+     "label": "Customer stories",
+     "count": 1
+    }
+   ]
+  },
+  "leaders": [
+   {
+    "initials": "PF",
+    "name": "Pedro Franceschi",
+    "title": "Co-founder and CEO",
+    "lastPosted": "2 days ago",
+    "summary": "Announces the launch of the new Brex Assistant and the acquisition of Logic to improve financial infrastructure.",
+    "profile": "https://www.linkedin.com/in/pfranceschi",
+    "postUrl": "https://www.linkedin.com/posts/pfranceschi_since-2023-brex-customers-have-relied-on-activity-7536453873083985920-A1pd"
+   },
+   {
+    "initials": "JM",
+    "name": "Jason Mok",
+    "title": "VP & GM",
+    "lastPosted": "4 weeks ago",
+    "summary": "Describes his professional growth at the company and highlights a networking event hosted for early-stage founders.",
+    "profile": "https://www.linkedin.com/in/jasonmok",
+    "postUrl": "https://www.linkedin.com/posts/jasonmok_the-next-few-years-are-going-to-be-the-most-activity-7526781782088912896-ArJi"
+   }
+  ]
+ },
+ "hiring": {
+  "total": 116,
+  "complete": true,
+  "days": 30,
+  "pace": "High",
+  "largestTeam": "Sales",
+  "note": "Sales and partnerships has the most openings, 31 of 116. In total, 116 openings is about 2.3% to 11.6% of a 1,001–5,000 person team.",
+  "functions": [
+   {
+    "label": "Sales and partnerships",
+    "count": 31
+   },
+   {
+    "label": "Risk and compliance",
+    "count": 22
+   },
+   {
+    "label": "Finance and legal",
+    "count": 16
+   },
+   {
+    "label": "Operations",
+    "count": 10
+   },
+   {
+    "label": "Marketing",
+    "count": 10
+   },
+   {
+    "label": "Engineering",
+    "count": 10
+   }
+  ],
+  "seniority": [
+   {
+    "label": "Mid level",
+    "count": 71
+   },
+   {
+    "label": "Senior",
+    "count": 45
+   }
+  ],
+  "locations": [
+   {
+    "label": "New York",
+    "count": 38
+   },
+   {
+    "label": "San Francisco",
+    "count": 36
+   },
+   {
+    "label": "Seattle",
+    "count": 27
+   },
+   {
+    "label": "Vancouver",
+    "count": 14
+   }
+  ],
+  "sources": [
+   {
+    "label": "Careers page",
+    "count": 116
+   }
+  ],
+  "reading": "",
+  "recent": [
+   {
+    "title": "Commissions Analyst",
+    "meta": "Finance and legal, Vancouver, British Columbia, Canada",
+    "posted": "Today",
+    "source": "Careers page",
+    "url": "https://www.brex.com/careers/8983403002?gh_jid=8983403002"
+   },
+   {
+    "title": "Commissions Analyst",
+    "meta": "Finance and legal, Seattle, Washington, United States",
+    "posted": "Today",
+    "source": "Careers page",
+    "url": "https://www.brex.com/careers/8983338002?gh_jid=8983338002"
+   },
+   {
+    "title": "Commissions Analyst",
+    "meta": "Finance and legal, San Francisco, California, United States",
+    "posted": "Today",
+    "source": "Careers page",
+    "url": "https://www.brex.com/careers/8983326002?gh_jid=8983326002"
+   },
+   {
+    "title": "Commissions Analyst",
+    "meta": "Finance and legal, New York, New York, United States",
+    "posted": "Today",
+    "source": "Careers page",
+    "url": "https://www.brex.com/careers/8983321002?gh_jid=8983321002"
+   },
+   {
+    "title": "Candidate Experience Coordinator",
+    "meta": "People and HR, San Francisco, California, United States",
+    "posted": "Today",
+    "source": "Careers page",
+    "url": "https://www.brex.com/careers/8982401002?gh_jid=8982401002"
+   }
+  ]
+ },
+ "reviews": {
+  "rating": "4.6",
+  "total": 11775,
+  "url": "https://www.trustpilot.com/review/brex.com",
+  "sources": [
+   {
+    "name": "Trustpilot",
+    "app": "",
+    "rating": "1.6",
+    "total": 580,
+    "url": "https://www.trustpilot.com/review/brex.com"
+   },
+   {
+    "name": "Capterra",
+    "app": "",
+    "rating": "4.5",
+    "total": 157,
+    "url": "https://www.capterra.com/p/182054/Brex/reviews/"
+   },
+   {
+    "name": "App Store",
+    "app": "Brex",
+    "rating": "4.8",
+    "total": 8838,
+    "url": "https://apps.apple.com/us/app/brex/id1472905508"
+   },
+   {
+    "name": "Google Play",
+    "app": "Brex",
+    "rating": "4.5",
+    "total": 2200,
+    "url": "https://play.google.com/store/apps/details?id=com.brex.mobile"
+   }
+  ],
+  "distribution": [
+   {
+    "stars": 5,
+    "pct": 73
+   },
+   {
+    "stars": 4,
+    "pct": 6
+   },
+   {
+    "stars": 3,
+    "pct": 1
+   },
+   {
+    "stars": 2,
+    "pct": 1
+   },
+   {
+    "stars": 1,
+    "pct": 19
+   }
+  ],
+  "distributionSource": "Trustpilot",
+  "positive": {
+   "sample": 39,
+   "themes": [
+    {
+     "label": "App ease of use",
+     "count": 15
+    },
+    {
+     "label": "Expense management",
+     "count": 15
+    },
+    {
+     "label": "Account reliability",
+     "count": 6
+    },
+    {
+     "label": "Customer service",
+     "count": 3
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Wonderful Platform for Startups! I have been using it since 3 years, really happy to be their customer. The app & the whole platform is well developed, also the behavior of their support is tremendous. Keep it up Team Brex!",
+     "meta": "5 stars, Trustpilot, over a year ago",
+     "url": "https://www.trustpilot.com/reviews/685a8a1f611781a50b469e87"
+    },
+    {
+     "text": "Brex offers multiple automations that make keeping expenses up to date easier. I also like the reimbursement feature.",
+     "meta": "Capterra, 5 weeks ago",
+     "url": "https://www.capterra.com/p/182054/Brex/reviews/"
+    }
+   ],
+   "replied": 9,
+   "fetched": 16
+  },
+  "negative": {
+   "sample": 27,
+   "themes": [
+    {
+     "label": "App performance bugs",
+     "count": 13
+    },
+    {
+     "label": "Account access issues",
+     "count": 9
+    },
+    {
+     "label": "Strict verification",
+     "count": 5
+    }
+   ],
+   "quotes": [
+    {
+     "text": "This app does not let you create virtual cards or do most admin activities. It’s totally useless. Supposed tech company can’t even make a reasonable app in 2026. So lame.",
+     "meta": "1 star, App Store, 9 days ago",
+     "url": "https://apps.apple.com/us/app/brex/id1472905508"
+    },
+    {
+     "text": "WHAT A JOKE THIS CO IS.. HAD A CUSTOMER PAYING ME THROUGH THIS PLATFORM. TOOK WEEKS TO GET MY CHECK.. DO NOT USE THIS BACKWARDS THINKING CO. LOOK AT THERE RATINGS.. LOWEST AMONG THIS CLASS OF SERVICES",
+     "meta": "1 star, Trustpilot, 11 days ago",
+     "url": "https://www.trustpilot.com/reviews/6b0c648eacba0a67d5dbada4"
+    }
+   ],
+   "replied": 11,
+   "fetched": 15
+  },
+  "replies": [
+   {
+    "label": "Positive reviews answered",
+    "value": "9 of latest 16"
+   },
+   {
+    "label": "Negative reviews answered",
+    "value": "11 of latest 15"
+   }
+  ]
+ },
+ "conversations": {
+  "capped": false,
+  "relevant": 32,
+  "weekly": [
+   {
+    "label": "11–17 Nov",
+    "count": 2
+   },
+   {
+    "label": "18–24 Nov",
+    "count": 1
+   },
+   {
+    "label": "25 Nov–1 Dec",
+    "count": 2
+   },
+   {
+    "label": "2–11 Dec",
+    "count": 27
+   }
+  ],
+  "trend": "Mentions grew 9.7 times in the last two weeks.",
+  "mood": {
+   "positive": 22,
+   "neutral": 7,
+   "negative": 3
+  },
+  "themes": [
+   {
+    "label": "Brex Assistant launch",
+    "tone": "pos",
+    "count": 18,
+    "share": "89% positive",
+    "quote": "Meet the new Brex Assistant. It does your expenses for you, so nothing gets between you and the work that counts. Zero receipts to chase, zero reminder emails, and zero back-and-forth.",
+    "where": "X, 2 days ago",
+    "url": "https://x.com/brexHQ/status/2130686466829230126"
+   },
+   {
+    "label": "Logic acquisition",
+    "tone": "pos",
+    "count": 2,
+    "share": "100% positive",
+    "quote": "I'm so excited to share that Logic is joining Brex. Two years ago, we set out to make AI agents reliable for high-stakes work. Now we're bringing that to finance. I'm excited to be returning to Brex. Can't wait to get to work!",
+    "where": "X, 3 days ago",
+    "url": "https://x.com/stevekrenzel/status/2130338211692224658"
+   },
+   {
+    "label": "Ramp vs Brex",
+    "tone": "neu",
+    "count": 3,
+    "share": "67% neutral",
+    "quote": "leaving brex and going mercury or ramp. who’s got hot takes",
+    "where": "X, 3 weeks ago",
+    "url": "https://x.com/liamred_/status/2123571117743124651"
+   },
+   {
+    "label": "Banking app experience",
+    "tone": "neg",
+    "count": 1,
+    "share": "100% negative",
+    "quote": "Average Brex app experience. If I were to build a banking app I’d think the “banking” part would be much harder than the “app” part but Brex surprises me every day",
+    "where": "X, 3 days ago",
+    "url": "https://x.com/growing_daniel/status/2130030527537422632"
+   }
+  ],
+  "where": [
+   {
+    "label": "X, posts",
+    "count": 29
+   },
+   {
+    "label": "X, replies",
+    "count": 2
+   },
+   {
+    "label": "r/brdev",
+    "count": 1
+   }
+  ]
+ },
+ "keywords": {
+  "posts": 80,
+  "canCompare": false,
+  "scope": "corporate finance and spend management software",
+  "places": [
+   {
+    "label": "X, posts",
+    "count": 49
+   },
+   {
+    "label": "r/Accounting",
+    "count": 8
+   },
+   {
+    "label": "r/startups",
+    "count": 8
+   },
+   {
+    "label": "r/Entrepreneur",
+    "count": 8
+   },
+   {
+    "label": "r/smallbusiness",
+    "count": 6
+   }
+  ],
+  "top": [
+   {
+    "label": "SaaS",
+    "count": 2
+   },
+   {
+    "label": "fraud prevention",
+    "count": 2
+   },
+   {
+    "label": "transaction volumes",
+    "count": 2
+   },
+   {
+    "label": "emerging markets",
+    "count": 2
+   },
+   {
+    "label": "low-margin businesses",
+    "count": 2
+   }
+  ],
+  "rising": [],
+  "traction": [],
+  "topics": [
+   {
+    "label": "Spend management features",
+    "description": "Discussions focus on issuing corporate cards in bulk and managing team budgets efficiently through web platforms.",
+    "url": "https://x.com/0xinfini/status/2126361439497851011",
+    "where": "X, posts"
+   },
+   {
+    "label": "Financial software design",
+    "description": "Creators explore user interface concepts for mobile finance apps and back office dashboards.",
+    "url": "https://x.com/_code_and_chill/status/2130005272957751523",
+    "where": "X, posts"
+   },
+   {
+    "label": "Industry funding strategies",
+    "description": "Founders discuss investor deals and financial modeling for asset-heavy operations.",
+    "url": "https://www.reddit.com/r/Entrepreneur/comments/1ygs2qy/taking_outside_money_for_a_thinmargin_trucking/",
+    "where": "r/Entrepreneur"
+   }
+  ]
+ },
+ "news": [
+  {
+   "type": "Company",
+   "publisher": "The Points Guy",
+   "date": "9 Dec 2026",
+   "headline": "Brex Corporate Card: Travel rewards and spending controls",
+   "why": "Enhanced travel rewards and spending controls directly improve the value proposition for corporate clients managing business expenses.",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1sREdVdnFQQlE0RENZU2s0QVNRUzdUY1gzU1VKNFJ4b2lZeHNzd2ItR0FJZ1JFWW9JVDAtRnBtbnE2RTB3S0M3LTVGSmdJaE5VR0xCSl94M3AzbWEzSlV4akZJTGZLRkIzQ3FNUFZRb1ZvSWhOVnl1NWtyZ2pRQQ?oc=5"
+  },
+  {
+   "type": "Company",
+   "publisher": "GeekWire",
+   "date": "8 Dec 2026",
+   "headline": "Brex acquires Seattle AI startup Logic to build agents for finance teams",
+   "why": "Integrating automated finance agents allows the platform to offer more efficient expense reconciliation and financial reporting for corporate users.",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ2M1NG4wVUE5bWpDVEQwVXR5X2FsLWFCQjVJakRQQ19OR2FWekJmQjRaLWZLcUl1QXFaMkZRTmV1NXVJZ0gybTR2SnVlWGdxVmFYUDNrak1qaDZBUHlseXRVLVBhdG5BR3VQczNPTFRjaVN3QmtHRXl1UG1NQTFEN194c2RFcVVFR2NIakwxaW5welg2b0xWbEhobGQtZHljWjcyY1pR?oc=5"
+  },
+  {
+   "type": "Regulation",
+   "publisher": "NerdWallet",
+   "date": "4 Dec 2026",
+   "headline": "Is Congress Going to Kill Credit Card Rewards?",
+   "why": "Potential legislative changes to credit card rewards could force a shift in how corporate card providers structure their loyalty programs.",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcmM2THBvWC0xYnp0N205SFVKZEJrRkh3Nm44TEhlMkhFRmVGa1dZWEFlTWxId1EtVGNmTkJKYzBkYzlDd0FyVjZpUWhwV21TeGpJMnNSLUp1VEx4bDNoNjlCSDJMMjlvR2xpRGEtT21aeG5JaWtOQ21YZG5MVjJoLTBnZ2FWTC1DUDg1NDNSWmdaQTNy?oc=5"
+  },
+  {
+   "type": "Company",
+   "publisher": "Upgraded Points",
+   "date": "28 Nov 2026",
+   "headline": "22 Best Ways To Redeem Brex Rewards Points for Maximum Value",
+   "why": "Optimizing point redemption strategies helps maintain customer loyalty and increases the perceived utility of the corporate card program.",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQU2xoVVZCSlpvVFhOM3dIZklYXzJ3cFVIRzFzUnQ3Wm0zOWwtRlhTMlBydDhfYWRONWZrWWEwRTVoVEh2a25PSEJJekdnUmdqTmpLc1ZBaU9vTUJ0QzBzQTdBN285Q2pjRUFJa21UNC1uWVJ5cEFWZ1hmb1Q5RDE2N0pXeGJWa3M?oc=5"
+  },
+  {
+   "type": "Industry",
+   "publisher": "The Paypers",
+   "date": "27 Nov 2026",
+   "headline": "Highnote applies for US national bank charter",
+   "why": "New entrants seeking national bank charters increase competitive pressure on existing financial technology companies providing corporate banking services.",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQd0hkVE12b2tZM0NrVzVsVTUxQ0RXNXlmUHg0NVRVaVRpRl9DZzZVVjdFNXZTWmQ3MUZDejJpdVh1aDZuRnU0UEVOekpxYjJSTzhJOUcwNnlfSnNIa1R2T2h5eU1uUVVfX3hPLTNzYV9BcFBxZVVNRzNMZEFlTDBfY29wQVZlV2dMbXIxejZZc05TOUtjR3lOLVpoa3I?oc=5"
+  }
+ ],
+ "coverage": [
+  {
+   "section": "Company and people",
+   "basis": "LinkedIn company page, and the latest posts of 2 leaders: founders, plus the senior people who post most recently",
+   "period": "Last 90 days"
+  },
+  {
+   "section": "Hiring",
+   "basis": "116 roles posted on the company's careers page",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "Customer reviews",
+   "basis": "Trustpilot, Capterra, App Store and Google Play: ratings from 11,775 reviews, plus the newest positive and negative reviews from each",
+   "period": "Newest reviews"
+  },
+  {
+   "section": "Social sentiment",
+   "basis": "32 relevant posts about the company on Reddit and X, from 53 found",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "Trending keywords",
+   "basis": "80 trending posts in r/Accounting, r/startups, r/Entrepreneur, r/smallbusiness and top posts on X about the company's market",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "News",
+   "basis": "Published news coverage of the company and its sector, linked to each original article",
+   "period": "Last 30 days"
+  }
+ ],
+ "verification": {
+  "removed": {
+   "people": 0,
+   "apps": 0,
+   "reviewSites": 0,
+   "roles": 0
+  },
+  "checked": 3,
+  "failed": false
+ }
+}
