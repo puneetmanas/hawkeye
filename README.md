@@ -80,4 +80,4 @@ server.js          local server
 
 Hawkeye is a personal project for informational purposes only and is not a substitute for due diligence. It is not affiliated with or endorsed by the companies or sources that appear in the readouts. Sample readouts are snapshots from December 2026.
 
-Made by [Puneet Manas](https://www.linkedin.com/in/puneetmanas2002) with Claude Code.
+Made by [Puneet Manas](https://puneetmanas.com) with Claude Code.
