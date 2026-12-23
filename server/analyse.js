@@ -6,6 +6,11 @@ Return only JSON in exactly the shape asked for.`;
 
 const clip = (s, n) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
+const byNumber = (answers, n) => {
+  const usable = answers && typeof answers === 'object' && (!Array.isArray(answers) || answers.length === n) ? answers : {};
+  return Array.from({ length: n }, (_, i) => usable[i]);
+};
+
 export async function lookupCompany(site, page, linkedin) {
   return gemini(`${RULES}
 You are preparing a company research report. Identify this exact company precisely, so later searches never pick up a different company with a similar name.
@@ -88,10 +93,11 @@ Return {"jobs": [{"title": "", "location": "", "team": "", "url": ""}]}, or {"jo
 
 export const TEAMS = ['Engineering', 'Product and design', 'Data and analytics', 'Sales and partnerships', 'Marketing', 'Customer support', 'Operations', 'Risk and compliance', 'Finance and legal', 'People and HR', 'Other'];
 export async function jobTeams(jobs) {
-  return gemini(`${RULES}
+  const out = await gemini(`${RULES}
 Assign each job title to exactly one team from this list: ${TEAMS.join(', ')}.
 ${jobs.map((j, i) => `${i}. ${clip(j.title, 120)}${j.team ? ` (${clip(j.team, 60)})` : ''}`).join('\n')}
-Return {"teams": ["team for job 0", "team for job 1", ...]} in the same order.`);
+Return {"teams": {"0": "team for job 0", "1": "team for job 1", ...}} with every job number from 0 to ${jobs.length - 1}.`);
+  return { teams: byNumber(out?.teams, jobs.length) };
 }
 
 export async function reviewThemes(positive, negative) {
@@ -105,11 +111,11 @@ ${negative.map((r, i) => `${i}. ${clip(`${r.title} ${r.text}`, 600)}`).join('\n'
 For each side, first choose the 4 themes that cover the most reviews. Each theme is 2-3 words and at most 24 characters, in sentence case, and names what reviewers talk about
 (a feature, service or problem, like "Fast onboarding" or "Settlement delays"); never vague labels like "General praise".
 Then put every review under the number of the theme that fits it best.
-"positiveGroups" must have exactly ${positive.length} numbers and "negativeGroups" exactly ${negative.length} numbers, one per review, in order.
+"positiveGroups" gives the theme number for each of the ${positive.length} positive reviews by review number, and "negativeGroups" does the same for the ${negative.length} negative reviews. Leave none out.
 Also list reviews whose text clearly contradicts their star rating.
-Return {"positiveThemes": ["", "", "", ""], "positiveGroups": [0, 2, ...], "negativeThemes": ["", "", "", ""], "negativeGroups": [1, 0, ...],
+Return {"positiveThemes": ["", "", "", ""], "positiveGroups": {"0": 0, "1": 2, ...}, "negativeThemes": ["", "", "", ""], "negativeGroups": {"0": 1, "1": 0, ...},
  "mismatchedPositive": [numbers], "mismatchedNegative": [numbers]}`);
-  const label = (themes, groups, n) => Array.from({ length: n }, (_, i) => (Array.isArray(themes) ? themes : [])[Number((groups || [])[i])] || '');
+  const label = (themes, groups, n) => byNumber(groups, n).map((g) => (Array.isArray(themes) ? themes : [])[Number(g)] || '');
   return {
     positive: label(out.positiveThemes, out.positiveGroups, positive.length),
     negative: label(out.negativeThemes, out.negativeGroups, negative.length),
@@ -127,22 +133,23 @@ ${company}: ${clip(identity.identity, 400)}
 ${identity.namesakes && identity.namesakes.length ? `Not to be confused with: ${identity.namesakes.join('; ')}.` : ''}
 ${identity.exclude && identity.exclude.length ? `Posts about these are unrelated: ${identity.exclude.join(', ')}.` : ''}
 Step 1. For each post decide:
-- relevant: true only if it is clearly about this exact ${company}, its products or someone's experience with it (not a namesake, passing mention, ad or everyday use of the word)
-- mood: "pos", "neu" or "neg" towards ${company}
+- relevant: true only if it is clearly about this exact ${company}, its products, something offered through it, or someone's experience with it (not a namesake, passing mention or everyday use of the word)
+- mood: "pos" when the writer praises or recommends ${company} itself, "neg" when they criticise it or report a problem with it, otherwise "neu"; questions, news, and sellers or partners promoting what they offer through ${company} are "neu"
+- quotable: false if the post calls a named person, or a named company or account other than ${company}, a scam, a fraud or dishonest, or shares someone's private life; otherwise true
 Step 2. Looking only at the relevant posts, choose up to 5 themes that cover the most of them. Each theme is 2-4 words, at most 28 characters, in sentence case,
 and names the specific subject people discuss: a named product or feature, an event, a problem, a price, or a comparison with a named competitor
 (like "Settlement delays", "Card limit increases", "Free tier limits", "Series B funding", "Ramp vs Brex pricing").
 Never use vague labels such as "General discussion", "Company news", "Product feedback", "Platform functionality", "Competitor comparisons", "Mentions", "Opinions", "User experiences", "Other" or "Miscellaneous".
 Step 3. Give each relevant post the number of the theme that fits it best, and -1 to posts that are not relevant.
 ${posts.map((p, i) => `${i}. [${p.platform}] ${clip(p.text, 1000)}`).join('\n')}
-Return {"themes": ["theme 0", "theme 1", ...], "posts": [{"relevant": true, "mood": "pos", "theme": 0}, ...]} with one entry in "posts" per post, in order.`);
+Return {"themes": ["theme 0", "theme 1", ...], "posts": {"0": {"relevant": true, "mood": "pos", "quotable": true, "theme": 0}, "1": {...}, ...}} with every post number from 0 to ${posts.length - 1} in "posts".`, { tier: 'steady' });
   const themes = (Array.isArray(out?.themes) ? out.themes : []).map((t) => String(t || '').trim());
-  const list = Array.isArray(out) ? out : Array.isArray(out?.posts) ? out.posts : [];
+  const list = byNumber(out?.posts, posts.length);
   const themeOf = (value) => {
     const label = typeof value === 'string' && !/^-?\d+$/.test(value.trim()) ? value.trim() : themes[Number(value)] || '';
     return label && !VAGUE_THEME.test(label) ? label : '';
   };
-  return { posts: list.map((p) => ({ relevant: p?.relevant, mood: p?.mood, theme: themeOf(p?.theme) })) };
+  return { posts: list.map((p) => ({ relevant: p?.relevant, mood: p?.mood, quotable: String(p?.quotable) !== 'false', theme: themeOf(p?.theme) })) };
 }
 
 export async function trendingTopics(focus, places, candidates, samples) {
@@ -163,19 +170,33 @@ Return {"terms": ["term", ...], "topics": [{"label": "2-4 words", "description":
  "scope": "one short phrase describing what these communities discuss, like 'college admissions and studying abroad'"}`);
 }
 
+export function matchPicks(picks, items) {
+  const plain = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const titles = items.map((n) => plain(clip(n.title, 200)));
+  const seen = new Set();
+  return picks.map((p) => {
+    const said = plain(p?.headline);
+    const i = said.length < 12 ? -1 : titles.findIndex((t) => t && (t.startsWith(said) || said.startsWith(t)));
+    return { ...p, i };
+  }).filter((p) => p.i >= 0 && !seen.has(p.i) && seen.add(p.i));
+}
+
 export async function newsPicks(company, focus, items) {
-  return gemini(`${RULES}
+  const out = await gemini(`${RULES}
 ${company} works in ${focus}. Pick up to 5 news items below that matter most to it.
 ${items.map((n, i) => `${i}. ${clip(n.title, 200)} (${n.publisher})`).join('\n')}
+Copy each headline exactly as written, then explain that same headline.
 For "why", do not restate the headline. Say what it means in practice for ${company}, its customers or its competitors,
 in one sentence of at most 25 words that does not start with "It".
-Return {"picks": [{"i": number, "type": "Regulation" | "Industry" | "Company", "why": ""}]}`);
+Return {"picks": [{"headline": "", "type": "Regulation" | "Industry" | "Company", "why": ""}]}`);
+  return { picks: matchPicks(Array.isArray(out) ? out : out?.picks || [], items) };
 }
 
 export async function takeaways(facts) {
   return gemini(`${RULES}
 Write 4 or 5 key takeaways from this company readout. Put positive findings first, then neutral, then negative.
 Each takeaway is one sentence of at most 30 words that starts with a capital letter and cites a number from the facts.
+Each takeaway covers one finding from one part of the facts; never join hiring, reviews, social posts or news in the same sentence.
 Write like an analyst's briefing note: plain and direct, with the subject first, for example "116 roles are open, most of them in engineering" or "Trustpilot reviewers rate the company 1.6 out of 5 across 580 reviews".
 Write the company name exactly as given and use it instead of "the company". The reviews are public customer reviews from the sites in reviews.bySource:
 when citing a rating, name the site or sites it comes from, for example "App Store and Google Play users rate smallcase 4.6 out of 5 across 145,850 ratings".

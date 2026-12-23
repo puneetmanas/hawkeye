@@ -297,7 +297,8 @@ const MODELS = {
 
 const ROUTES = {
   smart: () => [env('GEMINI_SMART_MODEL', 'gemini-4-hydrogen'), env('GEMINI_SMART_BACKUP', 'gemini-3.8-flash'), env('GEMINI_MODEL', 'gemini-3.5-flash-lite'), 'gemini-3.1-flash-lite'],
-  fast: () => [env('GEMINI_MODEL', 'gemini-3.5-flash-lite'), 'gemini-3.1-flash-lite']
+  fast: () => [env('GEMINI_MODEL', 'gemini-3.5-flash-lite'), 'gemini-3.1-flash-lite'],
+  steady: () => ['gemini-3.1-flash-lite', env('GEMINI_MODEL', 'gemini-3.5-flash-lite')]
 };
 
 const USAGE_FILE = path.join(ROOT, 'data', 'runs', 'gemini.json');
@@ -336,10 +337,11 @@ function parseJSON(text) {
 const TIMEOUT_MS = { smart: 25000, fast: 60000 };
 const COOLDOWN_MS = 10 * 60000;
 const BUSY = [429, 500, 503, 504];
+const RETRY_AFTER_MS = 5000;
 const coolingUntil = new Map();
 const cooling = (model) => (coolingUntil.get(model) || 0) > Date.now();
 
-export async function gemini(prompt, { tier = 'fast' } = {}) {
+export async function gemini(prompt, { tier = 'fast', retry = true } = {}) {
   const key = env('GEMINI_API_KEY');
   if (!key) throw new Error('GEMINI_API_KEY is missing');
   const body = {
@@ -350,6 +352,7 @@ export async function gemini(prompt, { tier = 'fast' } = {}) {
   const ready = route.filter((model) => !cooling(model));
   const timeout = TIMEOUT_MS[tier] || TIMEOUT_MS.fast;
   let lastError = null;
+  let busy = false;
   for (const model of ready.length ? ready : route) {
     if (exhausted(model)) { lastError = new Error(`${model}: daily limit reached`); continue; }
     countCall(model);
@@ -362,6 +365,7 @@ export async function gemini(prompt, { tier = 'fast' } = {}) {
     if (!res.ok) {
       const reason = res.status || (res.error?.name === 'TimeoutError' ? `no answer in ${timeout / 1000}s` : res.error);
       if (!res.status || BUSY.includes(res.status)) coolingUntil.set(model, Date.now() + COOLDOWN_MS);
+      if (BUSY.includes(res.status)) busy = true;
       lastError = new Error(`${model}: ${reason}`);
       console.error(`[gemini] ${lastError.message}`);
       continue;
@@ -369,6 +373,10 @@ export async function gemini(prompt, { tier = 'fast' } = {}) {
     const json = await res.json().catch(() => ({}));
     const text = (pick(json, 'candidates.0.content.parts') || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
     try { return Object.defineProperty(parseJSON(text), '__model', { value: model }); } catch (error) { lastError = error; }
+  }
+  if (busy && retry) {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER_MS));
+    return gemini(prompt, { tier, retry: false });
   }
   throw lastError || new Error('Gemini call failed');
 }

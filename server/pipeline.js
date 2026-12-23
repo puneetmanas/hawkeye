@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import path from 'node:path';
-import { ROOT, env, apifyBalance, timeAgo, savesRuns } from './core.js';
+import { ROOT, env, apifyBalance, timeAgo, savesRuns, decodeEntities } from './core.js';
 import * as collect from './collect.js';
 import * as ai from './analyse.js';
 import { appReviews } from './apps.js';
@@ -203,8 +203,7 @@ export async function runReadout(lk, emit = () => {}, saved = {}) {
     roles: async () => {
       let data = { roles: [], complete: false, listed: 0 };
       try {
-        data = await collect.openRoles({ name: company?.name || opts.name, site: lk.site, links: lk.page.jobLinks || [], country });
-        if (!data.roles.length && saved.roles) data = saved.roles;
+        data = saved.roles || await collect.openRoles({ name: company?.name || opts.name, site: lk.site, links: lk.page.jobLinks || [], country });
       } finally {
         verification = await submit('roles', { roles: data.roles, complete: data.complete });
       }
@@ -333,7 +332,15 @@ function pickQuote(items, textOf) {
   return (scored.length ? scored : items).slice().sort((a, b) => (b.engagement || 0) - (a.engagement || 0))[0];
 }
 
-const quoteText = (s) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); if (t.length <= 240) return t; const cut = t.slice(0, 240); return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 180))}…`; };
+const ACCUSES = /\b(scam(s|med|mers?)?|fraud(s|ulent|sters?)?|cheat(s|ed|ers?|ing)?|thie(f|ves)|ponzi|crooks?|liars?)\b/i;
+
+export function accusesOthers(text, ownNames) {
+  if (!ACCUSES.test(text)) return false;
+  const own = ownNames.map((n) => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '')).filter((n) => n.length > 2);
+  return (String(text).match(/@\w+/g) || []).some((h) => !own.some((n) => h.toLowerCase().replace(/[^a-z0-9]/g, '').includes(n)));
+}
+
+const quoteText = (s) => { const t = decodeEntities(String(s || '')).replace(/\s+/g, ' ').trim(); if (t.length <= 240) return t; const cut = t.slice(0, 240); return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 180))}…`; };
 
 export function assemble(ctx) {
   const { id, lk, opts, company, posts, postsAi, roles, complete, dated, teams, tp, sources, pool, reviewAi, social, labels, communityPosts, places, candidates, trendAi, newsItems, picks } = ctx;
@@ -363,7 +370,7 @@ export function assemble(ctx) {
       medianReactions: reactions.length ? reactions[Math.floor(reactions.length / 2)] : 0,
       weekly,
       weekLabels,
-      topics: countBy(postsAi.postTopics || []).slice(0, 5)
+      topics: countBy((postsAi.postTopics || []).map((t) => sentence(String(t || '')))).slice(0, 5)
     },
     leaders: posts.chosen.map((l) => {
       const p = posts.leaders[l.name] || [];
@@ -441,7 +448,9 @@ export function assemble(ctx) {
     };
   }
 
-  const rel = social.map((p, i) => ({ ...p, ...(labels[i] || {}) })).filter((p) => p.relevant === true || p.relevant === 'true');
+  const ownNames = [opts.name, lk.page?.xHandle];
+  const rel = social.map((p, i) => ({ ...p, ...(labels[i] || {}) })).filter((p) => p.relevant === true || p.relevant === 'true')
+    .map((p) => ({ ...p, quotable: p.quotable !== false && !accusesOthers(p.text, ownNames) }));
   let conversations = null;
   if (social.length) {
     const start = now - 30 * DAY;
@@ -458,8 +467,9 @@ export function assemble(ctx) {
       const items = rel.filter((p) => p.theme === t.label);
       const n = { pos: items.filter((p) => p.mood === 'pos').length, neu: items.filter((p) => p.mood === 'neu').length, neg: items.filter((p) => p.mood === 'neg').length };
       const tone = n.neu > n.pos && n.neu > n.neg ? 'neu' : n.pos >= n.neg ? 'pos' : 'neg';
-      const pool = items.filter((p) => p.mood === tone);
-      const q = pickQuote(pool.length ? pool : items, (p) => p.text);
+      const fair = items.filter((p) => p.quotable);
+      const pool = fair.filter((p) => p.mood === tone);
+      const q = pickQuote([pool, fair, items].find((list) => list.length), (p) => p.text);
       return { label: t.label, tone, count: t.count, share: `${Math.round((n[tone] / t.count) * 100)}% ${toneWord[tone]}`, quote: quoteText(q.text), where: `${q.platform}, ${timeAgo(q.date, now).toLowerCase()}`, url: q.url || '' };
     }).sort((a, b) => (a.tone === b.tone ? b.count - a.count : toneRank[a.tone] - toneRank[b.tone]));
     conversations = {
@@ -468,7 +478,7 @@ export function assemble(ctx) {
       weekly: buckets.map((count, i) => ({ label: label(i), count })),
       trend,
       mood: { positive: rel.filter((p) => p.mood === 'pos').length, neutral: rel.filter((p) => p.mood === 'neu').length, negative: rel.filter((p) => p.mood === 'neg').length },
-      themes: rel.length >= 20 ? themes : rel.slice(0, 8).map((p) => ({ label: '', tone: p.mood, count: 1, share: '', quote: quoteText(p.text), where: `${p.platform}, ${timeAgo(p.date, now).toLowerCase()}`, url: p.url || '' })),
+      themes: rel.length >= 20 ? themes : rel.filter((p) => p.quotable).slice(0, 8).map((p) => ({ label: '', tone: p.mood, count: 1, share: '', quote: quoteText(p.text), where: `${p.platform}, ${timeAgo(p.date, now).toLowerCase()}`, url: p.url || '' })),
       where: countBy(rel.map((p) => p.place)).slice(0, 5)
     };
   }

@@ -1,7 +1,7 @@
 {
  "id": "firecrawl-20261209-98a3",
  "sample": false,
- "generatedAt": "2026-12-11T18:03:06.292Z",
+ "generatedAt": "2026-12-11T18:03:08.755Z",
  "window": {
   "label": "11 Nov 2026 to 11 Dec 2026",
   "days": 30,
@@ -11,8 +11,8 @@
   "name": "Firecrawl",
   "website": "https://www.firecrawl.dev",
   "domain": "firecrawl.dev",
-  "industry": "Data infrastructure",
-  "focus": "Web data and search infrastructure APIs",
+  "industry": "Artificial Intelligence",
+  "focus": "Web crawling and scraping api for ai agents",
   "hq": "San Francisco, CA, United States",
   "employees": "11–50",
   "founded": 2022,
@@ -35,22 +35,26 @@
    },
    {
     "label": "Positive mood",
-    "value": "63",
+    "value": "41",
     "unit": "%"
    }
   ],
   "takeaways": [
    {
     "tone": "pos",
-    "text": "G2 reviewers rate Firecrawl 4.7 out of 5 across 1,976 reviews."
+    "text": "G2 users rate Firecrawl 4.7 out of 5 across 1,976 reviews."
    },
    {
     "tone": "pos",
-    "text": "Social media mood is positive in 43 of 68 relevant posts."
+    "text": "Social media users posted 29 positive comments about Firecrawl out of 70 relevant posts."
    },
    {
     "tone": "neu",
     "text": "Firecrawl has 5 open roles across teams including finance, operations, and marketing."
+   },
+   {
+    "tone": "neu",
+    "text": "Social media users shared 39 neutral posts about Firecrawl out of 70 total relevant posts."
    }
   ]
  },
@@ -113,12 +117,20 @@
    ],
    "topics": [
     {
-     "label": "Product launches",
-     "count": 7
+     "label": "Product updates",
+     "count": 6
     },
     {
      "label": "Customer stories",
-     "count": 3
+     "count": 2
+    },
+    {
+     "label": "Promotions and rewards",
+     "count": 1
+    },
+    {
+     "label": "Rankings and performance",
+     "count": 1
     }
    ]
   },
@@ -128,7 +140,7 @@
     "name": "Eric Ciarla",
     "title": "Co-Founder",
     "lastPosted": "5 weeks ago",
-    "summary": "Discusses financial analysis and people data capabilities in AI models.",
+    "summary": "Discusses new financial analysis capabilities and people data tools for agents.",
     "profile": "https://www.linkedin.com/in/eric-ciarla",
     "postUrl": "https://www.linkedin.com/posts/eric-ciarla_introducing-sec-data-for-chatgpt-claude-activity-7524517493575544834-vJpr"
    },
@@ -137,7 +149,7 @@
     "name": "Ryan Jimenez",
     "title": "Deputy Chief of Staff",
     "lastPosted": "2 weeks ago",
-    "summary": "Announces live flight tracking for agents and Toronto office hiring.",
+    "summary": "Shares updates on live flight tracking features for agents and announces the opening of the Toronto office along with current hiring plans.",
     "profile": "https://www.linkedin.com/in/ryan-jimenez",
     "postUrl": "https://www.linkedin.com/posts/ryan-jimenez_introducing-live-flight-tracking-for-agents-activity-7531062324267343872-mf-6"
    },
@@ -146,9 +158,9 @@
     "name": "Mark M.",
     "title": "Chief of Staff",
     "lastPosted": "3 weeks ago",
-    "summary": "Announces the opening of the Toronto hub and shares how the team found the office.",
+    "summary": "Describes using regulatory research tools for legal analysis and highlights the official opening of the new Toronto hub.",
     "profile": "https://www.linkedin.com/in/markrussellmercer",
-    "postUrl": ""
+    "postUrl": "https://www.linkedin.com/posts/markrussellmercer_firecrawl-alexandria-sanfrancisco-activity-7529601803777122304-ynbb"
    }
   ]
  },
@@ -265,7 +277,7 @@
    "sample": 10,
    "themes": [
     {
-     "label": "Search and cleanup",
+     "label": "Research automation",
      "count": 5
     },
     {
@@ -273,19 +285,19 @@
      "count": 3
     },
     {
-     "label": "Time savings",
+     "label": "Search and discovery",
      "count": 1
     },
     {
-     "label": "Credit consumption",
+     "label": "Content cleaning",
      "count": 1
     }
    ],
    "quotes": [
     {
-     "text": "Easy web scraping and AI-ready data APIs.",
-     "meta": "5 stars, G2, yesterday",
-     "url": "https://www.g2.com/products/firecrawl/reviews/firecrawl-review-14378872"
+     "text": "Firecrawl identifies and collects selected press releases from corporate websites, replacing manual collection and saving time. The reviewer expects to discover additional useful applications as familiarity with the tool grows.",
+     "meta": "4 stars, G2, yesterday",
+     "url": "https://www.g2.com/products/firecrawl/reviews/firecrawl-review-14376972"
     },
     {
      "text": "In personal projects, Firecrawl’s Claude integration gives AI agents web search and page-reading capabilities that the reviewer says they lack natively. It has worked well, though credits on the base plan can run out quickly during…",
@@ -304,11 +316,15 @@
      "count": 4
     },
     {
-     "label": "Rate limits",
-     "count": 2
+     "label": "Learning curve",
+     "count": 1
     },
     {
-     "label": "Learning curve",
+     "label": "Blocked access",
+     "count": 1
+    },
+    {
+     "label": "Rate limits and speed",
      "count": 1
     }
    ],
@@ -319,9 +335,9 @@
      "url": "https://www.g2.com/products/firecrawl/reviews/firecrawl-review-14378872"
     },
     {
-     "text": "For job hunting, Firecrawl turns cluttered web pages into clean Markdown, removing navigation, ads, and other HTML boilerplate. The reviewer says this reduces preprocessing and wasted LLM context tokens, but scraping major social networks…",
+     "text": "Firecrawl helped gather relevant emergency preparedness information across state, county, and municipal sources while excluding material that was not needed. Its website documentation made configuration and integration work on the first…",
      "meta": "G2, yesterday",
-     "url": "https://www.g2.com/products/firecrawl/reviews/firecrawl-review-14378003"
+     "url": "https://www.g2.com/products/firecrawl/reviews/firecrawl-review-14378964"
     }
    ],
    "replied": 0,
@@ -331,7 +347,7 @@
  },
  "conversations": {
   "capped": false,
-  "relevant": 68,
+  "relevant": 70,
   "weekly": [
    {
     "label": "11–17 Nov",
@@ -339,7 +355,7 @@
    },
    {
     "label": "18–24 Nov",
-    "count": 14
+    "count": 15
    },
    {
     "label": "25 Nov–1 Dec",
@@ -347,48 +363,57 @@
    },
    {
     "label": "2–11 Dec",
-    "count": 36
+    "count": 37
    }
   ],
   "trend": "Mentions grew 1.7 times in the last two weeks.",
   "mood": {
-   "positive": 43,
-   "neutral": 22,
-   "negative": 3
+   "positive": 29,
+   "neutral": 39,
+   "negative": 2
   },
   "themes": [
    {
-    "label": "Firecrawl Local release",
+    "label": "Firecrawl local performance",
     "tone": "pos",
-    "count": 14,
-    "share": "86% positive",
-    "quote": "Introducing crawl in Firecrawl Local. Agents can now crawl entire websites in milliseconds. - 20x faster Rust crawl (vs self-hosted) - 100 pages in 550ms - 9x less memory at peak - 100% open source Compatible out of the box with all of our…",
-    "where": "X, 9 days ago",
-    "url": "https://x.com/firecrawl/status/2128169597937266930"
+    "count": 17,
+    "share": "82% positive",
+    "quote": "Introducing Firecrawl Local. We rebuilt the Firecrawl repo so agents can scrape locally. - 37x faster rust based scrape primitive (vs self-hosted) - 230x less memory (11 MB idle) - 100% open source Compatible out of the box with all of our…",
+    "where": "X, 3 weeks ago",
+    "url": "https://x.com/firecrawl/status/2123096169630912637"
    },
    {
-    "label": "Pricing and free tier",
-    "tone": "pos",
-    "count": 7,
-    "share": "71% positive",
-    "quote": "Firecrawl is now FREE use Firecrawl locally and work 20x faster",
-    "where": "X, 8 days ago",
-    "url": "https://x.com/juampitech/status/2128216469334798711"
-   },
-   {
-    "label": "Job search features",
-    "tone": "pos",
-    "count": 4,
-    "share": "100% positive",
-    "quote": "Firecrawl now indexes 3,000,000+ research papers, including every major AI/ML paper. Your agents can find the right paper, even one posted today, and read its full text. Run your next lit review from any harness with the Firecrawl plugin.",
+    "label": "Scraping and extraction",
+    "tone": "neu",
+    "count": 24,
+    "share": "58% neutral",
+    "quote": "Introducing Firecrawl MCP v3. Give your agents access to all of the knowledge they need. → 3000+ tools with automatic provider waterfalls → 60x higher rate limits → 4x more usage → Spawn subtasks for parallel work Available now for every…",
     "where": "X, 4 weeks ago",
-    "url": "https://x.com/firecrawl/status/2120559475949994309"
+    "url": "https://x.com/firecrawl/status/2120922870029201724"
+   },
+   {
+    "label": "Alexandria agent tools",
+    "tone": "neu",
+    "count": 14,
+    "share": "100% neutral",
+    "quote": "Introducing job search tools for ChatGPT & Claude. → Match your resume to 7M+ open roles → Find hiring managers to email from 250M+ people → See what they care about before you reach out Run your job hunt from any harness with the…",
+    "where": "X, 4 weeks ago",
+    "url": "https://x.com/firecrawl/status/2120197091410493731"
+   },
+   {
+    "label": "Firecrawl vs competitors",
+    "tone": "neu",
+    "count": 8,
+    "share": "75% neutral",
+    "quote": "claude watches your competitors now 8 MCP servers that pull live web data: 1. Firecrawl @firecrawl: any website as clean data 2. Apify @apify: ready-made scrapers 3. Oxylabs: web scraping API 4. ScrapeGraphAI @scrapegraphai: extract data…",
+    "where": "X, 8 days ago",
+    "url": "https://x.com/achxvi/status/2128232751639699941"
    }
   ],
   "where": [
    {
     "label": "X, posts",
-    "count": 47
+    "count": 49
    },
    {
     "label": "r/ClaudeAI",
@@ -411,7 +436,7 @@
  "keywords": {
   "posts": 80,
   "canCompare": false,
-  "scope": "ai agents and local model deployment",
+  "scope": "AI agents, models, and development workflows",
   "places": [
    {
     "label": "X, posts",
@@ -432,58 +457,71 @@
   ],
   "top": [
    {
+    "label": "GitHub",
+    "count": 9
+   },
+   {
+    "label": "Google",
+    "count": 9
+   },
+   {
+    "label": "Grok",
+    "count": 8
+   },
+   {
+    "label": "Claude",
+    "count": 5
+   },
+   {
+    "label": "OpenAI",
+    "count": 4
+   },
+   {
     "label": "Grok Bot",
     "count": 4
-   },
-   {
-    "label": "MCP",
-    "count": 4
-   },
-   {
-    "label": "Claude Code",
-    "count": 3
-   },
-   {
-    "label": "GitHub repos",
-    "count": 2
    }
   ],
   "rising": [],
   "traction": [
+   {
+    "label": "GitHub",
+    "value": "1K",
+    "posts": 9
+   },
    {
     "label": "Grok Bot",
     "value": "609",
     "posts": 4
    },
    {
-    "label": "MCP",
-    "value": "403",
-    "posts": 4
+    "label": "Claude",
+    "value": "498",
+    "posts": 5
    },
    {
-    "label": "Claude Code",
-    "value": "305",
-    "posts": 3
+    "label": "Google",
+    "value": "474",
+    "posts": 9
    }
   ],
   "topics": [
    {
-    "label": "AI agent workflows",
-    "description": "Developers share roadmaps and practical setups for building autonomous agents using tools and function calling.",
-    "url": "https://x.com/codevsdev/status/2128106351553601589",
+    "label": "AI agents and automation",
+    "description": "Engineers and founders discuss how autonomous AI agents are taking over routine workflows, social media management, and software engineering tasks.",
+    "url": "https://x.com/s4yonnara/status/2128595950113271816",
     "where": "X, posts"
    },
    {
-    "label": "Social media automation",
-    "description": "Creators discuss using specialized bot teams and repositories to run automated marketing and trend tracking.",
-    "url": "https://x.com/coolerwave/status/2130399513923973139",
-    "where": "X, posts"
-   },
-   {
-    "label": "Model performance testing",
-    "description": "Engineers compare speeds, context limits, and harnesses when running large language models locally.",
+    "label": "Open source models",
+    "description": "Community members share performance benchmarks and local hardware setups for running advanced open source models like Qwen4.",
     "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygdctq/qwen4_finally_got_me_to_move_on_from_llamacpp/",
     "where": "r/LocalLLaMA"
+   },
+   {
+    "label": "Development roadmaps",
+    "description": "Developers discuss structured roadmaps for learning modern AI engineering skills, including vector databases, MCP, and tool use.",
+    "url": "https://x.com/codevsdev/status/2128106351553601589",
+    "where": "X, posts"
    }
   ]
  },
@@ -493,7 +531,7 @@
    "publisher": "MethodShop",
    "date": "11 Dec 2026",
    "headline": "RIP Firecrawl v1: Migrate to v2 Before Your Jobs Fail",
-   "why": "Users must transition their integrations immediately to avoid widespread disruptions when the older platform version shuts down.",
+   "why": "Users must transition to the updated version to maintain service continuity and avoid potential workflow interruptions.",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBPR2hqQzNDX1l6VUFmX291TmV3QkY5eUJ1UDJiclNadk5NR2t4ZV9GWGtzcWQ1LUE5OGNodnoxdnRWYUgzNGd4V2h4QmFodnpMXzBXUWJyb2NJNUx4?oc=5"
   },
   {
@@ -501,7 +539,7 @@
    "publisher": "Yahoo Finance",
    "date": "2 Dec 2026",
    "headline": "Oriane Launches Retina and Partners with Firecrawl to Bring Video Intelligence to AI Agents in Alexandria",
-   "why": "This partnership expands platform capabilities into video processing for autonomous software agents.",
+   "why": "Integration with new visual processing capabilities expands the range of information that automated systems can extract and analyze.",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUXh4ZG1YUkVFSXpqSUEwenAtUmFYR0dmQ2dSS28zaTdocHp0QnFVWTZOOUlhbU9qQVNLbUpBM2RuTTJkUlkzc1pfVUhsTXFZTGZmY0o5VTRWUXhtU3J3c2VCVkdaV0lnbU5Ha3JVSW1vRDVMS0dNWEg4RjZ1WFZyRmIwTUhOSkVVY0JQdko2UVlMQ3hZTktKaHVGQ2duZFZjNEhQaDd6MmM?oc=5"
   },
   {
@@ -509,30 +547,30 @@
    "publisher": "VentureBeat",
    "date": "19 Nov 2026",
    "headline": "Firecrawl launches Alexandria to connect your AI agents to more than 550 specialized data sources",
-   "why": "The new integration hub broadens market reach by connecting autonomous agents to hundreds of specialized knowledge bases.",
+   "why": "Access to a broader repository of information increases the utility and accuracy of automated agents for enterprise applications.",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa3JONWY4Q3F6N3BMVVdyaEVfM1daWkRsaFVzZ0pXUkkyamltZUVqekY1RHEtakxVVHpLUjMxMkw4MEU0SjlsOGFXSjJ2aVhwZU00cDFqTnE5SUdWSUYyV0dJOGdETDRxTGxsTWVSQVF5V2FHVjFOc1Q4RjdfRjFybHhpRC1VWVJkLVVTZGltT1hVS0NxU2FyX3J1RHFzTUpxaWNLUWFyZ2hvb1JsZjl5UFQ0YUo0R2tvRjVBbVEwWnE2MTkx?oc=5"
   },
   {
    "type": "Company",
-   "publisher": "Business Wire",
-   "date": "17 Nov 2026",
-   "headline": "Firecrawl Brings Its Library for the World’s Knowledge to Toronto",
-   "why": "International expansion allows the firm to tap into foreign talent pools to scale engineering operations.",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZjhHcl9UVWRZdEliUHFzak1VMFZiOWRDd1dRTjAtbFlMVEtwVTR2ZW1EMFp4MUtVOW9jRW5ZaXo3NGZLaUJwVlh0VVBxNERmQ1hUUGxNTFc4UjN0bW94RDZMNVE2X0VkdThJRnVTSjU0enFJOC1vcm1Tb1gxMl8wajZCVDI3QXRiRFdhcVNJc3hJRkdfYmRWay1qdGItWUNDQy1VWGlJM0Y4cmRXdHFMOGp0TTdGNEJlQ1NuYWRn?oc=5"
+   "publisher": "AiThority",
+   "date": "20 Nov 2026",
+   "headline": "Firecrawl Shows How Enterprises Can Close the Agentic AI Gap",
+   "why": "Demonstrating practical value helps businesses bridge the divide between theoretical automation and functional, real-world deployment.",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS1hpVkZSX2VOMDZrbGdBMEYtY0xvZWxyZDl3cmRwUE14YkFBdkJ2NjU4X1ZYWExOZjRzNjdEaUdNbVlHMzZUQnR5aGJJcTE3MXhDQnhrUVI1MHV6a0RjckU2TlNCeU5fUEZNaUp3eWRJdk9VeXZGNGtGV1JfOEJFSWhZRzdDMzlDbEJzenN6aWw4Y0s0aEtJaE1qS2tCUWI5c2RtWDNKaVpSajh2dmhWcS1BQQ?oc=5"
   },
   {
-   "type": "Industry",
-   "publisher": "AIMultiple",
-   "date": "13 Nov 2026",
-   "headline": "Agentic Data Benchmark: Firecrawl, Apify & Zyla",
-   "why": "Competitive benchmarking helps enterprise buyers evaluate performance differences among major infrastructure providers.",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5VSEs0UUdZOUtMMFJoVjV6S0t6Q213NmhTMWs5b0V0YjdlYUNXblFSMENOcnhkNlZ1Mk1OU05xZl9BQUdaa2JLOVNVOA?oc=5"
+   "type": "Regulation",
+   "publisher": "Kompas.com",
+   "date": "10 Dec 2026",
+   "headline": "Copyright Bill Meeting: AI Platforms Urged to Pay Licensing Fees to Media",
+   "why": "Evolving legal requirements regarding content usage may necessitate stricter compliance measures for platforms handling web-based information.",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQcGFOcWNsRVNfNVVVLXVJYU5ldklqZm0wY0R0bjVoNWJqaWZVamM5WjNka3NBOTBTcTN6VFFtRVZGeW5zcENwTTllMXlLT3VvbmxyaUxEbDlQZkQ4Vm15MkJ0WElSYWVkRkhZV01uSndiTTBLck1tcDd5NlZpMTJOdnFtNzFRemcwUGs5TFlOV3JXUUo2a25peFBEbU9GZmN1QkpFM1hHOHlMWFUwZVF4UUd6NERQWTlucndr?oc=5"
   }
  ],
  "coverage": [
   {
    "section": "Company and people",
-   "basis": "LinkedIn company page, and the latest posts of 3 leaders: founders, plus the senior people who post most recently",
+   "basis": "LinkedIn company page, and the latest posts of 3 leaders: the chief executive or a founder, plus the senior people who post most recently",
    "period": "Last 90 days"
   },
   {
@@ -547,7 +585,7 @@
   },
   {
    "section": "Social sentiment",
-   "basis": "68 relevant posts about the company on Reddit and X, from 70 found",
+   "basis": "70 relevant posts about the company on Reddit and X, from 70 found",
    "period": "Last 30 days"
   },
   {
@@ -568,7 +606,7 @@
    "reviewSites": 0,
    "roles": 0
   },
-  "checked": 4,
+  "checked": 1,
   "failed": false
  }
 }

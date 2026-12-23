@@ -1,7 +1,7 @@
 {
  "id": "smallcase-20261209-ecec",
  "sample": false,
- "generatedAt": "2026-12-11T18:01:39.496Z",
+ "generatedAt": "2026-12-11T18:01:44.023Z",
  "window": {
   "label": "11 Nov 2026 to 11 Dec 2026",
   "days": 30,
@@ -12,7 +12,7 @@
   "website": "https://smallcase.com",
   "domain": "smallcase.com",
   "industry": "Fintech",
-  "focus": "Model portfolios, mutual funds, and stocks",
+  "focus": "Curated stock and ETF portfolios",
   "hq": "Bengaluru, India",
   "employees": "201–500",
   "founded": 2015,
@@ -35,7 +35,7 @@
    },
    {
     "label": "Positive mood",
-    "value": "15",
+    "value": "21",
     "unit": "%"
    }
   ],
@@ -46,11 +46,11 @@
    },
    {
     "tone": "neu",
-    "text": "At least 8 roles are open across product and design, customer support, and risk and compliance."
+    "text": "Social media mood is neutral across 81 relevant posts."
    },
    {
     "tone": "neg",
-    "text": "App performance and hidden charges are each cited as a negative point in 13 reviews."
+    "text": "Fees and charges are mentioned as a negative aspect in 11 reviews."
    }
   ]
  },
@@ -117,15 +117,19 @@
      "count": 5
     },
     {
-     "label": "Investment insights",
-     "count": 2
+     "label": "Investment research podcast",
+     "count": 1
     },
     {
-     "label": "Industry news",
-     "count": 2
+     "label": "Leadership and market news",
+     "count": 1
     },
     {
-     "label": "Brand promotion",
+     "label": "Brand visibility",
+     "count": 1
+    },
+    {
+     "label": "Global market trends",
      "count": 1
     }
    ]
@@ -141,20 +145,11 @@
     "postUrl": ""
    },
    {
-    "initials": "RG",
-    "name": "Rohan Gupta",
-    "title": "Founder",
-    "lastPosted": "Not in the last 3 months",
-    "summary": "",
-    "profile": "https://www.linkedin.com/in/rohan-gupta-39442018",
-    "postUrl": ""
-   },
-   {
     "initials": "SA",
     "name": "Satvik Arora",
     "title": "Director",
     "lastPosted": "5 weeks ago",
-    "summary": "Discusses recent geopolitical shifts, introduces a portfolio manager on the platform, and explores strategies for building a diversified global investment portfolio.",
+    "summary": "Discusses global market trends, introduces a portfolio manager on the platform, and explores strategies for building international investment portfolios.",
     "profile": "https://www.linkedin.com/in/satvik-arora",
     "postUrl": "https://www.linkedin.com/posts/satvik-arora_8-months-into-the-iran-war-and-the-fastest-activity-7523675639464325120-G04B"
    }
@@ -292,11 +287,11 @@
    "themes": [
     {
      "label": "Ease of use",
-     "count": 12
+     "count": 9
     },
     {
-     "label": "Investment options",
-     "count": 4
+     "label": "Investment selection",
+     "count": 5
     },
     {
      "label": "Portfolio tools",
@@ -304,18 +299,18 @@
     },
     {
      "label": "Customer support",
-     "count": 1
+     "count": 3
     }
    ],
    "quotes": [
     {
-     "text": "Very easy to navigate app. Real customer service that listened and addressed my issues",
-     "meta": "5 stars, App Store, 6 weeks ago",
+     "text": "It’s one of the awesome product that I have come across.",
+     "meta": "5 stars, App Store, 5 months ago",
      "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
     },
     {
-     "text": "I really like the networth section. I hope you could fetch bond data as well.",
-     "meta": "5 stars, App Store, 3 months ago",
+     "text": "Smallcase is really introducing nice and creative ideas for Retail Investors, this helps to analyse and invest as per our own apatite",
+     "meta": "5 stars, App Store, 4 months ago",
      "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
     }
    ],
@@ -326,31 +321,31 @@
    "sample": 30,
    "themes": [
     {
-     "label": "App performance",
-     "count": 13
+     "label": "Fees and charges",
+     "count": 11
     },
     {
-     "label": "Hidden charges",
-     "count": 13
+     "label": "App stability",
+     "count": 9
     },
     {
      "label": "Customer support",
-     "count": 3
+     "count": 6
     },
     {
      "label": "Broker syncing",
-     "count": 1
+     "count": 4
     }
    ],
    "quotes": [
     {
-     "text": "After recent Diwali update app stopped opening rebalance page.",
-     "meta": "1 star, App Store, 6 weeks ago",
+     "text": "All top performing plans and advisors make you losses. Better use your own research in investing realised after investing month on month as per suggestions and rebalancing as per windmills brokers. Beware !!!",
+     "meta": "1 star, App Store, 2 months ago",
      "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
     },
     {
-     "text": "All top performing plans and advisors make you losses. Better use your own research in investing realised after investing month on month as per suggestions and rebalancing as per windmills brokers. Beware !!!",
-     "meta": "1 star, App Store, 2 months ago",
+     "text": "After recent Diwali update app stopped opening rebalance page.",
+     "meta": "1 star, App Store, 6 weeks ago",
      "url": "https://apps.apple.com/in/app/smallcase-save-invest/id1345309437"
     }
    ],
@@ -370,73 +365,77 @@
  },
  "conversations": {
   "capped": false,
-  "relevant": 55,
+  "relevant": 81,
   "weekly": [
    {
     "label": "11–17 Nov",
-    "count": 10
+    "count": 18
    },
    {
     "label": "18–24 Nov",
-    "count": 7
+    "count": 20
    },
    {
     "label": "25 Nov–1 Dec",
-    "count": 13
+    "count": 16
    },
    {
     "label": "2–11 Dec",
-    "count": 25
+    "count": 27
    }
   ],
-  "trend": "Mentions grew 2.2 times in the last two weeks.",
+  "trend": "Mentions held steady over the month.",
   "mood": {
-   "positive": 8,
-   "neutral": 42,
-   "negative": 5
+   "positive": 17,
+   "neutral": 58,
+   "negative": 6
   },
   "themes": [
    {
-    "label": "Portfolio performance",
-    "tone": "pos",
-    "count": 10,
-    "share": "60% positive",
-    "quote": "🔥Our Focused Alpha Smallcase comprising of well-researched, high-conviction, and carefully-tracked stocks has hit another ATH 🥇Outperformance clearly visible 📈Portfolio is up 42.08% in 8 months vs. 27.34% for Smallcap Index 🔗…",
-    "where": "X, 7 days ago",
-    "url": "https://x.com/MrTalkStock/status/2128704550387523934"
-   },
-   {
-    "label": "Investment strategy",
+    "label": "Investment strategy performance",
     "tone": "neu",
-    "count": 37,
-    "share": "97% neutral",
+    "count": 66,
+    "share": "74% neutral",
     "quote": "Now all smallcase pms and ra start giving buy calls on ai proxies",
     "where": "X, 3 weeks ago",
     "url": "https://x.com/SureshKBN/status/2124867963279094134"
    },
    {
-    "label": "Platform technical issues",
+    "label": "Loan against securities",
     "tone": "neu",
     "count": 5,
-    "share": "60% neutral",
-    "quote": "Smallcase bahut jald LIVE karne wale hain Keep patience.",
-    "where": "X, 3 weeks ago",
-    "url": "https://x.com/Rishikesh_ADX/status/2123691445118963898"
+    "share": "100% neutral",
+    "quote": "Planning a loan against securities to invest in mid/small cap smallcase portfolios. What risks am I missing?",
+    "where": "Reddit, 8 days ago",
+    "url": "https://www.reddit.com/r/IndiaFinance/comments/1ybbkgc/planning_a_loan_against_securities_to_invest_in/"
    },
    {
-    "label": "High transaction costs",
+    "label": "Technical platform issues",
+    "tone": "neu",
+    "count": 3,
+    "share": "67% neutral",
+    "quote": "@miless_15 check @TickertapeIN, @smallcaseHQ. SS is from a working day, weekends cause delays",
+    "where": "X, 3 weeks ago",
+    "url": "https://x.com/umangTiwary/status/2123445570027274388"
+   },
+   {
+    "label": "Platform fee concerns",
     "tone": "neg",
-    "count": 2,
+    "count": 5,
     "share": "100% negative",
-    "quote": "Heavy rebalances, upwards of 1L paid every year in duties/charges for 🥜 returns.",
-    "where": "X, 5 weeks ago",
-    "url": "https://x.com/alphayush/status/2119641086612443498"
+    "quote": "@Franknsteinahmd @imhiteshmodi @BMTheEquityDesk The numbers line up with the live Smallcase pages. Fee drag is most visible on the shorter ones, and even pre-fee returns trail the Equity Small Cap benchmark across all three.",
+    "where": "X, 13 days ago",
+    "url": "https://x.com/grok/status/2126382634330734600"
    }
   ],
   "where": [
    {
     "label": "X, posts",
-    "count": 38
+    "count": 40
+   },
+   {
+    "label": "r/IndianStockMarket",
+    "count": 19
    },
    {
     "label": "X, replies",
@@ -447,19 +446,15 @@
     "count": 2
    },
    {
-    "label": "r/StockMarketIndia",
-    "count": 1
-   },
-   {
-    "label": "r/IndianStocks",
-    "count": 1
+    "label": "r/IndiaStocks",
+    "count": 2
    }
   ]
  },
  "keywords": {
   "posts": 99,
   "canCompare": false,
-  "scope": "stock market investing and portfolio management discussions",
+  "scope": "curated stock and ETF portfolios",
   "places": [
    {
     "label": "X, posts",
@@ -492,11 +487,19 @@
     "count": 6
    },
    {
-    "label": "Berkshire Hathaway",
-    "count": 2
+    "label": "Nifty",
+    "count": 5
    },
    {
-    "label": "QQQ",
+    "label": "RBI",
+    "count": 4
+   },
+   {
+    "label": "SIP",
+    "count": 3
+   },
+   {
+    "label": "Berkshire Hathaway",
     "count": 2
    }
   ],
@@ -511,25 +514,35 @@
     "label": "Warren Buffett",
     "value": "4.8K",
     "posts": 9
+   },
+   {
+    "label": "SIP",
+    "value": "139",
+    "posts": 3
+   },
+   {
+    "label": "RBI",
+    "value": "56",
+    "posts": 4
    }
   ],
   "topics": [
    {
-    "label": "Investing legend legacy",
-    "description": "Community members mourn the passing of legendary investor Warren Buffett and reflect on his foundational lessons for long term wealth building",
+    "label": "Warren Buffett legacy",
+    "description": "Investors and public figures reflect on the life, investment philosophy, and long-term impact of Warren Buffett following his passing.",
     "url": "https://x.com/Forbes/status/2127945190199742577",
     "where": "X, posts"
    },
    {
     "label": "Extended trading hours",
-    "description": "Discussions focus on major market structure updates as US stocks prepare to trade twenty three hours a day across five days a week",
+    "description": "Market participants discuss the upcoming schedule change that will allow US stocks to trade twenty-three hours a day.",
     "url": "https://x.com/insiderwave/status/2126737812321956061",
     "where": "X, posts"
    },
    {
-    "label": "Artificial intelligence impact",
-    "description": "Traders debate the shifting valuations and sector rotation dynamics affecting technology and artificial intelligence related assets",
-    "url": "https://x.com/PolymarketMoney/status/2130046943170896075",
+    "label": "Index fund investing",
+    "description": "Community members share strategies favoring simple index fund investing over active stock picking for steady long-term returns.",
+    "url": "https://x.com/HeroDividend/status/2128928607586177245",
     "where": "X, posts"
    }
   ]
@@ -540,46 +553,46 @@
    "publisher": "ET Government",
    "date": "10 Dec 2026",
    "headline": "SEBI ends silent vetoes in REITs and InvITs: Voting rules shift, retail investors face higher stakes",
-   "why": "New voting rules increase retail investor risks in REITs and InvITs, impacting thematic portfolio offerings.",
+   "why": "Governance changes alter alternative asset management, directly impacting portfolio trust and retail participation in structured yield products.",
    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPQTl3aEZSN3JZZml2Zzc3UHJlckFfTWJCNTVzOE1xNW53cXhuSDRCaXhOUTBYRmxTWHQyN2RaY29kdGZJckZUSnlVX3RzeHRjdjFkZ2ttLU5uWXFQNS1XMVBlOXhLdThPN1MxQ2N5TzlybndZdzlKZU9ldWgxVUJfSjdPanJldnZpa2s5STU1SnpGWnNqVzEyZjdiMmNDWEVTbGFEV2JKZl9YbFMtQmxnWDEzSndydW9ZLUNMdnVqNl9yTEJWajhyTUZHTGRiNjl0QnBHTTNoRXhRaURydkVDSURjZldqdlJoaUpJVjE1VjlHYVHSAfgBQVVfeXFMTUpzVFhkMTdNRkpLd050VHVtalFpOEF0bDgwWEo0RGx5dTF2VzhRZW0yZWhORG1wNUJPWmJiYkZmWVdkM0UxX2stdjdvdUo0RUdlZkRLeDFXWFl3RWJGeTRvdVd5Tk44eDZrSmhfbmU3Zmt3dTl5UGR3SGhVMEpmOU43UDBVUkx2ZGlKdWIxcm8wRmZRaDg0R0dtT01RNlVSSUNxSTlFQnpLdGdSamZsOG9Yd1o0TTlPeVRueDYzMUtGcGtESWQ3Uzc2Tk1FbVp5bUNFX095QlEySmxyczhSTEp3c3hGX3lzUDl3SFR0N1dfSGUzblZuVm4?oc=5"
   },
   {
    "type": "Industry",
-   "publisher": "Trade Brains",
-   "date": "4 Dec 2026",
-   "headline": "5 Commodity Mutual Funds to Watch in 2026: Check 1-Year, 3-Year and 5-Year Returns",
-   "why": "Performance tracking of commodity funds helps platforms guide users on asset allocation and diversification strategies.",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQXRNSmJPYWlUOXBLc2lzS2Y2UEh1X2U1Vl9nMUtxNmtWbTh5dGhNaU95VkhTbnB4VnI1VjM2bU5sOTlWc3E2TXhGZFdIOFZlUXBoWnZ0dHdJV0hqbXlyeG44Y1EzMWlyQlB3OVVkbHhieV9DMDFra3JEUXhER20yVVB1SFlZd0dxZFhrMjZ3OEIyOWR0NjQ5akZXQW5kemoyb0MyMUJvNG4tOERyWHpaaUhMYnJUYlpLRXc?oc=5"
+   "publisher": "Deccan Chronicle",
+   "date": "6 Dec 2026",
+   "headline": "Profit Growth Outpacing Employee Costs Raises Concerns Over Consumption",
+   "why": "Macroeconomic wage trends shift urban spending patterns, altering growth trajectories for thematic equity baskets.",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSTFnZzV1ZVdPcFh1ZjhZS3lvRndJWXliRTZfVEhDZmVPNW5za3hSTnIyM3o5QlZVSTJtLUpZYVU3dnRvU3Nia3FNV0dEdWNQVVhWWUxMVmVYQUR5S0ZXMTM3eVJ0Vm9DTFcxZV8yc2N4UmNyeE1XejNPZ2VaSEJ3N2Fpdm8xN1RXODVOaHp6RUhJNmJyUzN3VkZFNFhQODlFM01YMkpMUmZ1TnFIX2lkSTg1SkphQWRYQkFTVTUwY1Z0MGhHRFF4Q0lB0gHPAUFVX3lxTFBFd3ZyRENRLWN6Zk1qSGM2Q244QmwzOXdvRnI4V2oyVUZGTUplQmRfT3ZKcWo5R3RJWXg3YTZ6NlJUQy0tb3FSZnQtXzdlN3VVWTFtYUx4b1o4R0R2U0RoTXpsRmcyd081bzdpeGhRM0JMZDBqWWtLNF93ZnV0UGFKX09wYWRucjZabFBSa2RvRmlRbUowZktuSW15R0VEZUFjRWR2YzNIUFNGWlhmYldqajh0c2FNRHhJVHpOU3RpdXAzSVRZb3pjckZhZ2lBbw?oc=5"
   },
   {
    "type": "Industry",
    "publisher": "The Economic Times",
    "date": "4 Dec 2026",
    "headline": "ETMarkets Smart Talk | Autos, power and consumer durables look attractive as earnings outpace stock prices",
-   "why": "Strong earnings in key sectors guide model portfolio curation toward attractive equity segments.",
+   "why": "Valuation corrections in cyclical sectors help asset curators identify mispriced equities for thematic basket inclusion.",
    "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPVFlMVGRCQWZQN292elBfcTBKMW00ZFktYThwaDdHMHB2VjktYkdZU281ckMyQm4wb3R4OGdLeXhlTXNQV1ZoS2dXUDIxaHJtX183OE52ZUR4Z0FIU0Z5bUgtZ3NZYnF6QVpxamZoOTZJMzBlaFhHOU5kMExfZ1lYbXNkUTZwaVh3MWtBSVVDUjNqMW9NdlhBSGFRbERkeDhfNHY2V2tfcDVaamZkMzVvLThCRWxFb1NGcVJuVHdYU1hpSEotUWJDY2R2MklVbWNieXJjU005ZGFadWJEN1ZsX1RtS2k5eXZnanlUMHM1WXZ4TXlWcUs5bjkwN0FZZmU0OENKd3JVS1JXRUl0d0toRHdUbVQzTVXSAZwCQVVfeXFMUEdZRS1ZWWFnVUpGUFhkMWJYcXNkVUFEU19uNkNTMkVrVFIwN2lDS1NsWnlMQm9JSnV1SU9LMWFtaTZUYWJkVWs3eUxPVzJnRjNMazhMUFFXWFJuNFZ3dVYtX0tETHlkSkJhRkxycExUSFlGNUhSR1FrQ3FzWnhjeGtmdXZRY2lzZUtnaW4yN1hiMmFkeDFvTmxtZVpkanlfVVhHNlFQRWxTMFBpWHNrZWxGN1AtQ29ZM3Bya0swZkVvdDhwSVFLRkRXN3hyQTFsQThLZkV2ZTJLQ1d2VDJKOFNJazEwS2FMdThrd3VKV1B6MHVOR3ljWkFvaFladElZRl9rd3FkUWZ5NVlya1JKdm9wY01QYk1GUXc4ZWU?oc=5"
+  },
+  {
+   "type": "Regulation",
+   "publisher": "Kotak Neo",
+   "date": "27 Nov 2026",
+   "headline": "SEBI Targets IPO Grey Market Premium Platforms; Seeks to Curb Revenue From Brokers and Intermediaries",
+   "why": "Stricter primary market oversight protects retail participants from speculative distortion during public offerings.",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRWFEX2RkM2VUcjl2bnBpS3dFXzd0TzlWUjVJa3NWSjhMcVBRSnhaTXZGZnkyY1NTNVlUdFBUT3lXVDVBVHlQV1M5REFvcU8xcHp1RlR1dVRGNmxVZ3JfTElJTDBPdTVsYnRqRVh1LTZRdkhaX1hyNlFPeHF3aVgtSjU5eUhOb2VBVXFTcWt3N1VxSGI0RlM2bE8yM1NDSWJhWGlFdHF4OW9BdDFlSE1JX1ppLUVLNVRCUE5jVmlOSjV5Q1JaTUdiOHZtV2w?oc=5"
   },
   {
    "type": "Regulation",
    "publisher": "MediaNama",
    "date": "24 Nov 2026",
    "headline": "SEBI warns of fake trading apps in WhatsApp investment scams",
-   "why": "Regulatory warnings against scams protect retail investors, reinforcing the security of legitimate wealth platforms.",
+   "why": "Digital fraud threats compel platform operators to strengthen investor education and secure authentication processes.",
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPazFjSFZLaWs3UkZBUU5aREotd2lmaEVxNmR5aGVnSnp0eVRGME9icl9pdGZXMTFhSDJyNUpsNTNnNl9HZjlXS29wLWtJWGpKTzBRRFJibWFXV1FucnlxUGl2YWVySTRtTEpCQVNSR21oN1piRTdXR1NhblpKLUlBYWE5Tk4?oc=5"
-  },
-  {
-   "type": "Industry",
-   "publisher": "Trade Brains",
-   "date": "20 Nov 2026",
-   "headline": "Kotak, Invesco India and SBI Contra Funds Deliver Up to 17.6% CAGR: See How ₹10 Lakh Grows to Over ₹50 Lakh in 10 Years",
-   "why": "Long term mutual fund returns highlight wealth creation trends, influencing investor trust in structured baskets.",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcE45UUtERG5GeF9VbzQ1c09lb2JwZnVRakVJZmR6SkU5ZGpIMG1ZNDBxMnZ6cWM2STJ3STAxbmUwcUlFNzBXVG83X3FybWNaaF9hUkJSaFp0NlBNQzRQdHEyQk5MbGZUM2o3dV9IMHhlcGVyX2JCUE5ONkpNR0ZKN3FQMlRVX0FiZ1k3S2R3OXBMX1NfZjlFUjdyMDRaWFEwZUJUM2Q5QkFmT3pIN3lpVTZkYmMxSHNYWnMzbU9EZE5MVjBuVU1JMm9wekZ6QWxwd3BzWXFDRTZkbF9IZ2NQLXg4bGdndw?oc=5"
   }
  ],
  "coverage": [
   {
    "section": "Company and people",
-   "basis": "LinkedIn company page, and the latest posts of 3 leaders: founders, plus the senior people who post most recently",
+   "basis": "LinkedIn company page, and the latest posts of 2 leaders: the chief executive or a founder, plus the senior people who post most recently",
    "period": "Last 90 days"
   },
   {
@@ -594,7 +607,7 @@
   },
   {
    "section": "Social sentiment",
-   "basis": "55 relevant posts about the company on Reddit and X, from 85 found",
+   "basis": "81 relevant posts about the company on Reddit and X, from 85 found",
    "period": "Last 30 days"
   },
   {
@@ -615,7 +628,7 @@
    "reviewSites": 0,
    "roles": 0
   },
-  "checked": 11,
+  "checked": 8,
   "failed": false
  }
 }
