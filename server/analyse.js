@@ -69,7 +69,8 @@ Leaders' latest posts:
 ${leaders.map(([name, posts]) => `${name}:\n${posts.map((p) => `- ${clip(p.text, 350)}`).join('\n')}`).join('\n\n') || 'none'}
 
 Return {"postTopics": ["topic of company post 0", "topic of post 1", ...],
- "leaderSummaries": {"<leader name>": "one sentence, starting with a verb, on what their latest posts cover; an empty string if the posts have no real text"}}
+ "leaderSummaries": {"<leader name>": "one sentence, starting with a third-person verb such as Announces, Discusses or Shares, on what their latest posts cover; an empty string if the posts have no real text"}}
+In leader summaries cover only work: the company, its products, the industry, hiring and events. Leave out personal matters such as housing, health, family, money or disputes, even when a post links them to work.
 Use 3 to 5 distinct topic labels in total for the company posts, each 1-4 words, such as "Product launches", "Hiring and culture", "Customer stories", "Funding and press", "Events".`);
 }
 
@@ -157,7 +158,7 @@ named companies and competitors, products and tools, regulators and rules, event
 Reject any term that would fit almost any conversation in this market or in business generally: the industry itself, the plain words for what it sells,
 and words like app, business, money, product, startup, team, tool, data, users, experience. Return fewer terms rather than a generic one.
 Copy each term exactly as written in the candidate list, without the *.
-Then name 3 topics these communities are talking about, each with a one-sentence description in sentence case and the number of the post that best shows it.
+Then name 3 topics these communities are talking about, each with a one-sentence description in sentence case, with the usual capitals for names of people, companies and places and for short forms like US and AI, and the number of the post that best shows it.
 Return {"terms": ["term", ...], "topics": [{"label": "2-4 words", "description": "one sentence", "post": number}],
  "scope": "one short phrase describing what these communities discuss, like 'college admissions and studying abroad'"}`);
 }
