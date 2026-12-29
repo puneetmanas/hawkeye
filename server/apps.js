@@ -1,16 +1,10 @@
-import { fetchText, fetchJSON, decodeEntities } from './core.js';
+import { fetchText, fetchJSON, decodeEntities, bareHost, onHost, mentionsHost } from './core.js';
 
 const CC = { India: 'in', 'United States': 'us', 'United Kingdom': 'gb', Singapore: 'sg', 'United Arab Emirates': 'ae', Germany: 'de', France: 'fr', Canada: 'ca', Australia: 'au', Netherlands: 'nl', Ireland: 'ie', Indonesia: 'id', Malaysia: 'my', Japan: 'jp', Brazil: 'br' };
 const PER_SIDE = 20;
 const compact = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-const root = (host) => String(host || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
 
-function domainMatch(app, host) {
-  const site = root(app.sellerUrl);
-  const domain = root(host);
-  if (site && (site === domain || site.endsWith(`.${domain}`) || domain.endsWith(`.${site}`))) return true;
-  return String(app.description || '').toLowerCase().includes(domain);
-}
+const domainMatch = (app, host) => onHost(app.sellerUrl, host) || onHost(host, app.sellerUrl) || mentionsHost(app.description, host);
 
 function belongs(app, name, host) {
   if (domainMatch(app, host)) return true;
@@ -81,12 +75,12 @@ async function googlePlay(name, host, cc) {
   for (const id of ids) {
     const url = `https://play.google.com/store/apps/details?id=${id}`;
     const page = await fetchText(`${url}&hl=en&gl=${cc.toUpperCase()}`);
-    if (!page.ok || !page.text.includes(root(host))) continue;
+    if (!page.ok || !mentionsHost(page.text, host)) continue;
     const [five, one, two] = await Promise.all([5, 1, 2].map((s) => playReviews(id, cc, s)));
     return {
       name: 'Google Play',
       verified: true,
-      evidence: `Google Play app ${id}, whose page lists ${root(host)}`,
+      evidence: `Google Play app ${id}, whose page lists ${bareHost(host)}`,
       app: decodeEntities((page.text.match(/<title[^>]*>([^<]*?)\s*-\s*Apps on Google Play/i) || [])[1] || name),
       rating: Number((page.text.match(/aria-label="Rated ([0-9.]+) stars/) || [])[1]) || null,
       total: parseCount((page.text.match(/>([0-9.,]+[KMB]?)\s*reviews</i) || [])[1]),

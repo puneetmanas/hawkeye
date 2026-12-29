@@ -1,4 +1,4 @@
-import { esc, getJSON, barsHTML, mountLogo, sourceLink, externalIcon, CONFIG } from './common.js';
+import { esc, getJSON, barsHTML, mountLogo, sourceLink, externalIcon, keepLastWords, CONFIG } from './common.js';
 
 mountLogo();
 
@@ -45,10 +45,11 @@ function panel(id, title, source, body) {
 const missing = (text) => `<p class="thin">${esc(text)}</p>`;
 
 function statCards(stats) {
-  return `<dl class="stat-cards">${stats.map((s) => `
+  const long = stats.some((s) => String(s.value).length > 6);
+  return `<dl class="stat-cards${long ? ' stat-cards--long' : ''}">${stats.map((s) => `
     <div>
       <dt class="stat__label">${s.key ? `<i class="key" style="background:var(--${s.key})" aria-hidden="true"></i>` : ''}${esc(s.label)}</dt>
-      <dd class="stat__value${String(s.value).length > 7 ? ' stat__value--long' : ''}">${esc(s.value)}${s.unit ? `<span class="unit">${s.unit === '%' ? '' : ' '}${esc(s.unit)}</span>` : ''}</dd>
+      <dd class="stat__value">${esc(s.value)}${s.unit ? `<span class="unit">${s.unit === '%' ? '' : ' '}${esc(s.unit)}</span>` : ''}</dd>
     </div>`).join('')}
   </dl>`;
 }
@@ -71,7 +72,7 @@ function columnsHTML(values, labels, { showValues = false, label = '' } = {}) {
   const axis = labels.map((l) => `<span>${esc(l)}</span>`).join('');
   return `<figure role="img" aria-label="${esc(label)}">
     <div class="columns">${slots}</div>
-    <div class="columns__axis" aria-hidden="true">${axis}</div>
+    <div class="columns__axis${labels.length <= 5 ? ' columns__axis--few' : ''}" aria-hidden="true">${axis}</div>
   </figure>`;
 }
 
@@ -130,7 +131,7 @@ function people(d) {
         <span>${web(l.profile) ? `<a class="leader__name" href="${esc(web(l.profile))}" target="_blank" rel="noopener noreferrer">${esc(l.name)}<span class="sr-only"> (LinkedIn profile, opens in a new tab)</span></a>` : `<span class="leader__name">${esc(l.name)}</span>`}<span class="leader__title">${esc(l.title)}</span></span>
       </div>
       <p class="leader__meta"><span>Last posted</span><span>${esc(l.lastPosted)}</span></p>
-      <p class="leader__summary">${l.summary ? `<span class="leader__label">Recent posts</span>${esc(l.summary)}` : '<span class="muted">No recent public posts to summarise.</span>'}</p>
+      <p class="leader__summary">${l.summary ? `<span class="leader__label">Recent posts</span>${esc(l.summary)}` : `<span class="muted">${web(l.profile) ? (l.lastPosted === 'Not available' ? 'Their recent posts could not be checked.' : 'No recent public posts to summarise.') : 'Their LinkedIn profile could not be confirmed, so posts are not shown.'}</span>`}</p>
       ${src(l.postUrl, 'View latest post')}
     </li>`).join('');
   const activity = cp.capped
@@ -152,16 +153,18 @@ function people(d) {
   return panel('people', 'Company and people', 'LinkedIn and the company website', `
     ${facts}
     <div class="split split--divided">${activity}${topics}</div>
-    ${leaders ? `<div class="panel__block"><div class="block-head"><h3>Leaders</h3><p class="faint">The CEO or a founder, plus the senior people who post most recently</p></div><ul class="leaders">${leaders}</ul></div>` : ''}`);
+    ${leaders ? `<div class="panel__block"><div class="block-head"><h3>Leaders</h3><p class="faint">The CEO and founders, plus the senior people who post most recently</p></div><ul class="leaders">${leaders}</ul></div>` : ''}`);
 }
 
 function hiring(d) {
   const h = d.hiring;
-  if (!h || !h.total) return panel('hiring', 'Hiring', 'Careers page and job sites, last 30 days', missing('No open roles were found from the last 30 days.'));
+  if (!h || !h.total) return panel('hiring', 'Hiring', 'Careers page and job sites', missing('No open roles were found.'));
   const complete = h.complete !== false;
   const period = h.days ? `last ${h.days} days` : 'currently open';
   const source = complete ? `${h.sources ? 'Company careers page' : 'Open roles'}, ${period}` : `Job listings on ${(h.sources || []).map((s) => s.label).join(', ') || 'job sites'}, ${period}`;
   const senior = h.seniority.find((s) => s.label === 'Senior');
+  const dated = h.newRoles !== undefined && h.newRoles !== null;
+  const newest = h.analysed && h.analysed < h.total ? `${numFmt.format(h.analysed)} newest roles` : '';
   const recent = h.recent.map((r) => `
     <li>
       <span><strong>${esc(r.title)}</strong><br><span class="muted">${esc(r.meta || 'Location not stated')}</span></span>
@@ -169,17 +172,18 @@ function hiring(d) {
     </li>`).join('');
   return panel('hiring', 'Hiring', source, `
     ${statCards([
-      { label: complete ? 'Open roles' : 'Open roles found', value: String(h.total) },
+      { label: complete ? 'Open roles' : 'Open roles found', value: numFmt.format(h.total) },
+      ...(dated ? [{ label: 'New in last 30 days', value: numFmt.format(h.newRoles) }] : []),
       { label: 'Hiring pace', value: h.pace },
       { label: 'Largest hiring team', value: h.largestTeam },
-      { label: 'Senior roles', value: String(senior ? senior.count : 0) }
+      ...(dated ? [] : [{ label: 'Senior roles', value: String(senior ? senior.count : 0) }])
     ])}
     <p class="muted" style="margin-top:20px">${esc(h.note)}</p>
     <div class="panel__block split split--divided">
-      ${chart('By team', barsHTML(h.functions, { tone: 'series', label: 'Open roles by team', wide: true }), 'Open roles in each team')}
+      ${chart('By team', barsHTML(h.functions, { tone: 'series', label: 'Open roles by team', wide: true }), newest ? `Teams of the ${newest}` : 'Open roles in each team')}
       <div class="chart-stack">
-        ${chart('By seniority', barsHTML(h.seniority, { tone: 'series', label: 'Open roles by seniority', wide: true }), 'Open roles at each level')}
-        ${chart('By location', barsHTML(h.locations, { tone: 'series', label: 'Open roles by location', wide: true }), 'Open roles in each city')}
+        ${chart('By seniority', barsHTML(h.seniority, { tone: 'series', label: 'Open roles by seniority', wide: true }), newest ? `Levels of the ${newest}` : 'Open roles at each level')}
+        ${chart('By location', barsHTML(h.locations, { tone: 'series', label: 'Open roles by location', wide: true }), newest ? `Cities of the ${newest}` : 'Open roles in each city')}
       </div>
     </div>
     ${h.reading ? `<div class="panel__block"><p class="callout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>${esc(h.reading)}</span></p></div>` : ''}
@@ -203,7 +207,7 @@ function reviews(d) {
   if (!r) return panel('reviews', 'Customer reviews', '', missing('No public review profile was found for this company.'));
   const sources = r.sources && r.sources.length ? r.sources : [{ name: 'Trustpilot', rating: r.rating, total: r.total, url: r.url }];
   const multi = sources.length > 1;
-  const noun = (x) => (x.name === 'App Store' ? 'ratings' : 'reviews');
+  const noun = (x) => `${x.name === 'App Store' ? 'rating' : 'review'}${x.total === 1 ? '' : 's'}`;
   const names = sources.map((x) => x.name);
   const named = names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
   const toneFor = (stars) => (stars >= 4 ? 'pos' : stars === 3 ? 'neu' : 'neg');
@@ -244,12 +248,14 @@ function reviews(d) {
 function social(d) {
   const c = d.conversations;
   const title = 'Social sentiment';
-  const source = 'Reddit and X, last 30 days';
-  if (!c || !c.relevant) return panel('social', title, source, missing('No posts about this company were found on Reddit or X in the last 30 days.'));
+  const platforms = (c && c.platforms) || ['Reddit', 'X'];
+  const source = `${platforms.join(' and ')}, last 30 days`;
+  const partial = !platforms.includes('X');
+  if (!c || !c.relevant) return panel('social', title, source, missing(`No posts about this company were found on ${platforms.join(' or ')} in the last 30 days.${partial ? ' X could not be checked this time.' : ''}`));
   if (c.relevant < MIN_POSTS) {
     const posts = c.themes.map((t) => `<blockquote class="quote"><p>“${esc(t.quote)}”</p>${quoteFooter(t.where, t.url, 'View post')}</blockquote>`).join('');
     return panel('social', title, source, `
-      <p class="thin">Only ${c.relevant} relevant ${c.relevant === 1 ? 'post was' : 'posts were'} found, too few to measure mood or trends reliably, so they are listed instead. Little public conversation usually means a small or business-only customer base.</p>
+      <p class="thin">Only ${c.relevant} relevant ${c.relevant === 1 ? 'post was' : 'posts were'} found, too few to measure mood or trends reliably, so they are listed instead. ${partial ? 'X could not be checked this time, so there may be more.' : 'Little public conversation usually means a small or business-only customer base.'}</p>
       <div class="quotes">${posts}</div>`);
   }
   const m = c.mood;
@@ -293,7 +299,8 @@ function social(d) {
 function trending(d) {
   const k = d.keywords;
   const title = 'Trending keywords';
-  const source = 'Reddit and X, last 30 days';
+  const platforms = (k && k.platforms) || ['Reddit', 'X'];
+  const source = `${platforms.join(' and ')}, last 30 days`;
   if (!k || !k.top) return panel('trending', title, source, missing('There were too few trending posts in the communities around this company to find keywords.'));
   if (!k.top.length) return panel('trending', title, source, missing(`No specific names or phrases stood out in ${k.posts} trending posts from the communities around this company this month.`));
   const traction = !k.rising.length && k.traction && k.traction.length;
@@ -305,7 +312,7 @@ function trending(d) {
   const topics = (k.topics || []).map((t) => `<li class="topic"><span class="topic__name">${esc(t.label)}</span><span class="muted">${esc(t.description)}</span>${src(t.url, /^r\//.test(t.where || '') || /reddit\.com/.test(t.url || '') ? 'Example post on Reddit' : /^X/.test(t.where || '') || /(x|twitter)\.com/.test(t.url || '') ? 'Example post on X' : 'Example post')}</li>`).join('');
   const places = (k.places || []).map((p) => p.label).filter((p) => p.startsWith('r/'));
   const intro = places.length
-    ? `What communities around this company are talking about, from ${k.posts} trending posts in ${places.join(', ')} and on X, about ${k.scope}.`
+    ? `What communities around this company are talking about, from ${k.posts} trending posts in ${places.join(', ')}${platforms.includes('X') ? ' and on X' : ''}, about ${k.scope}.`
     : `What the wider market is talking about, from ${k.posts} recent posts about ${k.scope}.`;
   return panel('trending', title, source, `
     <p class="muted" style="margin-bottom:28px">${esc(intro)}</p>
@@ -375,6 +382,7 @@ function render(d) {
         ${summary(d)}${people(d)}${hiring(d)}${reviews(d)}${social(d)}${trending(d)}${news(d)}${about(d)}
       </div>
     </div>`;
+  keepLastWords(app);
   watchSections();
 }
 

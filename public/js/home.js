@@ -1,6 +1,7 @@
-import { esc, getJSON, normaliseSite, icons, mountLogo } from './common.js';
+import { esc, getJSON, normaliseSite, icons, mountLogo, keepLastWords } from './common.js';
 
 mountLogo();
+keepLastWords(document.querySelector('main') || document.body);
 document.querySelectorAll('[data-icon]').forEach((node) => { node.innerHTML = icons[node.dataset.icon] || ''; });
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -119,6 +120,7 @@ getJSON('data/presets.json')
         </span>
         <span class="sample__open">Open readout</span>
       </a>`).join('');
+    keepLastWords(list);
     spotlight(list);
   })
   .catch(() => {

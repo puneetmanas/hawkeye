@@ -23,7 +23,8 @@ Return:
  "identity": "two sentences that pin down this company: what it makes or sells, for whom, where it is based, and anything that sets it apart from similarly named companies",
  "ambiguous": true if the company name is also an everyday word, a common name, or shared by other known companies (e.g. Figure, Notion, Linear, Apple), otherwise false,
  "searchName": "the most specific name to search for: the plain name if it is distinctive, otherwise a qualified form people actually use, like 'Figure AI'",
- "searchTerms": ["2-4 exact terms people use when posting about this company: its searchName, distinctive product names, the company's own @handle; when ambiguous, never the bare everyday word"],
+ "products": ["0-4 distinctive names of products this company itself sells, other than the company name; never a market, job type or category such as 'GTM engineering'"],
+ "searchTerms": ["2-4 exact terms people use when posting about this company: its searchName, distinctive product names, the company's own @handle; never a market or category; when ambiguous, never the bare everyday word"],
  "exclude": ["0-4 words or phrases from unrelated posts that share the name (e.g. 'figure skating', 'action figure'); never a part of the company's own name"],
  "namesakes": ["0-5 other companies, products or things with the same or a similar name, with a few words on each, e.g. 'Figure Technology, a US fintech lender'"],
  "communities": ["4-5 large, active, English-language subreddit names (without r/) where this company's customers, users and wider market talk every day; real communities with tens of thousands of members or more; never the company's own subreddit"],
@@ -38,6 +39,24 @@ X handle found: ${page.xHandle ? '@' + page.xHandle : 'none'}
 LinkedIn page: ${linkedin ? `${linkedin.linkedinUrl}, ${clip(linkedin.industry, 60)}, ${clip(linkedin.hq, 80)}. ${clip(linkedin.description, 800)}` : 'not found'}
 Homepage text: ${clip(page.text, 5000)}
 About or team page text: ${clip(page.aboutText, 6000)}`, { tier: 'smart' });
+}
+
+export async function foundersFrom(company, results) {
+  if (!results.length) return { founders: [], founded: null };
+  const out = await gemini(`${RULES}
+These web search results may be about ${company.name} (${company.domain}): ${clip(company.identity, 400)}
+Different companies with similar names: ${(company.namesakes || []).join('; ') || 'none known'}
+${results.map((r, i) => `${i}. ${clip(r.title, 160)}. ${clip(r.description, 400)}`).join('\n')}
+Using only these results, name the founders and the current chief executive of this exact company, and the year it was founded.
+Leave out former leaders, investors, other employees and anyone from a different company with a similar name.
+Return {"founders": [{"name": "full name", "title": "e.g. Co-founder and CEO"}], "founded": the year as a number, or null if the results do not give it}`);
+  const plain = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const text = plain(results.map((r) => `${r.title} ${r.description}`).join(' '));
+  const year = Number(out?.founded);
+  return {
+    founders: (Array.isArray(out?.founders) ? out.founders : []).filter((f) => f && String(f.name || '').trim().includes(' ') && text.includes(plain(f.name).trim())).slice(0, 5),
+    founded: year > 1600 && new RegExp(`\\b${year}\\b`).test(text) ? year : null
+  };
 }
 
 export async function verifyCandidates(company, items) {
@@ -76,7 +95,7 @@ ${leaders.map(([name, posts]) => `${name}:\n${posts.map((p) => `- ${clip(p.text,
 Return {"postTopics": ["topic of company post 0", "topic of post 1", ...],
  "leaderSummaries": {"<leader name>": "one sentence, starting with a third-person verb such as Announces, Discusses or Shares, on what their latest posts cover; an empty string if the posts have no real text"}}
 In leader summaries cover only work: the company, its products, the industry, hiring and events. Leave out personal matters such as housing, health, family, money or disputes, even when a post links them to work.
-Use 3 to 5 distinct topic labels in total for the company posts, each 1-4 words, such as "Product launches", "Hiring and culture", "Customer stories", "Funding and press", "Events".`);
+Use 3 to 5 distinct topic labels in total for the company posts, each 1-4 words, such as "Product launches", "Hiring and culture", "Customer stories", "Funding and press", "Events". Never use two labels that overlap.`);
 }
 
 export async function extractJobs(company, url, markdown) {
@@ -184,6 +203,8 @@ export function matchPicks(picks, items) {
 export async function newsPicks(company, focus, items) {
   const out = await gemini(`${RULES}
 ${company} works in ${focus}. Pick up to 5 news items below that matter most to it.
+At most 2 may be published by ${company} itself, and only real announcements such as launches, funding, partnerships or senior hires; never its guides, how-to articles or behind-the-scenes posts. For the rest, prefer news from other publishers about its market, its competitors or its customers.
+Leave out an item from an unrelated field or country rather than stretch to link it; fewer than 5 is fine.
 ${items.map((n, i) => `${i}. ${clip(n.title, 200)} (${n.publisher})`).join('\n')}
 Copy each headline exactly as written, then explain that same headline.
 For "why", do not restate the headline. Say what it means in practice for ${company}, its customers or its competitors,
@@ -202,7 +223,9 @@ Write the company name exactly as given and use it instead of "the company". The
 when citing a rating, name the site or sites it comes from, for example "App Store and Google Play users rate smallcase 4.6 out of 5 across 145,850 ratings".
 Tone is "pos" for findings that are good for the company, "neg" for findings that are bad for it, and "neu" for the rest.
 Skip any finding based on fewer than 5 posts or reviews.
-When hiring.complete is false, the open roles are the ones found on job sites, so say "at least".
+When hiring.complete is false, the open roles are the ones found on job sites, so say "at least". When it is true, they are all the roles on the company's own careers page.
+Name a team as having the most openings only when hiring.leadingTeam gives it; otherwise do not single out any team or role. Never call a team or role the fastest growing: the facts hold no growth figures for hiring.
+When citing social mood, give the largest group first, and call it largely or mostly positive or negative only when that group is more than half of the posts.
 Facts: ${JSON.stringify(facts)}
 Return {"takeaways": [{"tone": "pos" | "neu" | "neg", "text": ""}]}`);
 }

@@ -2,7 +2,7 @@
 
 **Outside-in company intelligence.** Enter a company's website and get one clear readout built from publicly available information, in about two minutes.
 
-**[Try it live](https://gethawkeye.vercel.app)**, or open one of the ready-made sample readouts for Brex, Firecrawl and smallcase.
+**[Try it live](https://gethawkeye.vercel.app)**, or open one of the ready-made sample readouts for Brex, Clay and smallcase.
 
 ![Hawkeye link preview](public/assets/og.png)
 
@@ -27,13 +27,14 @@ Posts, reviews, roles and news link back to their sources wherever a public link
 
 1. **Look up.** Hawkeye reads the company's website and LinkedIn page, then shows you which company it found so you can confirm it.
 2. **Collect.** Six collectors run in parallel, each with a cap on how much it can fetch.
-3. **Check identity.** Many companies share a name. Leaders, apps, review pages and job listings are compared with the confirmed company, and anything that doesn't clearly match is dropped.
+3. **Check identity.** Many companies share a name. Leaders, apps, review pages and job listings are compared with the confirmed company, and anything that doesn't clearly match is dropped. The CEO and founders always appear, without a profile link when their LinkedIn profile can't be confirmed.
 4. **Analyse.** Gemini groups reviews and posts into themes and labels the mood. The counts, ratings and shares on the page are calculated in code.
 5. **Stream.** Progress and the finished readout are streamed to the browser in a single request.
 
 ## Decisions worth knowing about
 
 - **Gaps are shown, not filled.** When there is too little data for a figure, the readout says so.
+- **Claims need evidence.** A team is named as leading the hiring only when it is clearly ahead, a post counts only if it names the company, and a founding year is shown only when a source gives it.
 - **Readouts aren't stored online.** On the live site, a finished readout stays in the visitor's browser tab. The server keeps only daily usage counts, using a hashed visitor ID that changes every day.
 - **Limits protect a small budget.** There is a daily cap per visitor and for the whole site, plus a minimum balance check before each run.
 - **Only public websites can be looked up.** The address a visitor enters is checked at every connection and redirect, so the server can't be pointed at private or internal addresses.
@@ -70,6 +71,9 @@ server/api.js      request handling, shared by Vercel and the local server
 server/pipeline.js runs the collectors and assembles the readout
 server/collect.js  LinkedIn, Trustpilot, Reddit, X and news
 server/careers.js  job boards and job sites
+server/apps.js     App Store and Google Play reviews
+server/capterra.js Capterra reviews
+server/g2.js       G2 reviews
 server/analyse.js  prompts and text analysis
 server/limits.js   daily limits
 server/core.js     safe fetching, API clients and shared helpers

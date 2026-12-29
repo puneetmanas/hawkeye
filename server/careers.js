@@ -1,4 +1,4 @@
-import { fetchText, fetchJSON, firecrawl, firecrawlSearch, runActor, decodeEntities, toDate } from './core.js';
+import { fetchText, fetchJSON, firecrawl, firecrawlSearch, runActor, decodeEntities, toDate, onHost } from './core.js';
 import { extractJobs } from './analyse.js';
 
 const DAY = 86400000;
@@ -50,7 +50,8 @@ const FEEDS = {
   },
   async smartrecruiters(slug) {
     const data = await fetchJSON(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?limit=100`);
-    return (data?.content || []).map((j) => ({ title: j.name, location: [j.location?.city, j.location?.country?.toUpperCase()].filter(Boolean).join(', '), team: j.department?.label || '', date: toDate(j.releasedDate), url: `https://jobs.smartrecruiters.com/${slug}/${j.id}` }));
+    const list = (data?.content || []).map((j) => ({ title: j.name, location: [j.location?.city, j.location?.country?.toUpperCase()].filter(Boolean).join(', '), team: j.department?.label || '', date: toDate(j.releasedDate), url: `https://jobs.smartrecruiters.com/${slug}/${j.id}` }));
+    return Object.assign(list, { total: Number(data?.totalFound) || 0 });
   },
   async workday(slug) {
     const m = slug.match(/^([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?([A-Za-z0-9_-]+)/i);
@@ -66,18 +67,20 @@ const FEEDS = {
       return Number.isFinite(n) ? n : 99;
     };
     const out = [];
+    let total = 0;
     for (let offset = 0; offset < 200; offset += 20) {
       const res = await fetch(`${base}/wday/cxs/${tenant}/${siteName}/jobs`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset, searchText: '' }) }).catch(() => null);
       if (!res || !res.ok) break;
       const data = await res.json().catch(() => ({}));
       const list = data.jobPostings || [];
+      total = Math.max(total, Number(data.total) || 0);
       for (const j of list) {
         const days = ago(j.postedOn);
         out.push({ title: j.title, location: j.locationsText || '', team: '', date: days >= 99 ? new Date(Date.now() - 40 * DAY) : new Date(Date.now() - days * DAY), url: `${base}/${siteName}${j.externalPath || ''}` });
       }
-      if (list.length < 20 || list.some((j) => ago(j.postedOn) >= 99)) break;
+      if (list.length < 20) break;
     }
-    return out;
+    return Object.assign(out, { total });
   },
   async recruitee(slug) {
     const data = await fetchJSON(`https://${slug}.recruitee.com/api/offers/`);
@@ -88,27 +91,42 @@ const FEEDS = {
 const compact = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const bareName = (s) => compact(String(s || '').replace(/\b(inc|llc|ltd|limited|pvt|private|technologies|technology|tech|labs|corp|corporation|co|gmbh|hq|careers|jobs)\b\.?/gi, ''));
 
-async function careersBoard(name, site, links) {
+const CAREERS_PATH = /\/(careers?|jobs|join(-us)?|work-with-us|hiring|open-(positions|roles|jobs)|openings|vacancies)\/?$/i;
+
+function isCareersPage(link, host) {
+  try {
+    const u = new URL(link);
+    return onHost(u.hostname, host) && (/^(careers|jobs)\./i.test(u.hostname) || CAREERS_PATH.test(u.pathname));
+  } catch { return false; }
+}
+
+const linksIn = (page) => [...page.text.matchAll(/href=["']([^"'#]+)["']/gi)].map((m) => { try { return new URL(decodeEntities(m[1]), page.url).href; } catch { return ''; } }).filter(Boolean);
+
+const pageKey = (link) => link.replace(/^https?:\/\/(www\.)?/i, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
+
+export async function careersBoard(name, site, links) {
   const host = site.host.replace(/^www\./, '');
   let found = findBoard(links.join(' '));
   let careersUrl = '';
   let markdown = '';
   if (!found) {
-    careersUrl = links.find((l) => {
-      try {
-        const u = new URL(l);
-        const sameSite = u.hostname.replace(/^www\./, '').endsWith(host);
-        return sameSite && (/^(careers|jobs)\./i.test(u.hostname) || /\/(careers?|jobs|join(-us)?|work-with-us|hiring|open-positions|openings)\/?$/i.test(u.pathname));
-      } catch { return false; }
-    }) || links.find((l) => EXTERNAL_CAREERS.test(l)) || '';
-    if (careersUrl) {
-      const page = await fetchText(careersUrl);
-      found = findBoard(page.text);
-      if (!found) {
-        const fc = await firecrawl(careersUrl, ['rawHtml', 'markdown']);
-        if (fc?.rawHtml) found = findBoard(fc.rawHtml);
-        markdown = fc?.markdown || '';
-      }
+    const seen = new Set();
+    const fresh = (list) => list.filter((l) => { const k = pageKey(l); if (seen.has(k)) return false; seen.add(k); return true; });
+    const own = fresh(links.filter((l) => isCareersPage(l, host))).slice(0, 3);
+    const urls = own.length ? own : fresh(links.filter((l) => EXTERNAL_CAREERS.test(l))).slice(0, 1);
+    const pages = await Promise.all(urls.map((u) => fetchText(u)));
+    found = pages.map((p) => findBoard(p.text)).find(Boolean) || null;
+    if (!found) {
+      const deeper = fresh(pages.flatMap(linksIn).filter((l) => isCareersPage(l, host))).slice(0, 3);
+      const more = await Promise.all(deeper.map((u) => fetchText(u)));
+      found = more.map((p) => findBoard(p.text)).find(Boolean) || null;
+    }
+    const blocked = pages.findIndex((p) => !p.ok);
+    careersUrl = urls[Math.max(blocked, 0)] || '';
+    if (!found && careersUrl) {
+      const fc = await firecrawl(careersUrl, ['rawHtml', 'markdown']);
+      if (fc?.rawHtml) found = findBoard(fc.rawHtml);
+      markdown = fc?.markdown || '';
     }
   }
   if (!found) {
@@ -154,15 +172,13 @@ async function jobSites(name, country) {
 const roleKey = (j) => `${compact(j.title)}|${compact(String(j.location).split(',')[0])}`;
 
 export async function openRoles({ name, site, links = [], country = '' }) {
-  const since = Date.now() - 30 * DAY;
   const { found: board, careersUrl, markdown } = await careersBoard(name, site, links).catch(() => ({}));
   if (board) {
     const all = await FEEDS[board.board](board.slug).catch(() => []);
-    if (all.length) {
-      const roles = all.filter((j) => j.title && j.date && j.date.getTime() >= since)
-        .sort((a, b) => b.date - a.date).slice(0, MAX_ROLES)
-        .map((j) => ({ ...j, source: 'Careers page' }));
-      return { roles, complete: true, dated: true, listed: all.length };
+    const open = all.filter((j) => j.title);
+    if (open.length) {
+      const roles = open.sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, MAX_ROLES).map((j) => ({ ...j, source: 'Careers page' }));
+      return { roles, complete: true, dated: roles.some((j) => j.date), listed: Math.max(all.total || 0, open.length) };
     }
   }
   if (markdown && markdown.length > 200) {

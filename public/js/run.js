@@ -1,4 +1,4 @@
-import { CONFIG, esc, normaliseSite, icons, mountLogo } from './common.js';
+import { CONFIG, esc, normaliseSite, icons, mountLogo, keepLastWords } from './common.js';
 
 mountLogo();
 
@@ -7,8 +7,8 @@ const site = normaliseSite(new URLSearchParams(location.search).get('site'));
 
 const STEPS = [
   { key: 'profile', name: 'Company profile', detail: 'Size, location and founding year', sample: 'Found' },
-  { key: 'posts', name: 'Leaders and posts', detail: 'The CEO or a founder, and active senior people', sample: '17 posts' },
-  { key: 'roles', name: 'Open roles', detail: 'Careers page and job sites, last 30 days', sample: '18 roles' },
+  { key: 'posts', name: 'Leaders and posts', detail: 'The CEO, founders and active senior people', sample: '17 posts' },
+  { key: 'roles', name: 'Open roles', detail: 'The careers page first, then job sites', sample: '18 roles' },
   { key: 'reviews', name: 'Customer reviews', detail: 'Review sites and app stores', sample: '40 reviews' },
   { key: 'social', name: 'Social sentiment', detail: 'Reddit and X posts about the company', sample: '142 posts' },
   { key: 'trending', name: 'Trending keywords', detail: 'Trending posts in communities around the company', sample: '140 posts' },
@@ -46,6 +46,7 @@ function page(title, intro, body) {
       ${intro ? `<p class="run__intro">${esc(intro)}</p>` : ''}
     </div>
     <div class="run">${body}${aside}</div>`;
+  keepLastWords(app);
 }
 
 async function api(path, options) {

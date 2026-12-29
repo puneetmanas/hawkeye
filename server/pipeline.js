@@ -1,8 +1,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import path from 'node:path';
-import { ROOT, env, apifyBalance, timeAgo, savesRuns, decodeEntities } from './core.js';
+import { ROOT, env, apifyBalance, timeAgo, savesRuns, decodeEntities, onHost } from './core.js';
 import * as collect from './collect.js';
+import { isChief } from './collect.js';
 import * as ai from './analyse.js';
 import { appReviews } from './apps.js';
 import { g2Reviews } from './g2.js';
@@ -60,11 +61,17 @@ export async function guardBudget(message = 'New readouts are busy right now. Tr
   if (balance !== null && balance < Number(env('APIFY_MIN_BALANCE_USD', '0.3'))) throw new UserError(message);
 }
 
+export function supportedYear(year, texts) {
+  const y = Number(year);
+  return y > 1600 && y <= new Date().getFullYear() && texts.some((t) => new RegExp(`\\b(founded|established|started|launched|began|begun|since|incorporated|est\\.?)\\b[^.\\n]{0,60}\\b${y}\\b`, 'i').test(String(t || ''))) ? y : null;
+}
+
 export async function lookup(site) {
   const [page] = await Promise.all([collect.readWebsite(site), guardBudget('Hawkeye is busy right now. Try again later, or open a sample readout.')]);
   if (!page) throw new UserError('We could not open that website. Check the address and try again.');
   const byLink = page.linkedinUrl ? await safe('profile', () => collect.linkedinCompany(page.linkedinUrl), null) : null;
   const info = await ai.lookupCompany(site, page, byLink);
+  info.founded = supportedYear(info.founded, [page.description, page.text, page.aboutText, byLink?.description]);
   const name = String(info.name || page.siteName || site.host).trim();
   const company = byLink || await safe('profile', () => collect.linkedinCompany('', name, site.host), null);
   const ambiguous = info.ambiguous === true || info.ambiguous === 'true';
@@ -72,11 +79,14 @@ export async function lookup(site) {
   let terms = listFrom(info.searchTerms, 4);
   if (ambiguous) terms = terms.filter((t) => t.toLowerCase() !== name.toLowerCase());
   const exclude = listFrom(info.exclude, 4).filter((e) => ![name, ...terms].some((t) => t.toLowerCase().includes(e.toLowerCase())));
+  const products = listFrom(info.products, 4);
+  terms = terms.filter((t) => collect.namesCompany(t, { name, host: site.host, handle: page.xHandle, products }));
   if (!terms.some((t) => t.toLowerCase() === searchName.toLowerCase())) terms.unshift(searchName);
   if (page.xHandle && !terms.some((t) => t.toLowerCase() === `@${page.xHandle.toLowerCase()}`)) terms.push(`@${page.xHandle}`);
   const siteLeaders = (info.leaders || []).slice(0, 6)
     .map((l) => ({ name: String(l.name || '').trim(), title: String(l.title || '').trim(), linkedin: linkFor(String(l.name || ''), page.leaderLinks), source: 'site' }))
-    .filter((l) => l.name && isProfileUrl(l.linkedin));
+    .map((l) => ({ ...l, linkedin: isProfileUrl(l.linkedin) ? l.linkedin : '' }))
+    .filter((l) => l.name && (l.linkedin || isChief(l) || collect.isFounder(l.title)));
   const identity = {
     name,
     domain: site.host,
@@ -104,16 +114,46 @@ export async function lookup(site) {
   return { details, state };
 }
 
+async function fillFounders(lk, name) {
+  const listed = (lk.info.founders || []).filter((f) => f && f.name);
+  if ([...listed, ...lk.siteLeaders].some(isChief)) return [];
+  const identity = lk.identity || { name, domain: lk.site.host };
+  const results = await safe('founders', () => collect.founderResults(name, lk.site.host), []);
+  const found = await safe('founders', () => ai.foundersFrom(identity, results), { founders: [], founded: null });
+  const added = found.founders.filter((f) => !listed.some((l) => collect.sameName(l.name, f.name)));
+  const titled = listed.map((l) => found.founders.find((f) => collect.sameName(f.name, l.name) && isChief(f)) || l);
+  if (!listed.length || !lk.info.founded) lk.info.founded = found.founded;
+  lk.info.founders = [...titled, ...added];
+  if (lk.identity) lk.identity.founders = lk.info.founders;
+  return results;
+}
+
 export async function shortlist(lk, name) {
-  const known = (lk.info.founders || []).map((f) => ({ name: String(f.name || '').trim(), title: String(f.title || 'Founder').trim() })).filter((f) => f.name);
+  const results = await fillFounders(lk, name);
+  const linked = lk.siteLeaders.filter((l) => l.linkedin);
+  const known = [];
+  for (const f of [...(lk.info.founders || []), ...lk.siteLeaders.filter((l) => isChief(l) || collect.isFounder(l.title))]) {
+    const person = { name: String(f.name || '').trim(), title: String(f.title || 'Founder').trim() };
+    if (person.name && !known.some((k) => collect.sameName(k.name, person.name))) known.push(person);
+  }
+  const isKnown = (n) => known.some((k) => collect.sameName(k.name, n));
+  const unlinked = known.filter((k) => !linked.some((l) => collect.sameName(l.name, k.name)));
   const label = String(lk.site?.host || '').split('.')[0];
   const aliases = [lk.identity?.searchName, !lk.identity?.ambiguous && label.length >= 4 ? label : ''].filter(Boolean);
-  const found = await safe('leaders', () => collect.findLeaders(name, 5, known, aliases), []);
-  const isKnown = (n) => known.some((k) => k.name.toLowerCase() === n.toLowerCase());
-  const all = lk.siteLeaders.map((l) => ({ ...l, founder: collect.isFounder(l.title) || isKnown(l.name) }));
-  for (const f of found) if (!all.some((l) => collect.samePerson(l, f))) all.push(f);
-  const rank = (l) => (isChief(l) ? 0 : l.founder ? 1 : 2);
-  return all.map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(({ l }) => l).slice(0, 5);
+  const { leaders: found, gone } = await safe('leaders', () => collect.findLeaders(name, 5, unlinked, aliases, results, lk.site.host), { leaders: [], gone: [] });
+  const all = linked.map((l) => ({ ...l, known: isKnown(l.name), founder: collect.isFounder(l.title) || isKnown(l.name) }));
+  for (const f of found) if (!all.some((l) => collect.samePerson(l, f))) all.push({ ...f, known: isKnown(f.name) });
+  for (const k of unlinked) if (!gone.includes(k.name) && !all.some((l) => collect.sameName(l.name, k.name))) all.push({ ...k, linkedin: '', known: true, founder: true, source: 'known' });
+  return orderLeaders(all);
+}
+
+const ONLY_CHIEF = /^(ceo|chief executive( officer)?)$/i;
+
+export function orderLeaders(all) {
+  const settled = all.some((l) => l.known && isChief(l));
+  const rank = (l) => (isChief(l) ? (l.known ? 0 : 1) : l.founder ? 2 : 3);
+  return all.filter((l) => !(settled && !l.known && ONLY_CHIEF.test(String(l.title).trim())))
+    .map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(({ l }) => l).slice(0, 6);
 }
 
 const slugOf = (url) => (String(url || '').match(/linkedin\.com\/company\/([^/?#]+)/i) || [])[1]?.toLowerCase() || '';
@@ -122,7 +162,7 @@ export async function verifyAll(identity, groups) {
   const items = [];
   const add = (kind, key, text) => { items.push({ id: key, kind, text }); return key; };
   const own = slugOf(identity.linkedinUrl);
-  const leaders = (groups.leaders || []).map((l, i) => ({ l, key: l.source === 'site' ? null : add('person', `L${i}`, `${l.name}, ${l.title}. ${l.evidence || ''}`) }));
+  const leaders = (groups.leaders || []).map((l, i) => ({ l, key: !l.linkedin || l.source === 'site' ? null : add('person', `L${i}`, `${l.name}, ${l.title}. ${l.evidence || ''}`) }));
   const apps = (groups.apps || []).map((a, i) => ({ a, key: a.verified ? null : add('app', `A${i}`, a.evidence || `${a.name} app ${a.app}`) }));
   const sites = (groups.reviewSites || []).map((x, i) => ({ x, key: add('review site', `S${i}`, x.evidence || `${x.name} listing ${x.url}`) }));
   const roles = (groups.roles || []).map((r, i) => {
@@ -133,10 +173,15 @@ export async function verifyAll(identity, groups) {
   });
   const verdicts = items.length ? await safe('verify', () => ai.verifyCandidates(identity, items), {}) : {};
   const failed = items.length > 0 && !Object.keys(verdicts).length;
-  const known = (n) => (identity.founders || []).some((f) => String(f.name).toLowerCase() === String(n).toLowerCase());
+  const known = (l) => l.known || (identity.founders || []).some((f) => collect.sameName(f.name, l.name));
   const ok = (key) => verdicts[key] === 'same';
+  const judge = ({ l, key }) => {
+    if (!key) return l;
+    if (known(l)) return verdicts[key] === 'different' ? { ...l, linkedin: '', alternates: [] } : l;
+    return !failed && ok(key) ? l : null;
+  };
   const kept = {
-    leaders: leaders.filter(({ l, key }) => (!key || (failed ? known(l.name) : ok(key)))).map(({ l }) => l),
+    leaders: leaders.map(judge).filter(Boolean),
     apps: apps.filter(({ a, key }) => !key || (!failed && ok(key))).map(({ a }) => a),
     reviewSites: sites.filter(({ key }) => !failed && ok(key)).map(({ x }) => x),
     roles: roles.filter(({ key, pass }) => (key ? !failed && ok(key) : pass)).map(({ r }) => r)
@@ -159,15 +204,12 @@ export function createGate(identity, kinds) {
   return (kind, groups) => { got[kind] = groups || {}; if (kinds.every((k) => k in got)) release(); return result; };
 }
 
-const isChief = (l) => /\b(ceo|chief executive)\b/i.test(String(l.title || ''));
-
 export function chooseLeaders(people, byName) {
   const posts = (l) => byName[l.name] || [];
   const recency = (a, b) => ((posts(b)[0]?.date || 0) - (posts(a)[0]?.date || 0)) || (posts(b).length - posts(a).length);
-  const key = people.find(isChief) || people.filter((l) => l.founder).sort(recency)[0] || null;
-  const room = key && posts(key).length ? 2 : 3;
-  const active = people.filter((l) => l !== key && posts(l).length).sort(recency).slice(0, room);
-  return [key, ...active].filter(Boolean);
+  const core = [...people.filter(isChief), ...people.filter((l) => !isChief(l) && l.founder).sort(recency)].slice(0, 3);
+  const active = people.filter((l) => !core.includes(l) && posts(l).length).sort(recency).slice(0, 4 - core.length);
+  return [...core, ...active];
 }
 
 export async function runReadout(lk, emit = () => {}, saved = {}) {
@@ -197,7 +239,7 @@ export async function runReadout(lk, emit = () => {}, saved = {}) {
       const people = saved.posts ? saved.posts.chosen : await shortlist(lk, company?.name || opts.name);
       verification = await submit('leaders', { leaders: people });
       const [own, byName] = await Promise.all([companyPostsJob, saved.posts ? saved.posts.leaders : collect.leaderPosts(verification.leaders).catch(() => ({}))]);
-      const chosen = chooseLeaders(verification.leaders, byName);
+      const chosen = chooseLeaders(verification.leaders, byName).map((l) => ({ ...collect.activeProfile(l, byName[l.name]), checked: l.name in byName }));
       return { own, chosen, leaders: Object.fromEntries(chosen.map((l) => [l.name, byName[l.name] || []])) };
     },
     roles: async () => {
@@ -229,7 +271,7 @@ export async function runReadout(lk, emit = () => {}, saved = {}) {
   };
   const describe = {
     posts: (r) => `${r.own.length + Object.values(r.leaders).flat().length} posts`,
-    roles: (r) => `${r.roles.length} ${r.roles.length === 1 ? 'role' : 'roles'}`,
+    roles: (r) => { const n = r.complete ? Math.max(r.listed || 0, r.roles.length) : r.roles.length; return `${numFmt.format(n)} ${n === 1 ? 'role' : 'roles'}`; },
     reviews: (r) => { const all = reviewSources(r); if (!all.length) return 'No review profile'; const n = all.reduce((t, x) => t + x.positive.length + x.negative.length, 0); return `${n} ${n === 1 ? 'review' : 'reviews'}`; },
     social: (r) => `${r.length} posts`,
     trending: (r) => `${r.length} posts`,
@@ -272,16 +314,14 @@ export async function runReadout(lk, emit = () => {}, saved = {}) {
   ]);
   const teams = listOf(teamsOut, 'teams');
   const labels = listOf(labelsOut, 'posts');
-  const picks = listOf(picksOut, 'picks');
+  const picks = limitOwnNews(listOf(picksOut, 'picks'), newsItems, opts.name, lk.site.host);
 
-  const readout = assemble({ id, lk, opts, company, posts, postsAi, roles, complete: hiringData.complete, dated: hiringData.dated, teams, tp, sources, pool, reviewAi, social, labels, communityPosts, places, candidates, trendAi, newsItems, picks });
+  const readout = assemble({ id, lk, opts, company, posts, postsAi, roles, complete: hiringData.complete, dated: hiringData.dated, listed: hiringData.listed, teams, tp, sources, pool, reviewAi, social, labels, trending: results.trending, communityPosts, places, candidates, trendAi, newsItems, picks });
   readout.verification = verification ? { removed: verification.removed, checked: verification.checked, failed: verification.failed } : null;
-  const tk = await safe('takeaways', () => ai.takeaways(factsFor(readout)), {});
-  const rank = { pos: 0, neu: 1, neg: 2 };
-  const thin = (readout.reviews?.sources || []).filter((x) => x.total < 5).map((x) => x.name.toLowerCase());
-  const biggest = (text) => Math.max(0, ...(String(text).replace(/\d+\.\d+/g, ' ').replace(/out of 5\b/gi, ' ').match(/\d[\d,]*/g) || []).map((n) => Number(n.replace(/,/g, ''))));
-  const ownName = (text) => (text.toLowerCase().startsWith(opts.name.toLowerCase()) ? opts.name + text.slice(opts.name.length) : text);
-  readout.summary.takeaways = listOf(tk, 'takeaways').filter((t) => t.text && biggest(t.text) >= 5 && !thin.some((name) => String(t.text).toLowerCase().includes(name))).map((t) => ({ tone: rank[t.tone] !== undefined ? t.tone : 'neu', text: ownName(sentence(t.text)) })).sort((a, b) => rank[a.tone] - rank[b.tone]);
+  const write = async () => keepTakeaways(listOf(await safe('takeaways', () => ai.takeaways(factsFor(readout)), {}), 'takeaways'), readout);
+  const first = await write();
+  const second = first.length < 3 ? await write() : [];
+  readout.summary.takeaways = second.length > first.length ? second : first;
 
   saveFile(DIRS.readouts, `${id}.json`, readout);
   set('write', 'done', 'Ready');
@@ -318,6 +358,67 @@ function countBy(items) {
   return [...map.entries()].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
 }
 
+export function leadingTeam(byTeam) {
+  const [first, second] = byTeam.filter((t) => t.label !== 'Other');
+  if (!first || first.count < 3) return null;
+  const next = second ? second.count : 0;
+  return first.count - next >= 2 && first.count >= next * 1.25 ? first : null;
+}
+
+function teamSpread(byTeam) {
+  const named = byTeam.filter((t) => t.label !== 'Other').length;
+  return named > 1 ? `Openings are spread across ${named} teams, with none clearly ahead.` : '';
+}
+
+const HIRING_TALK = /\b(roles?|openings?|hiring|hires?|vacanc(y|ies)|positions?|recruit(ing|ment)?)\b/i;
+const TEAM_LEAD = /\b(most|mostly|mainly|largest|biggest|lead(s|ing)?|led|top|majority|dominat(es?|ing)|concentrated|focus(ed|es)?|priorit(y|ises|izes))\b/i;
+
+export function overstatesHiring(text, hiring) {
+  if (!hiring || !HIRING_TALK.test(text)) return false;
+  return /\bfast(er|est)?\b|\bgrow(s|n|ing|th)?\b/i.test(text) || (!hiring.leadingTeam && TEAM_LEAD.test(text));
+}
+
+const SOCIAL_TALK = /\b(posts?|mood|sentiment|social|mentions?|conversations?)\b/i;
+const mostly = (words) => new RegExp(`\\b(largely|mostly|mainly|overwhelmingly|predominantly|generally|strongly|highly|majority|most)\\b(?:(?!\\bneutral\\b)[^.,;]){0,60}\\b(${words})\\b`, 'i');
+const MOSTLY_GOOD = mostly('positive|favou?rable');
+const MOSTLY_BAD = mostly('negative|unfavou?rable|critical');
+
+export function overstatesMood(text, mood) {
+  const total = mood ? mood.positive + mood.neutral + mood.negative : 0;
+  if (!total || !SOCIAL_TALK.test(text)) return false;
+  return (MOSTLY_GOOD.test(text) && mood.positive / total <= 0.5) || (MOSTLY_BAD.test(text) && mood.negative / total <= 0.5);
+}
+
+const TONE_RANK = { pos: 0, neu: 1, neg: 2 };
+
+function toneOf(t) {
+  if (/\brat(e|es|ed|ing|ings)\b|\breview/i.test(t.text)) return t.tone;
+  if (HIRING_TALK.test(t.text) && !SOCIAL_TALK.test(t.text)) return 'neu';
+  return SOCIAL_TALK.test(t.text) && /\bneutral\b/i.test(t.text) ? 'neu' : t.tone;
+}
+
+export function keepTakeaways(list, readout) {
+  const thin = (readout.reviews?.sources || []).filter((x) => x.total < 5).map((x) => x.name.toLowerCase());
+  const biggest = (text) => Math.max(0, ...(String(text).replace(/\d+\.\d+/g, ' ').replace(/out of 5\b/gi, ' ').match(/\d[\d,]*/g) || []).map((n) => Number(n.replace(/,/g, ''))));
+  const name = readout.company.name;
+  const ownName = (text) => (text.toLowerCase().startsWith(name.toLowerCase()) ? name + text.slice(name.length) : text);
+  return list
+    .filter((t) => t && t.text && biggest(t.text) >= 5 && !overstatesHiring(t.text, readout.hiring) && !overstatesMood(t.text, readout.conversations?.mood) && !thin.some((x) => String(t.text).toLowerCase().includes(x)))
+    .map((t) => ({ tone: TONE_RANK[t.tone] === undefined ? 'neu' : toneOf(t), text: ownName(sentence(t.text)) }))
+    .sort((x, y) => TONE_RANK[x.tone] - TONE_RANK[y.tone]);
+}
+
+export function limitOwnNews(picks, items, name, host, max = 2) {
+  const plain = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  let own = 0;
+  return picks.filter((p) => {
+    const by = items[Number(p.i)]?.publisher;
+    if (!by || (plain(by) !== plain(name) && !onHost(by, host))) return true;
+    own += 1;
+    return own <= max;
+  });
+}
+
 const SHORT_TEAM = { 'Sales and partnerships': 'Sales', 'Product and design': 'Product', 'Data and analytics': 'Data', 'Risk and compliance': 'Risk', 'Finance and legal': 'Finance', 'People and HR': 'People', 'Customer support': 'Support' };
 
 function level(title) {
@@ -343,7 +444,7 @@ export function accusesOthers(text, ownNames) {
 const quoteText = (s) => { const t = decodeEntities(String(s || '')).replace(/\s+/g, ' ').trim(); if (t.length <= 240) return t; const cut = t.slice(0, 240); return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 180))}…`; };
 
 export function assemble(ctx) {
-  const { id, lk, opts, company, posts, postsAi, roles, complete, dated, teams, tp, sources, pool, reviewAi, social, labels, communityPosts, places, candidates, trendAi, newsItems, picks } = ctx;
+  const { id, lk, opts, company, posts, postsAi, roles, complete, dated, listed, teams, tp, sources, pool, reviewAi, social, labels, communityPosts, places, candidates, trendAi, newsItems, picks } = ctx;
   const now = new Date();
   const info = lk.info;
   const range = company?.range || {};
@@ -378,7 +479,7 @@ export function assemble(ctx) {
         initials: l.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(),
         name: l.name,
         title: l.title,
-        lastPosted: p[0] ? timeAgo(p[0].date, now) : 'Not in the last 3 months',
+        lastPosted: p[0] ? timeAgo(p[0].date, now) : l.linkedin && l.checked !== false ? 'Not in the last 3 months' : 'Not available',
         summary: p.length ? sentence((postsAi.leaderSummaries || {})[l.name] || '') : '',
         profile: l.linkedin || '',
         postUrl: p[0]?.url || ''
@@ -388,26 +489,37 @@ export function assemble(ctx) {
 
   let hiring = null;
   if (roles.length) {
-    const functions = countBy(roles.map((_, i) => teams[i] || 'Other')).slice(0, 6);
-    const top = functions[0];
+    const byTeam = countBy(roles.map((_, i) => teams[i] || 'Other'));
+    const functions = [...byTeam.filter((t) => t.label !== 'Other'), ...byTeam.filter((t) => t.label === 'Other')].slice(0, 6);
+    const lead = leadingTeam(byTeam);
+    const open = complete ? Math.max(Number(listed) || 0, roles.length) : roles.length;
+    const fresh = complete && dated !== false ? roles.filter((r) => r.date && now - r.date <= 30 * DAY).length : null;
     const mid = range.start ? (range.end ? (range.start + range.end) / 2 : range.start) : 0;
-    const share = mid ? (roles.length / mid) * 100 : 0;
+    const share = mid ? ((fresh ?? open) / mid) * 100 : 0;
     const pace = !complete || !mid ? 'Unknown' : share >= 3 ? 'High' : share >= 1 ? 'Medium' : 'Low';
-    const lo = range.end ? ((roles.length / range.end) * 100).toFixed(1) : null;
-    const hi = range.start ? ((roles.length / range.start) * 100).toFixed(1) : null;
+    const lo = range.end ? ((open / range.end) * 100).toFixed(1) : null;
+    const hi = range.start ? ((open / range.start) * 100).toFixed(1) : null;
     const sorted = roles.map((r, i) => ({ ...r, team: teams[i] || '' })).sort((a, b) => (b.date || 0) - (a.date || 0));
     hiring = {
-      total: roles.length,
+      total: open,
+      newRoles: fresh,
+      analysed: roles.length,
       complete,
-      days: dated === false ? null : 30,
+      days: complete ? null : 30,
       pace,
-      largestTeam: SHORT_TEAM[top.label] || top.label,
-      note: `${top.label} has the most openings, ${top.count} of ${roles.length}.${complete && lo && hi ? ` In total, ${roles.length} openings is about ${lo}% to ${hi}% of a ${rangeLabel} person team.` : ''}${complete ? '' : ' These are the roles found on job sites, so the company may have more, and hiring pace cannot be judged from a partial count.'}`,
+      leadingTeam: lead ? lead.label : null,
+      largestTeam: lead ? SHORT_TEAM[lead.label] || lead.label : roles.length < 3 ? 'Too few roles' : 'No clear lead',
+      note: [
+        complete && `${numFmt.format(open)} ${open === 1 ? 'role is' : 'roles are'} open${fresh === null ? '' : `, ${fresh === open && open > 1 ? 'all' : numFmt.format(fresh)} posted in the last 30 days`}.`,
+        lead ? `${lead.label} has the most openings, ${lead.count} of ${roles.length}${roles.length < open ? ' newest roles' : ''}.` : teamSpread(byTeam),
+        complete && lo && hi && Number(hi) <= 100 && `Open roles equal about ${lo}% to ${hi}% of a ${rangeLabel} person team.`,
+        !complete && 'These are the roles found on job sites, so the company may have more, and hiring pace cannot be judged from a partial count.'
+      ].filter(Boolean).join(' '),
       functions,
       seniority: countBy(roles.map((r) => level(r.title))),
       locations: countBy(roles.map((r) => (r.location || 'Not stated').split(',')[0].trim())).slice(0, 4),
       sources: countBy(roles.map((r) => r.source)),
-      reading: top.count / roles.length >= 0.4 && roles.length >= 5 ? `Hiring is concentrated in one team: ${top.count} of ${roles.length} openings are in ${top.label.toLowerCase()}.` : '',
+      reading: lead && lead.count / roles.length >= 0.4 && roles.length >= 5 ? `Hiring is concentrated in one team: ${lead.count} of ${roles.length} openings are in ${lead.label.toLowerCase()}.` : '',
       recent: sorted.slice(0, 5).map((r) => ({ title: r.title, meta: [r.team, r.location].filter(Boolean).join(', '), posted: r.date ? timeAgo(r.date, now) : '', source: r.source, url: r.url }))
     };
   }
@@ -449,9 +561,11 @@ export function assemble(ctx) {
   }
 
   const ownNames = [opts.name, lk.page?.xHandle];
-  const rel = social.map((p, i) => ({ ...p, ...(labels[i] || {}) })).filter((p) => p.relevant === true || p.relevant === 'true')
+  const own = { name: opts.name, host: lk.site.host, handle: lk.page?.xHandle || '', products: listFrom(info.products, 4) };
+  const rel = social.map((p, i) => ({ ...p, ...(labels[i] || {}) })).filter((p) => (p.relevant === true || p.relevant === 'true') && collect.namesCompany(p.text, own))
     .map((p) => ({ ...p, quotable: p.quotable !== false && !accusesOthers(p.text, ownNames) }));
-  let conversations = null;
+  const platforms = (list) => (list?.xDown ? ['Reddit'] : ['Reddit', 'X']);
+  let conversations = social.xDown && !social.length ? { relevant: 0, platforms: platforms(social), themes: [], where: [] } : null;
   if (social.length) {
     const start = now - 30 * DAY;
     const buckets = [0, 0, 0, 0];
@@ -473,6 +587,7 @@ export function assemble(ctx) {
       return { label: t.label, tone, count: t.count, share: `${Math.round((n[tone] / t.count) * 100)}% ${toneWord[tone]}`, quote: quoteText(q.text), where: `${q.platform}, ${timeAgo(q.date, now).toLowerCase()}`, url: q.url || '' };
     }).sort((a, b) => (a.tone === b.tone ? b.count - a.count : toneRank[a.tone] - toneRank[b.tone]));
     conversations = {
+      platforms: platforms(social),
       capped,
       relevant: rel.length,
       weekly: buckets.map((count, i) => ({ label: label(i), count })),
@@ -506,6 +621,7 @@ export function assemble(ctx) {
       .sort((a, b) => b.ratio - a.ratio).slice(0, 4)
       .map(({ c, ratio }) => ({ label: c.label || c.term, change: ratio >= 99 ? 'New' : `${ratio.toFixed(1)}×` }));
     keywords = {
+      platforms: platforms(ctx.trending),
       posts: communityPosts.length,
       canCompare,
       scope: trendAi.scope || info.focus || '',
@@ -521,7 +637,7 @@ export function assemble(ctx) {
   }
 
   const news = picks.map((p) => ({ p, n: newsItems[Number(p.i)] })).filter((x) => x.n).slice(0, 5)
-    .map(({ p, n }) => ({ type: ['Regulation', 'Industry', 'Company'].includes(p.type) ? p.type : 'Industry', publisher: n.publisher, date: longDate.format(n.date), headline: n.title, why: p.why || '', url: n.url }));
+    .map(({ p, n }) => ({ type: p.type === 'Regulation' || (p.type === 'Company' && collect.namesCompany(`${n.title} ${n.publisher}`, own)) ? p.type : 'Industry', publisher: n.publisher, date: longDate.format(n.date), headline: n.title, why: p.why || '', url: n.url }));
 
   const mood = conversations?.mood;
   const moodTotal = mood ? mood.positive + mood.neutral + mood.negative : 0;
@@ -535,7 +651,7 @@ export function assemble(ctx) {
     summary: {
       stats: [
         { label: 'Employees', value: rangeLabel || 'Not public' },
-        { label: complete || !roles.length ? 'Open roles' : 'Open roles found', value: String(roles.length) },
+        { label: complete || !roles.length ? 'Open roles' : 'Open roles found', value: numFmt.format(hiring ? hiring.total : 0) },
         reviews ? { label: 'Customer rating', value: reviews.rating, unit: '/ 5' } : { label: 'Customer rating', value: 'None' },
         moodTotal >= 20 ? { label: 'Positive mood', value: String(Math.round((mood.positive / moodTotal) * 100)), unit: '%' } : { label: 'Positive mood', value: 'Too few' }
       ],
@@ -548,11 +664,11 @@ export function assemble(ctx) {
     keywords,
     news,
     coverage: [
-      { section: 'Company and people', basis: `LinkedIn company page${posts.chosen.length ? `, and the latest posts of ${posts.chosen.length} leaders: the chief executive or a founder, plus the senior people who post most recently` : ''}`, period: 'Last 90 days' },
-      { section: 'Hiring', basis: complete ? `${roles.length} roles ${dated === false ? 'listed' : 'posted'} on the company's careers page` : `${roles.length} roles found in job listings on LinkedIn and Wellfound`, period: dated === false ? 'Currently open' : 'Last 30 days' },
+      { section: 'Company and people', basis: `LinkedIn company page${posts.chosen.length ? `, and the latest posts of ${posts.chosen.length} leaders: the chief executive and founders, plus the senior people who post most recently` : ''}`, period: 'Last 90 days' },
+      { section: 'Hiring', basis: complete ? `${numFmt.format(hiring?.total || 0)} roles listed on the company's careers page${hiring && hiring.analysed < hiring.total ? `, with teams, levels and cities from the ${hiring.analysed} newest` : ''}` : `${roles.length} roles found in job listings on LinkedIn and Wellfound`, period: complete ? 'Currently open' : 'Last 30 days' },
       { section: 'Customer reviews', basis: reviews ? `${listWords(reviews.sources.map((x) => x.name))}: ratings from ${numFmt.format(reviews.total)} reviews, plus the newest positive and negative reviews from each` : 'No review profile was found on Trustpilot, the App Store or Google Play', period: 'Newest reviews' },
-      { section: 'Social sentiment', basis: `${rel.length} relevant posts about the company on Reddit and X, from ${social.length} found`, period: 'Last 30 days' },
-      { section: 'Trending keywords', basis: `${communityPosts.length} trending posts${placeNames.length ? ` in ${placeNames.join(', ')}` : ''} and top posts on X about the company's market`, period: 'Last 30 days' },
+      { section: 'Social sentiment', basis: `${rel.length} relevant posts about the company on ${platforms(social).join(' and ')}, from ${social.length} found`, period: 'Last 30 days' },
+      { section: 'Trending keywords', basis: `${communityPosts.length} trending posts${placeNames.length ? ` in ${placeNames.join(', ')}` : ''}${ctx.trending?.xDown ? '' : ' and top posts on X'} about the company's market`, period: 'Last 30 days' },
       { section: 'News', basis: 'Published news coverage of the company and its sector, linked to each original article', period: 'Last 30 days' }
     ]
   };
@@ -563,7 +679,7 @@ export function factsFor(r) {
     company: r.company.name,
     industry: r.company.industry,
     employees: r.company.employees,
-    hiring: r.hiring && { openRoles: r.hiring.total, complete: r.hiring.complete, pace: r.hiring.pace, teams: r.hiring.functions.slice(0, 3) },
+    hiring: r.hiring && { openRoles: r.hiring.total, newInLast30Days: r.hiring.newRoles, complete: r.hiring.complete, pace: r.hiring.pace, leadingTeam: r.hiring.leadingTeam, teams: r.hiring.leadingTeam ? r.hiring.functions.slice(0, 3) : undefined, spread: r.hiring.leadingTeam ? undefined : 'no team is clearly ahead' },
     reviews: r.reviews && { rating: r.reviews.rating, total: r.reviews.total, bySource: r.reviews.sources.filter((x) => x.total >= 5).map((x) => `${x.name}: ${x.rating} from ${x.total}`), liked: r.reviews.positive.themes.slice(0, 3), disliked: r.reviews.negative.themes.slice(0, 3) },
     social: r.conversations && r.conversations.relevant >= 20 && { relevantPosts: r.conversations.relevant, mood: r.conversations.mood, themes: r.conversations.themes.map((t) => `${t.label} (${t.count}, ${t.share})`) },
     communityTalk: r.keywords && r.keywords.topics.map((t) => t.label),

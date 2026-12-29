@@ -1,0 +1,635 @@
+{
+ "id": "clay-20261229-1a1e",
+ "sample": false,
+ "generatedAt": "2026-12-29T18:14:09.412Z",
+ "window": {
+  "label": "29 Nov 2026 to 29 Dec 2026",
+  "days": 30,
+  "postsDays": 90
+ },
+ "company": {
+  "name": "Clay",
+  "website": "https://clay.com",
+  "domain": "clay.com",
+  "industry": "Sales technology",
+  "focus": "Automated go-to-market research and workflows",
+  "hq": "New York City, NY, United States",
+  "employees": "501–1,000",
+  "founded": 2017,
+  "linkedinUrl": "https://www.linkedin.com/company/grow-with-clay"
+ },
+ "summary": {
+  "stats": [
+   {
+    "label": "Employees",
+    "value": "501–1,000"
+   },
+   {
+    "label": "Open roles",
+    "value": "54"
+   },
+   {
+    "label": "Customer rating",
+    "value": "2.9",
+    "unit": "/ 5"
+   },
+   {
+    "label": "Positive mood",
+    "value": "36",
+    "unit": "%"
+   }
+  ],
+  "takeaways": [
+   {
+    "tone": "neu",
+    "text": "Social media users express a mostly neutral sentiment toward Clay, with 23 out of 39 relevant posts categorized as neutral."
+   },
+   {
+    "tone": "neu",
+    "text": "Clay has 54 open roles listed on its careers page."
+   },
+   {
+    "tone": "neg",
+    "text": "Trustpilot reviewers rate Clay 2.8 out of 5 across 28 reviews."
+   },
+   {
+    "tone": "neg",
+    "text": "Complex workflow and bad support are the most cited complaints, each mentioned by 5 reviewers."
+   }
+  ]
+ },
+ "people": {
+  "facts": [
+   {
+    "label": "Employees",
+    "value": "501–1,000"
+   },
+   {
+    "label": "Headquarters",
+    "value": "New York City"
+   },
+   {
+    "label": "LinkedIn followers",
+    "value": "211,269"
+   },
+   {
+    "label": "Industry",
+    "value": "Software Development"
+   }
+  ],
+  "linkedinUrl": "https://www.linkedin.com/company/grow-with-clay",
+  "companyPosts": {
+   "total": 7,
+   "days": 90,
+   "perMonth": 2,
+   "capped": true,
+   "spanDays": 7,
+   "medianReactions": 172,
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7
+   ],
+   "weekLabels": [
+    "30 Sept",
+    "",
+    "",
+    "",
+    "28 Oct",
+    "",
+    "",
+    "",
+    "25 Nov",
+    "",
+    "",
+    "",
+    "23 Dec"
+   ],
+   "topics": [
+    {
+     "label": "Humor",
+     "count": 2
+    },
+    {
+     "label": "Events",
+     "count": 1
+    },
+    {
+     "label": "Customer stories",
+     "count": 1
+    },
+    {
+     "label": "Company culture",
+     "count": 1
+    },
+    {
+     "label": "Hiring and culture",
+     "count": 1
+    }
+   ]
+  },
+  "leaders": [
+   {
+    "initials": "KA",
+    "name": "Kareem Amin",
+    "title": "Co-founder and CEO",
+    "lastPosted": "3 weeks ago",
+    "summary": "Discusses technology usage, the launch of Clay Workflows, and company onboarding traditions.",
+    "profile": "https://www.linkedin.com/in/kareemamin",
+    "postUrl": "https://www.linkedin.com/posts/kareemamin_weve-freed-up-so-much-time-with-technology-activity-7536828381561286656-M0s9"
+   },
+   {
+    "initials": "VA",
+    "name": "Varun Anand",
+    "title": "Co-founder",
+    "lastPosted": "4 weeks ago",
+    "summary": "Highlights global community growth, the launch of the new global agent, and the new office headquarters.",
+    "profile": "https://www.linkedin.com/in/vaanand",
+    "postUrl": "https://www.linkedin.com/posts/vaanand_the-impact-of-a-single-youtube-interview-activity-7532514547291840512-52Bx"
+   }
+  ]
+ },
+ "hiring": {
+  "total": 54,
+  "newRoles": 10,
+  "analysed": 54,
+  "complete": true,
+  "days": null,
+  "pace": "Medium",
+  "leadingTeam": null,
+  "largestTeam": "No clear lead",
+  "note": "54 roles are open, 10 posted in the last 30 days. Openings are spread across 10 teams, with none clearly ahead. Open roles equal about 5.4% to 10.8% of a 501–1,000 person team.",
+  "functions": [
+   {
+    "label": "Engineering",
+    "count": 15
+   },
+   {
+    "label": "Sales and partnerships",
+    "count": 14
+   },
+   {
+    "label": "Customer support",
+    "count": 7
+   },
+   {
+    "label": "People and HR",
+    "count": 6
+   },
+   {
+    "label": "Finance and legal",
+    "count": 3
+   },
+   {
+    "label": "Operations",
+    "count": 2
+   }
+  ],
+  "seniority": [
+   {
+    "label": "Mid level",
+    "count": 50
+   },
+   {
+    "label": "Senior",
+    "count": 4
+   }
+  ],
+  "locations": [
+   {
+    "label": "New York",
+    "count": 34
+   },
+   {
+    "label": "San Francisco",
+    "count": 16
+   },
+   {
+    "label": "London",
+    "count": 4
+   }
+  ],
+  "sources": [
+   {
+    "label": "Careers page",
+    "count": 54
+   }
+  ],
+  "reading": "",
+  "recent": [
+   {
+    "title": "GTM Engineer - Systems and Infrastructure",
+    "meta": "Engineering, New York",
+    "posted": "8 days ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/claylabs/6b17834a-f98b-47e7-a87a-303a705b6618"
+   },
+   {
+    "title": "Head of Partner Program & Experience",
+    "meta": "Sales and partnerships, New York",
+    "posted": "12 days ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/claylabs/57ebabbe-ea96-4a32-9a36-3c65b1941230"
+   },
+   {
+    "title": "Account Executive (GTME - New Business) ",
+    "meta": "Sales and partnerships, San Francisco",
+    "posted": "2 weeks ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/claylabs/43fa7260-eb10-496b-ad57-b0b7bb0dd92c"
+   },
+   {
+    "title": "Partner Manager, Solution Partners",
+    "meta": "Sales and partnerships, New York",
+    "posted": "3 weeks ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/claylabs/dce69d28-525b-4289-b019-bba204239b5e"
+   },
+   {
+    "title": "GTM Engineer (Sales Assist)",
+    "meta": "Engineering, New York",
+    "posted": "3 weeks ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/claylabs/8572cc3f-fc37-4b17-b43d-43acca180673"
+   }
+  ]
+ },
+ "reviews": {
+  "rating": "2.9",
+  "total": 29,
+  "url": "https://www.trustpilot.com/review/clay.com",
+  "sources": [
+   {
+    "name": "Trustpilot",
+    "app": "",
+    "rating": "2.8",
+    "total": 28,
+    "url": "https://www.trustpilot.com/review/clay.com"
+   },
+   {
+    "name": "Capterra",
+    "app": "",
+    "rating": "5.0",
+    "total": 1,
+    "url": "https://www.capterra.com/p/237944/Clay/reviews/"
+   }
+  ],
+  "distribution": [
+   {
+    "stars": 5,
+    "pct": 29
+   },
+   {
+    "stars": 4,
+    "pct": 4
+   },
+   {
+    "stars": 3,
+    "pct": 0
+   },
+   {
+    "stars": 2,
+    "pct": 7
+   },
+   {
+    "stars": 1,
+    "pct": 61
+   }
+  ],
+  "distributionSource": "Trustpilot",
+  "positive": {
+   "sample": 8,
+   "themes": [
+    {
+     "label": "Ease of use",
+     "count": 3
+    },
+    {
+     "label": "Great outreach",
+     "count": 2
+    },
+    {
+     "label": "Versatile tool",
+     "count": 2
+    },
+    {
+     "label": "Helpful team",
+     "count": 1
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Clay is a powerhouse for everything GTM 🚀 With Clay, I've been able to build more niche outreach campaigns and get sharper targeting using over 150 data sources plus AI to find custom data and research - saving time, energy, and money.…",
+     "meta": "5 stars, Trustpilot, 4 months ago",
+     "url": "https://www.trustpilot.com/reviews/6aa4312751316b5592d5823e"
+    },
+    {
+     "text": "Clay is the best tool I've ever used for lead generation, or Email campaigns. It has different Ai models for better results, I fully recommended this tool.",
+     "meta": "5 stars, Trustpilot, 3 months ago",
+     "url": "https://www.trustpilot.com/reviews/6ab6f2922928afeb7adc1144"
+    }
+   ],
+   "replied": 0,
+   "fetched": 7
+  },
+  "negative": {
+   "sample": 15,
+   "themes": [
+    {
+     "label": "Complex workflow",
+     "count": 5
+    },
+    {
+     "label": "Bad support",
+     "count": 5
+    },
+    {
+     "label": "Credit usage",
+     "count": 4
+    },
+    {
+     "label": "Billing issues",
+     "count": 1
+    }
+   ],
+   "quotes": [
+    {
+     "text": "very bad experience, the workflow is very complicated",
+     "meta": "1 star, Trustpilot, 4 months ago",
+     "url": "https://www.trustpilot.com/reviews/6aa5265c7e0c25afc77d2a6f"
+    },
+    {
+     "text": "Selling my personal mobile number to try and sell business products. Disgraceful vetting. If you are going to buy their system for this... good luck making sales!",
+     "meta": "1 star, Trustpilot, 4 months ago",
+     "url": "https://www.trustpilot.com/reviews/6aa3b00cd3bdaed3d6cdeca1"
+    }
+   ],
+   "replied": 0,
+   "fetched": 15
+  },
+  "replies": [
+   {
+    "label": "Positive reviews answered",
+    "value": "0 of latest 7"
+   },
+   {
+    "label": "Negative reviews answered",
+    "value": "0 of latest 15"
+   }
+  ]
+ },
+ "conversations": {
+  "platforms": [
+   "Reddit",
+   "X"
+  ],
+  "capped": true,
+  "relevant": 39,
+  "weekly": [
+   {
+    "label": "29 Nov–5 Dec",
+    "count": 8
+   },
+   {
+    "label": "6–12 Dec",
+    "count": 9
+   },
+   {
+    "label": "13–19 Dec",
+    "count": 4
+   },
+   {
+    "label": "20–29 Dec",
+    "count": 18
+   }
+  ],
+  "trend": "",
+  "mood": {
+   "positive": 14,
+   "neutral": 23,
+   "negative": 2
+  },
+  "themes": [
+   {
+    "label": "Clay workflow building",
+    "tone": "pos",
+    "count": 9,
+    "share": "78% positive",
+    "quote": "The best GTM automation isn't built for reps. It's built with them 🛠️ Clay automated its own lead scoring with the reps writing the rules, and turned a stalled $80K deal into a close. GTM engineering, practiced in-house.",
+    "where": "X, 4 days ago",
+    "url": "https://x.com/Boldstartvc/status/2136454235604533638"
+   },
+   {
+    "label": "GTM engineering career",
+    "tone": "neu",
+    "count": 20,
+    "share": "70% neutral",
+    "quote": "i'm a gtm engineer building everything fully in code with claude code, and grok bot want to connect with people in: - Clay, Apollo, Deepline - gtm engineering - revops - outbound - ai for sales drop what you're building below, let's connect",
+    "where": "X, 3 weeks ago",
+    "url": "https://x.com/Simas_Zavi/status/2129951355897020757"
+   },
+   {
+    "label": "Clay vs Claude code",
+    "tone": "neu",
+    "count": 4,
+    "share": "75% neutral",
+    "quote": "The fact GTM Engineers talk about Clay vs. Claude code means we need a lot more engineers in GTM Engineering...",
+    "where": "X, 3 weeks ago",
+    "url": "https://x.com/SolomonKahn/status/2130689115125621134"
+   },
+   {
+    "label": "GTM engineering stack",
+    "tone": "neu",
+    "count": 4,
+    "share": "100% neutral",
+    "quote": "The real GTM Engineering stack isn't Clay + n8n + HubSpot. It's: Data + Strategy + Systems + Execution. Tools are just how you bring it all together.",
+    "where": "X, 6 days ago",
+    "url": "https://x.com/Faizsayyad_21/status/2135685322088603969"
+   }
+  ],
+  "where": [
+   {
+    "label": "X, posts",
+    "count": 36
+   },
+   {
+    "label": "r/gtmengineering",
+    "count": 2
+   },
+   {
+    "label": "X, replies",
+    "count": 1
+   }
+  ]
+ },
+ "keywords": {
+  "platforms": [
+   "Reddit",
+   "X"
+  ],
+  "posts": 77,
+  "canCompare": false,
+  "scope": "modern go-to-market strategies and revenue automation",
+  "places": [
+   {
+    "label": "X, posts",
+    "count": 49
+   },
+   {
+    "label": "r/SaaS",
+    "count": 8
+   },
+   {
+    "label": "r/sales",
+    "count": 7
+   },
+   {
+    "label": "r/startups",
+    "count": 7
+   },
+   {
+    "label": "r/marketing",
+    "count": 6
+   }
+  ],
+  "top": [
+   {
+    "label": "cold email",
+    "count": 12
+   },
+   {
+    "label": "Claude",
+    "count": 8
+   },
+   {
+    "label": "LinkedIn content",
+    "count": 3
+   },
+   {
+    "label": "RevOps",
+    "count": 3
+   }
+  ],
+  "rising": [],
+  "traction": [
+   {
+    "label": "Claude",
+    "value": "203",
+    "posts": 8
+   },
+   {
+    "label": "cold email",
+    "value": "114",
+    "posts": 12
+   },
+   {
+    "label": "LinkedIn content",
+    "value": "59",
+    "posts": 3
+   },
+   {
+    "label": "RevOps",
+    "value": "50",
+    "posts": 3
+   }
+  ],
+  "topics": [
+   {
+    "label": "GTM engineering",
+    "description": "The emergence of the GTM Engineer role to build and manage automated revenue systems and data pipelines.",
+    "url": "https://x.com/Faizsayyad_21/status/2136144881361752126",
+    "where": "X, posts"
+   },
+   {
+    "label": "Outbound strategy",
+    "description": "The shift away from high-volume cold email blasting toward signal-based, personalized outreach and founder-led content.",
+    "url": "https://x.com/VibeMarketer_/status/2129614091757261174",
+    "where": "X, posts"
+   },
+   {
+    "label": "AI in marketing",
+    "description": "Using Claude and other AI agents to automate lead generation, content creation, and CRM workflows.",
+    "url": "https://x.com/AlfieJCarter/status/2132853191931048000",
+    "where": "X, posts"
+   }
+  ]
+ },
+ "news": [
+  {
+   "type": "Industry",
+   "publisher": "Beinsure",
+   "date": "26 Dec 2026",
+   "headline": "AI startup Petrichor raised €2.6 mn in pre-seed funding",
+   "why": "Continuous early-stage investment in intelligent software expands the pool of potential B2B software clients needing automated outbound generation.",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQ2ppeVRZTVloLWEydG5ZNmt1X2hRY0x5Z1ZzQUZpTFc4TmxVRUw0NUltSTRheEdqdlI0bVVYT3BvR3h1Z1pjbmd0NjVwN0FaUFE2MGw4X0VYa3NwMktwT3pIT1FHX0c4MkYxTDQ1NlBjRzNOMFowUGtPMWtZOTkwV0Vnc1pzaldjVlE?oc=5"
+  },
+  {
+   "type": "Industry",
+   "publisher": "Fortune",
+   "date": "22 Dec 2026",
+   "headline": "Many of the AI tools investors are funding wouldn’t have survived my sales meetings",
+   "why": "Skeptical enterprise buyers demand proven value, forcing workflow platforms to emphasize genuine utility over mere hype.",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQbVlPenRHcVdZSTM0NlNqQVdQNklKNW1LMGJEOGNiOFN0NWpIOFM3TEVlaUZKZE1LTEk2Mk9rVHZrMWplTEl2eWZkaWJBVFNuQ3VTWDhLY1FJUVkzRmtXb2lBVEVvOVF4bG1KekZ2SGVZWC1aby1uc2pUS0V2S0NYRGVoaFMtaFVUYXVPSDJn?oc=5"
+  },
+  {
+   "type": "Industry",
+   "publisher": "Technology Magazine",
+   "date": "1 Dec 2026",
+   "headline": "Inside Avalara’s Playbook for Defensible Agentic AI",
+   "why": "Established enterprise strategies demonstrate how automated agents can securely integrate into existing commercial operations.",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOOFZONC1JU1JLUTU5aUNFbFNWY0szRWpjWjN5cmFRRjB3REV2alduYWR5WHdiR01IZ05xZ2xYYS1rb0JESVQ4QWpZQ19OY1N3YU5uN2J3MnB4X3NxZFlRWV8xV0VnMmQ0UnBxQnZUMEI4TzlkSkY0TUwwMmRPWDJxTEVJNlJBc3NEWHhrS1ljdw?oc=5"
+  }
+ ],
+ "coverage": [
+  {
+   "section": "Company and people",
+   "basis": "LinkedIn company page, and the latest posts of 2 leaders: the chief executive and founders, plus the senior people who post most recently",
+   "period": "Last 90 days"
+  },
+  {
+   "section": "Hiring",
+   "basis": "54 roles listed on the company's careers page",
+   "period": "Currently open"
+  },
+  {
+   "section": "Customer reviews",
+   "basis": "Trustpilot and Capterra: ratings from 29 reviews, plus the newest positive and negative reviews from each",
+   "period": "Newest reviews"
+  },
+  {
+   "section": "Social sentiment",
+   "basis": "39 relevant posts about the company on Reddit and X, from 69 found",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "Trending keywords",
+   "basis": "77 trending posts in r/SaaS, r/sales, r/startups, r/marketing and top posts on X about the company's market",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "News",
+   "basis": "Published news coverage of the company and its sector, linked to each original article",
+   "period": "Last 30 days"
+  }
+ ],
+ "verification": {
+  "removed": {
+   "people": 3,
+   "apps": 0,
+   "reviewSites": 0,
+   "roles": 0
+  },
+  "checked": 6,
+  "failed": false
+ }
+}

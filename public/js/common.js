@@ -47,6 +47,14 @@ export function barsHTML(items, { tone = 'series', key = 'count', suffix = '', m
   return `<ul class="bars${wide ? ' bars--wide' : ''}"${aria}>${rows}</ul>`;
 }
 
+export function keepLastWords(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.textContent.trim().split(/\s+/).length >= 4) node.textContent = node.textContent.replace(/\s+(\S{1,18})(\s*)$/, '\u00a0$1$2');
+  }
+}
+
 export const logoSVG = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#45e0b4" stroke-width="1.5"/><circle cx="13" cy="13" r="6.5" fill="none" stroke="#45e0b4" stroke-width="1.5" opacity="0.55"/><circle cx="13" cy="13" r="2.5" fill="#45e0b4"/></svg>`;
 
 const stroke = (paths, size = 22) =>

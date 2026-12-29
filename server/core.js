@@ -79,6 +79,12 @@ export async function checkSite(input) {
   return { href: `${url.protocol}//${host}`, host: host.replace(/^www\./, '') };
 }
 
+export const bareHost = (h) => String(h || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+
+export const onHost = (h, host) => { const a = bareHost(h); const b = bareHost(host); return Boolean(a && b) && (a === b || a.endsWith(`.${b}`)); };
+
+export const mentionsHost = (text, host) => new RegExp(`(?<![a-z0-9-])${bareHost(host).replace(/[.]/g, '\\.')}(?![a-z0-9-]|\\.[a-z0-9])`, 'i').test(String(text || ''));
+
 const MAX_BYTES = 6 * 1024 * 1024;
 
 function requestOnce(url, { method, headers, body, signal }) {
