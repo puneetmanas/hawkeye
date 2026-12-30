@@ -7,6 +7,16 @@ function absolute(href, base) {
   try { return new URL(decodeEntities(href), base).href; } catch { return null; }
 }
 
+export function ownHandle(links, host) {
+  const handles = links
+    .map((l) => (l.match(/^https?:\/\/(?:www\.|mobile\.)?(?:twitter|x)\.com\/@?([A-Za-z0-9_]{2,15})\/?(?:\?.*)?$/i) || [])[1])
+    .filter((h) => h && !/^(share|intent|home|search|hashtag|explore|login|i)$/i.test(h));
+  const flat = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const brand = flat(bareHost(host).split('.')[0]);
+  const match = handles.find((h) => flat(h) === brand) || handles.find((h) => flat(h).includes(brand) || (flat(h).length >= 4 && brand.includes(flat(h))));
+  return match || (new Set(handles.map((h) => h.toLowerCase())).size === 1 ? handles[0] : '');
+}
+
 export async function readWebsite(site) {
   const page = await fetchText(site.href);
   let html = page.ok ? page.text : '';
@@ -17,10 +27,8 @@ export async function readWebsite(site) {
   if (!html) return null;
   const links = [...html.matchAll(/href=["']([^"'#]+)["']/gi)].map((m) => absolute(m[1], site.href)).filter(Boolean);
   const linkedinSlug = links.map((l) => (l.match(/linkedin\.com\/company\/([A-Za-z0-9_\-%.]+)/i) || [])[1]).find(Boolean);
-  const xHandle = links
-    .map((l) => (l.match(/(?:twitter|x)\.com\/([A-Za-z0-9_]{2,15})(?:[/?]|$)/i) || [])[1])
-    .find((h) => h && !/^(share|intent|home|search|hashtag|i)$/i.test(h));
   const host = new URL(site.href).hostname;
+  const xHandle = ownHandle(links, host);
   const ownSite = (l) => { try { return onHost(new URL(l).hostname, host); } catch { return false; } };
   const linked = links.filter((l) => ownSite(l) && /\/(about|about-us|team|teams|leadership|our-team|meet-the-team|people|founders|company|who-we-are)\/?$/i.test(new URL(l).pathname));
   const guesses = ['team', 'about', 'leadership', 'about-us', 'our-team', 'company'].map((p) => new URL(`/${p}`, site.href).href);
@@ -37,7 +45,7 @@ export async function readWebsite(site) {
     siteName: meta('og:site_name'),
     description: meta('description') || meta('og:description'),
     linkedinUrl: linkedinSlug ? `https://www.linkedin.com/company/${linkedinSlug.replace(/\/$/, '')}` : '',
-    xHandle: xHandle || '',
+    xHandle,
     text: htmlToText(html).slice(0, 7000),
     aboutText,
     leaderLinks,
@@ -357,13 +365,15 @@ export async function searchX(query) {
   }
 }
 
-export async function socialSearch(terms, exclude) {
+export const postedBy = (post, handle) => Boolean(handle) && new RegExp(`(?:x|twitter)\\.com/${escapeRe(handle)}/`, 'i').test(post.url || '');
+
+export async function socialSearch(terms, exclude, handle = '') {
   const since = daysAgoISO(30);
   const plain = terms.filter((t) => !t.startsWith('@'));
   const handles = terms.filter((t) => t.startsWith('@'));
   const minus = exclude.map((e) => `-${quoteTerm(e)}`).join(' ');
   const redditQuery = `${plain.map(quoteTerm).join(' OR ')} ${minus}`.trim();
-  const xQuery = `(${[...plain.map(quoteTerm), ...handles].join(' OR ')}) ${minus} lang:en since:${since}`.trim();
+  const xQuery = `(${[...plain.map(quoteTerm), ...handles].join(' OR ')}) ${minus}${handle ? ` -from:${handle}` : ''} lang:en since:${since}`.trim();
   const [reddit, x] = await Promise.all([
     runActor('clearpath/reddit-search-scraper', { query: redditQuery, maxResults: 25, contentType: 'posts', sort: 'relevance', requireQueryTerms: true, postedAfter: since, autoDiscoverSubreddits: false }, { maxChargeUsd: 0.03 }).catch(logged),
     searchX(xQuery)

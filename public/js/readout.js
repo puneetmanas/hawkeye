@@ -131,7 +131,7 @@ function people(d) {
         <span>${web(l.profile) ? `<a class="leader__name" href="${esc(web(l.profile))}" target="_blank" rel="noopener noreferrer">${esc(l.name)}<span class="sr-only"> (LinkedIn profile, opens in a new tab)</span></a>` : `<span class="leader__name">${esc(l.name)}</span>`}<span class="leader__title">${esc(l.title)}</span></span>
       </div>
       <p class="leader__meta"><span>Last posted</span><span>${esc(l.lastPosted)}</span></p>
-      <p class="leader__summary">${l.summary ? `<span class="leader__label">Recent posts</span>${esc(l.summary)}` : `<span class="muted">${web(l.profile) ? (l.lastPosted === 'Not available' ? 'Their recent posts could not be checked.' : 'No recent public posts to summarise.') : 'Their LinkedIn profile could not be confirmed, so posts are not shown.'}</span>`}</p>
+      <p class="leader__summary">${l.summary ? `<span class="leader__label">Recent posts</span>${esc(l.summary)}` : `<span class="muted">${web(l.profile) ? (l.lastPosted === 'Not available' ? 'Their recent posts could not be checked.' : web(l.postUrl) ? 'Open their latest post to see what they share.' : 'No recent public posts to summarise.') : 'Their LinkedIn profile could not be confirmed, so posts are not shown.'}</span>`}</p>
       ${src(l.postUrl, 'View latest post')}
     </li>`).join('');
   const activity = cp.capped
@@ -241,7 +241,7 @@ function reviews(d) {
     ${second}
     <div class="panel__block split split--divided">
       ${reviewSide(r.positive, 'What customers like', r.positive.sample === 1 ? 'Themes in the newest positive review' : `Themes in the ${r.positive.sample} newest positive reviews${multi ? ' across all sources' : ''}`, 'pos', themeMax, 'No recent positive reviews.')}
-      ${reviewSide(r.negative, 'What customers dislike', r.negative.sample === 1 ? 'Themes in the newest negative review' : `Themes in the ${r.negative.sample} newest negative reviews${multi ? ' across all sources' : ''}`, 'neg', themeMax, 'No recent negative reviews.')}
+      ${reviewSide(r.negative, 'What customers dislike', r.negative.sample === 1 ? 'Theme in the one complaint found' : `Themes in ${r.negative.sample} customer complaints${multi ? ' across all sources' : ''}`, 'neg', themeMax, 'No recent negative reviews.')}
     </div>`);
 }
 
@@ -350,7 +350,7 @@ function verifiedNote(d) {
 }
 
 function about(d) {
-  const rows = d.coverage.map((c) => `<tr><td>${esc(c.section)}</td><td>${esc(c.basis)}</td><td>${esc(c.period)}</td></tr>`).join('');
+  const rows = d.coverage.map((c) => `<tr><td>${esc(c.section)}</td><td>${esc(c.basis)}</td><td${/^Last \d/.test(c.period) ? ' class="table__days"' : ''}>${esc(c.period)}</td></tr>`).join('');
   return panel('about', 'About this readout', '', `
     <div class="table-wrap">
       <table class="table">

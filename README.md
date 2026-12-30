@@ -2,7 +2,7 @@
 
 **Outside-in company intelligence.** Enter a company's website and get one clear readout built from publicly available information, in about two minutes.
 
-**[Try it live](https://gethawkeye.vercel.app)**, or open one of the ready-made sample readouts for Brex, Clay and smallcase.
+**[Try it live](https://gethawkeye.vercel.app)**, or open one of the ready-made sample readouts for Firecrawl, Clay and smallcase.
 
 ![Hawkeye link preview](public/assets/og.png)
 

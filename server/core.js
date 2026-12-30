@@ -259,14 +259,14 @@ export async function apifyBalance() {
   }
 }
 
-export async function firecrawl(url, formats = ['rawHtml']) {
+export async function firecrawl(url, formats = ['rawHtml'], actions = null) {
   const key = env('FIRECRAWL_API_KEY');
   if (!key) return null;
   for (const version of ['v2', 'v1']) {
     const res = await fetch(`https://api.firecrawl.dev/${version}/scrape`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ url, formats, onlyMainContent: false })
+      body: JSON.stringify({ url, formats, onlyMainContent: false, ...(actions ? { actions } : {}) })
     });
     if (res.status === 404) continue;
     if (!res.ok) return null;

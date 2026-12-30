@@ -514,6 +514,7 @@ a.leader__name:hover { color: var(--accent); }
 .table th { padding: 0 16px 12px 0; text-align: left; font-weight: 600; color: var(--ink-3); }
 .table td { padding: 14px 16px 14px 0; border-top: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
 .table td:first-child { color: var(--ink); font-weight: 600; }
+.table .table__days { white-space: nowrap; }
 
 .thin { padding: 20px 24px; background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: var(--r-m); color: var(--ink-2); }
 

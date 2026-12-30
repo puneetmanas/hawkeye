@@ -1,0 +1,619 @@
+{
+ "id": "firecrawl-20261230-fc30",
+ "sample": false,
+ "generatedAt": "2026-12-30T15:35:40.236Z",
+ "window": {
+  "label": "30 Nov 2026 to 30 Dec 2026",
+  "days": 30,
+  "postsDays": 90
+ },
+ "company": {
+  "name": "Firecrawl",
+  "website": "https://firecrawl.dev",
+  "domain": "firecrawl.dev",
+  "industry": "Software development",
+  "focus": "Web data extraction for AI",
+  "hq": "San Francisco, CA, United States",
+  "employees": "11–50",
+  "founded": 2022,
+  "linkedinUrl": "https://www.linkedin.com/company/firecrawl"
+ },
+ "summary": {
+  "stats": [
+   {
+    "label": "Employees",
+    "value": "11–50"
+   },
+   {
+    "label": "Open roles",
+    "value": "15"
+   },
+   {
+    "label": "Customer rating",
+    "value": "4.7",
+    "unit": "/ 5"
+   },
+   {
+    "label": "Positive mood",
+    "value": "52",
+    "unit": "%"
+   }
+  ],
+  "takeaways": [
+   {
+    "tone": "pos",
+    "text": "Capterra reviewers rate Firecrawl 4.7 out of 5 across 1,582 reviews."
+   },
+   {
+    "tone": "pos",
+    "text": "Social mood is largely positive with 29 of 56 relevant posts expressing positive sentiment."
+   },
+   {
+    "tone": "neu",
+    "text": "Firecrawl has 15 open roles listed on its own careers page."
+   },
+   {
+    "tone": "neg",
+    "text": "Credit usage is the most common complaint on Capterra, raised in 4 of the 9 complaints read."
+   }
+  ]
+ },
+ "people": {
+  "facts": [
+   {
+    "label": "Employees",
+    "value": "11–50"
+   },
+   {
+    "label": "Headquarters",
+    "value": "San Francisco"
+   },
+   {
+    "label": "LinkedIn followers",
+    "value": "94,591"
+   },
+   {
+    "label": "Industry",
+    "value": "Technology, Information and Internet"
+   }
+  ],
+  "linkedinUrl": "https://www.linkedin.com/company/firecrawl",
+  "companyPosts": {
+   "total": 7,
+   "days": 90,
+   "perMonth": 2,
+   "capped": true,
+   "spanDays": 12,
+   "medianReactions": 49,
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    4
+   ],
+   "weekLabels": [
+    "1 Oct",
+    "",
+    "",
+    "",
+    "29 Oct",
+    "",
+    "",
+    "",
+    "26 Nov",
+    "",
+    "",
+    "",
+    "24 Dec"
+   ],
+   "topics": [
+    {
+     "label": "Product updates",
+     "count": 4
+    },
+    {
+     "label": "Partner perks",
+     "count": 1
+    },
+    {
+     "label": "Promotions and limits",
+     "count": 1
+    },
+    {
+     "label": "Integrations",
+     "count": 1
+    }
+   ]
+  },
+  "leaders": [
+   {
+    "initials": "CP",
+    "name": "Caleb Peffer",
+    "title": "Co-founder and CEO",
+    "lastPosted": "Not in the last 3 months",
+    "summary": "",
+    "profile": "https://www.linkedin.com/in/caleb-peffer",
+    "postUrl": ""
+   },
+   {
+    "initials": "NS",
+    "name": "Nicolas Silberstein Camara",
+    "title": "Co-founder and CTO",
+    "lastPosted": "2 weeks ago",
+    "summary": "Announces a major hackathon event in Brazil featuring significant prizes and industry sponsors.",
+    "profile": "https://www.linkedin.com/in/nicolas-silberstein-camara",
+    "postUrl": "https://www.linkedin.com/posts/nicolas-silberstein-camara_this-weekend-we-threw-the-biggest-hackathon-activity-7538272585214533633-YoI2"
+   },
+   {
+    "initials": "EC",
+    "name": "Eric Ciarla",
+    "title": "Co-founder",
+    "lastPosted": "8 weeks ago",
+    "summary": "Discusses the use of agents and people data tools in ChatGPT and Claude.",
+    "profile": "https://www.linkedin.com/in/eric-ciarla",
+    "postUrl": "https://www.linkedin.com/posts/eric-ciarla_introducing-sec-data-for-chatgpt-claude-activity-7524517493575544834-vJpr"
+   },
+   {
+    "initials": "MM",
+    "name": "Mark M.",
+    "title": "Chief of Staff",
+    "lastPosted": "13 days ago",
+    "summary": "",
+    "profile": "https://www.linkedin.com/in/markrussellmercer",
+    "postUrl": "https://www.linkedin.com/posts/markrussellmercer_i-recently-had-a-conversation-with-a-friend-activity-7539114461987651584-Q5J7"
+   }
+  ]
+ },
+ "hiring": {
+  "total": 15,
+  "newRoles": 4,
+  "analysed": 15,
+  "complete": true,
+  "days": null,
+  "pace": "High",
+  "leadingTeam": null,
+  "largestTeam": "No clear lead",
+  "note": "15 roles are open, 4 posted in the last 30 days. Openings are spread across 5 teams, with none clearly ahead.",
+  "functions": [
+   {
+    "label": "Engineering",
+    "count": 4
+   },
+   {
+    "label": "Sales and partnerships",
+    "count": 4
+   },
+   {
+    "label": "Finance and legal",
+    "count": 4
+   },
+   {
+    "label": "Operations",
+    "count": 2
+   },
+   {
+    "label": "Marketing",
+    "count": 1
+   }
+  ],
+  "seniority": [
+   {
+    "label": "Mid level",
+    "count": 12
+   },
+   {
+    "label": "Senior",
+    "count": 3
+   }
+  ],
+  "locations": [
+   {
+    "label": "San Francisco",
+    "count": 11
+   },
+   {
+    "label": "San Francisco HQ; Toronto Hub",
+    "count": 4
+   }
+  ],
+  "sources": [
+   {
+    "label": "Careers page",
+    "count": 15
+   }
+  ],
+  "reading": "",
+  "recent": [
+   {
+    "title": "GTM Engineer",
+    "meta": "Engineering, San Francisco, CA",
+    "posted": "Yesterday",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/firecrawl/f2e77dcc-0198-4bd2-bdc0-f9463da7792a"
+   },
+   {
+    "title": "Sales Engineer",
+    "meta": "Sales and partnerships, San Francisco, CA",
+    "posted": "Yesterday",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/firecrawl/d35c74ec-bd98-485f-81e7-663cfe2d5dc3"
+   },
+   {
+    "title": "Legal Generalist, AI-native",
+    "meta": "Finance and legal, San Francisco, CA",
+    "posted": "3 weeks ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/firecrawl/3a9c9389-4a96-4087-8a0b-21f2ef8ad27c"
+   },
+   {
+    "title": "Revenue Operations Lead",
+    "meta": "Operations, San Francisco, CA",
+    "posted": "3 weeks ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/firecrawl/95b20c89-8703-4668-a61d-b72d17bf7f67"
+   },
+   {
+    "title": "Creator Program Manager (UGC)",
+    "meta": "Marketing, San Francisco HQ; Toronto Hub",
+    "posted": "6 weeks ago",
+    "source": "Careers page",
+    "url": "https://jobs.ashbyhq.com/firecrawl/f5366bbb-1f86-4274-a898-651e8f4a6b72"
+   }
+  ]
+ },
+ "reviews": {
+  "rating": "4.7",
+  "total": 1582,
+  "url": "https://www.capterra.com/p/10131592/Firecrawl/reviews/",
+  "sources": [
+   {
+    "name": "Capterra",
+    "app": "",
+    "rating": "4.7",
+    "total": 1582,
+    "url": "https://www.capterra.com/p/10131592/Firecrawl/reviews/"
+   }
+  ],
+  "distribution": null,
+  "distributionSource": "",
+  "positive": {
+   "sample": 10,
+   "themes": [
+    {
+     "label": "Ease of use",
+     "count": 5
+    },
+    {
+     "label": "Quality results",
+     "count": 2
+    },
+    {
+     "label": "Lead generation",
+     "count": 2
+    },
+    {
+     "label": "Global access",
+     "count": 1
+    }
+   ],
+   "quotes": [
+    {
+     "text": "There scrape API endpoint and monitor endpoint is really excellent .",
+     "meta": "5 stars, Capterra, yesterday",
+     "url": "https://www.capterra.com/p/10131592/Firecrawl/reviews/"
+    },
+    {
+     "text": "it was great to crawl google maps searching cid addresses",
+     "meta": "5 stars, Capterra, today",
+     "url": "https://www.capterra.com/p/10131592/Firecrawl/reviews/"
+    }
+   ],
+   "replied": 0,
+   "fetched": 0
+  },
+  "negative": {
+   "sample": 9,
+   "themes": [
+    {
+     "label": "Credit usage",
+     "count": 4
+    },
+    {
+     "label": "Unmet needs",
+     "count": 2
+    },
+    {
+     "label": "Platform limits",
+     "count": 1
+    },
+    {
+     "label": "Pricing cost",
+     "count": 1
+    }
+   ],
+   "quotes": [
+    {
+     "text": "I just leveled up subscriptions after running our a few days before the start of a new cycle on the free plan. In 5 days, it consumed my entire credit base and began charging my card for incrementally more usage (that is the default).",
+     "meta": "1 star, Capterra, 8 weeks ago",
+     "url": "https://www.capterra.com/p/10131592/Firecrawl/reviews/"
+    },
+    {
+     "text": "Credits run out far too fast for real research work. A single project with 150 products burned through my balance quickly, and I had no idea what each call would cost before running it. I'd love to see: • Cost shown upfront before a scrape…",
+     "meta": "2 stars, Capterra, 8 weeks ago",
+     "url": "https://www.capterra.com/p/10131592/Firecrawl/reviews/"
+    }
+   ],
+   "replied": 0,
+   "fetched": 0
+  },
+  "replies": []
+ },
+ "conversations": {
+  "platforms": [
+   "Reddit",
+   "X"
+  ],
+  "capped": true,
+  "relevant": 56,
+  "weekly": [
+   {
+    "label": "30 Nov–6 Dec",
+    "count": 10
+   },
+   {
+    "label": "7–13 Dec",
+    "count": 11
+   },
+   {
+    "label": "14–20 Dec",
+    "count": 8
+   },
+   {
+    "label": "21–30 Dec",
+    "count": 27
+   }
+  ],
+  "trend": "",
+  "mood": {
+   "positive": 29,
+   "neutral": 24,
+   "negative": 3
+  },
+  "themes": [
+   {
+    "label": "Firecrawl local performance",
+    "tone": "pos",
+    "count": 23,
+    "share": "57% positive",
+    "quote": "🚨Tired of PAYING Web Scraping !! 𝗛𝗲𝗿𝗺𝗲𝘀 𝗔𝗴𝗲𝗻𝘁 can now scrape public pages without Firecrawl credits. Firecrawl Local is open source. Point 𝗛𝗲𝗿𝗺𝗲𝘀’s built-in `web_extract` at it and scrape supported pages on your own…",
+    "where": "X, 4 weeks ago",
+    "url": "https://x.com/BkashJosi/status/2127688689501565212"
+   },
+   {
+    "label": "Firecrawl Alexandria features",
+    "tone": "pos",
+    "count": 13,
+    "share": "100% positive",
+    "quote": "you can just cold email your way to a $500k job w/ @firecrawl Alexandria",
+    "where": "X, 4 weeks ago",
+    "url": "https://x.com/karaninthewire/status/2128907722490085518"
+   },
+   {
+    "label": "Structured data extraction",
+    "tone": "neu",
+    "count": 10,
+    "share": "80% neutral",
+    "quote": "What are the best AI Web Scraping Tools in 2027? Firecrawl, Apify, Context.dev and more compared I have been looking at the Ai web scraping space this year and it feels like the category has moved beyond simply fetching HTML. Teams…",
+    "where": "Reddit, 3 weeks ago",
+    "url": "https://www.reddit.com/r/Rag/comments/1yht2sm/what_are_the_best_ai_web_scraping_tools_in_2027/"
+   },
+   {
+    "label": "Search API pricing",
+    "tone": "neu",
+    "count": 7,
+    "share": "71% neutral",
+    "quote": "Comparing the top Search APIs, Brave, Exa, Firecrawl, Parallel etc",
+    "where": "Reddit, 3 weeks ago",
+    "url": "https://www.reddit.com/r/searchapi/comments/1yh0lcf/comparing_the_top_search_apis_brave_exa_firecrawl/"
+   }
+  ],
+  "where": [
+   {
+    "label": "X, posts",
+    "count": 32
+   },
+   {
+    "label": "r/Rag",
+    "count": 3
+   },
+   {
+    "label": "r/scrapingtheweb",
+    "count": 3
+   },
+   {
+    "label": "r/searchapi",
+    "count": 1
+   },
+   {
+    "label": "r/changedetectionio",
+    "count": 1
+   }
+  ]
+ },
+ "keywords": {
+  "platforms": [
+   "Reddit",
+   "X"
+  ],
+  "posts": 79,
+  "canCompare": false,
+  "scope": "software engineering and machine learning tools",
+  "places": [
+   {
+    "label": "X, posts",
+    "count": 50
+   },
+   {
+    "label": "r/MachineLearning",
+    "count": 8
+   },
+   {
+    "label": "r/webscraping",
+    "count": 8
+   },
+   {
+    "label": "r/Python",
+    "count": 7
+   },
+   {
+    "label": "r/LocalLLaMA",
+    "count": 6
+   }
+  ],
+  "top": [
+   {
+    "label": "Python",
+    "count": 8
+   },
+   {
+    "label": "MCP",
+    "count": 5
+   },
+   {
+    "label": "GitHub",
+    "count": 3
+   },
+   {
+    "label": "ICML",
+    "count": 2
+   },
+   {
+    "label": "FastAPI",
+    "count": 2
+   }
+  ],
+  "rising": [],
+  "traction": [
+   {
+    "label": "MCP",
+    "value": "284",
+    "posts": 5
+   },
+   {
+    "label": "Python",
+    "value": "62",
+    "posts": 8
+   },
+   {
+    "label": "GitHub",
+    "value": "46",
+    "posts": 3
+   }
+  ],
+  "topics": [
+   {
+    "label": "Framework integration and tools",
+    "description": "Developers discuss how frameworks like FastAPI now support protocols like MCP for better tool connectivity.",
+    "url": "https://www.reddit.com/r/Python/comments/1yvkpc1/fastapi_now_supports_mcp_powered_by_fastmcp/",
+    "where": "r/Python"
+   },
+   {
+    "label": "Repository automation and workflows",
+    "description": "Users explore running scheduled tasks and scripts directly on GitHub Actions.",
+    "url": "https://www.reddit.com/r/webscraping/comments/1yv62d4/can_i_run_a_scraper_on_github_actionsif_not_where/",
+    "where": "r/webscraping"
+   },
+   {
+    "label": "Academic research standards",
+    "description": "Researchers debate new protection measures against p-hacking at upcoming conferences like ICML.",
+    "url": "https://www.reddit.com/r/MachineLearning/comments/1yvwdq7/phacking_protection_practise_in_icml_d/",
+    "where": "r/MachineLearning"
+   }
+  ]
+ },
+ "news": [
+  {
+   "type": "Industry",
+   "publisher": "Dynamic Business",
+   "date": "23 Dec 2026",
+   "headline": "Mindcase web data API for scraping",
+   "why": "Rivals launch alternative extraction interfaces, increasing pressure on providers to maintain superior speed, reliability, and developer experience.",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVW5QN1BlMFVoVVdMQmlOSng5cENtVnN5YnRDc0RDbU95eFBJb3FWSGNDY2ZFMGhKR3VLX1I4UU5XMWxxX2RhdkpuWFkxeXZ0dHExbldtbUU2bnR5S1ltN3VXdU05VXkyb2xFNjZTN2wtczEyVWdYam1mOGRubU5RNnJR?oc=5"
+  },
+  {
+   "type": "Regulation",
+   "publisher": "Pasquale Pillitteri",
+   "date": "22 Dec 2026",
+   "headline": "New York vetoes ban on stealth crawlers, relief for the Wayback Machine",
+   "why": "Preserved legal access allows automated agents to continue gathering public internet information without immediate state-level criminal penalties.",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYjRrWl8tVEtKcmxJU2pnU0tSblFUNjdzaVNhMjF3TTZfMzdycDYtVGU0VGZsMF9WbkVPRFdvaFVES2xsNU9lRnVVZ3Y1eFB2cjZ1WWRPTEVzRFV1NE1KcERvU2syS2JCN2NieW11SGE1QjhFWGd1QjFMOG1xclFuQ3UwWXF4aXo0YWwwMU1n?oc=5"
+  },
+  {
+   "type": "Industry",
+   "publisher": "AIMultiple",
+   "date": "19 Dec 2026",
+   "headline": "Agentic Data Benchmark: Firecrawl, Apify & Zyla",
+   "why": "Independent performance evaluations directly influence enterprise software buyers selecting tools for autonomous workflows.",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5VSEs0UUdZOUtMMFJoVjV6S0t6Q213NmhTMWs5b0V0YjdlYUNXblFSMENOcnhkNlZ1Mk1OU05xZl9BQUdaa2JLOVNVOA?oc=5"
+  },
+  {
+   "type": "Company",
+   "publisher": "Business Wire",
+   "date": "15 Dec 2026",
+   "headline": "Firecrawl Partners with Hirebase to Bring Over 8 Million Live Job Listings to AI Agents",
+   "why": "Strategic alliances expand ready-to-use structured datasets, making platforms more attractive for autonomous agent developers.",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNYmFfZUN4czJyTUVNOFJ0eG9nRUlBeF8zWlRmVDNqVDJ6eWFIQVItYXp2OTlUZWhaTG5oYVd5RUx1UU85UVlCVFhaUmNMQzc0QXVERjdlVmZUZ1BRTzh3ZUt0cmFKa2Y2cHdqVUE5NVAzY3RISmE4OWo0WC0xRW5BbXdXZ1ZoR3hrMUpGMmN0UU5odlk0Q0NkbVdmX080SWdTR0RoX21fNmZheEpCdGZfV204VVlCekdYeWN6WV9raTZXM05wNzZRRHZyNmpHdkljUndYcXVReWRTSHlP?oc=5"
+  }
+ ],
+ "coverage": [
+  {
+   "section": "Company and people",
+   "basis": "LinkedIn company page, and the latest posts of 4 leaders: the chief executive and founders, plus the senior people who post most recently",
+   "period": "Last 90 days"
+  },
+  {
+   "section": "Hiring",
+   "basis": "15 roles listed on the company's careers page",
+   "period": "Currently open"
+  },
+  {
+   "section": "Customer reviews",
+   "basis": "Capterra: ratings from 1,582 reviews, plus the newest praise and complaints",
+   "period": "Newest reviews"
+  },
+  {
+   "section": "Social sentiment",
+   "basis": "56 relevant posts about the company on Reddit and X, from 57 found",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "Trending keywords",
+   "basis": "79 trending posts in r/MachineLearning, r/webscraping, r/Python, r/LocalLLaMA and top posts on X about the company's market",
+   "period": "Last 30 days"
+  },
+  {
+   "section": "News",
+   "basis": "Published news coverage of the company and its sector, linked to each original article",
+   "period": "Last 30 days"
+  }
+ ],
+ "verification": {
+  "removed": {
+   "people": 0,
+   "apps": 0,
+   "reviewSites": 0,
+   "roles": 0
+  },
+  "checked": 6,
+  "failed": false
+ }
+}

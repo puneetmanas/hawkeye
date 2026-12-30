@@ -119,27 +119,32 @@ Return {"teams": {"0": "team for job 0", "1": "team for job 1", ...}} with every
   return { teams: byNumber(out?.teams, jobs.length) };
 }
 
+const starred = (r) => (r.rating ? `(${r.rating} ${r.rating === 1 ? 'star' : 'stars'}) ` : '');
+
 export async function reviewThemes(positive, negative) {
   const out = await gemini(`${RULES}
 Positive reviews (numbered):
-${positive.map((r, i) => `${i}. ${clip(`${r.title} ${r.text}`, 600)}`).join('\n') || 'none'}
+${positive.map((r, i) => `${i}. ${starred(r)}${clip(`${r.title}. ${r.text}`, 600)}`).join('\n') || 'none'}
 
-Negative reviews (numbered):
-${negative.map((r, i) => `${i}. ${clip(`${r.title} ${r.text}`, 600)}`).join('\n') || 'none'}
+Complaints (numbered). Some are answers to "What do you dislike?", which happy customers often answer with "nothing":
+${negative.map((r, i) => `${i}. ${starred(r)}${clip(r.rating >= 4 && r.text ? r.text : `${r.title}. ${r.text}`, 600)}`).join('\n') || 'none'}
 
 For each side, first choose the 4 themes that cover the most reviews. Each theme is 2-3 words and at most 24 characters, in sentence case, and names what reviewers talk about
 (a feature, service or problem, like "Fast onboarding" or "Settlement delays"); never vague labels like "General praise".
 Then put every review under the number of the theme that fits it best.
-"positiveGroups" gives the theme number for each of the ${positive.length} positive reviews by review number, and "negativeGroups" does the same for the ${negative.length} negative reviews. Leave none out.
-Also list reviews whose text clearly contradicts their star rating.
+Use -1 for a complaint that names no actual problem, in any language, such as "Nothing so far", "No cons", "Rien à signaler" or "I haven't found a downside yet".
+An answer like "Nothing major, but credits run out fast" does name a problem, so give it a theme. Use -1 also for a positive review that praises nothing.
+"positiveGroups" gives the theme number for each of the ${positive.length} positive reviews by review number, and "negativeGroups" does the same for the ${negative.length} complaints. Leave none out.
+Also list positive reviews that are really complaints, and complaints that are really praise.
 Return {"positiveThemes": ["", "", "", ""], "positiveGroups": {"0": 0, "1": 2, ...}, "negativeThemes": ["", "", "", ""], "negativeGroups": {"0": 1, "1": 0, ...},
  "mismatchedPositive": [numbers], "mismatchedNegative": [numbers]}`);
   const label = (themes, groups, n) => byNumber(groups, n).map((g) => (Array.isArray(themes) ? themes : [])[Number(g)] || '');
+  const none = (groups, n) => byNumber(groups, n).flatMap((g, i) => (Number(g) === -1 ? [i] : []));
   return {
     positive: label(out.positiveThemes, out.positiveGroups, positive.length),
     negative: label(out.negativeThemes, out.negativeGroups, negative.length),
-    mismatchedPositive: out.mismatchedPositive || [],
-    mismatchedNegative: out.mismatchedNegative || []
+    mismatchedPositive: [...(out.mismatchedPositive || []).map(Number), ...none(out.positiveGroups, positive.length)],
+    mismatchedNegative: [...(out.mismatchedNegative || []).map(Number), ...none(out.negativeGroups, negative.length)]
   };
 }
 
@@ -153,8 +158,8 @@ ${identity.namesakes && identity.namesakes.length ? `Not to be confused with: ${
 ${identity.exclude && identity.exclude.length ? `Posts about these are unrelated: ${identity.exclude.join(', ')}.` : ''}
 Step 1. For each post decide:
 - relevant: true only if it is clearly about this exact ${company}, its products, something offered through it, or someone's experience with it (not a namesake, passing mention or everyday use of the word)
-- mood: "pos" when the writer praises or recommends ${company} itself, "neg" when they criticise it or report a problem with it, otherwise "neu"; questions, news, and sellers or partners promoting what they offer through ${company} are "neu"
-- quotable: false if the post calls a named person, or a named company or account other than ${company}, a scam, a fraud or dishonest, or shares someone's private life; otherwise true
+- mood: "pos" when the writer praises or recommends ${company} itself, "neg" when they criticise it or report a problem with it, otherwise "neu"; questions, news, ${company}'s own staff or ambassadors promoting it, and sellers or partners promoting what they offer through ${company} are "neu"
+- quotable: false if the post calls a named person, or a named company or account other than ${company}, a scam, a fraud or dishonest, or shares someone's private life, or if it promotes ${company} on behalf of its own team or ambassador program (such as "we rebuilt" or "become an ambassador"); otherwise true
 Step 2. Looking only at the relevant posts, choose up to 5 themes that cover the most of them. Each theme is 2-4 words, at most 28 characters, in sentence case,
 and names the specific subject people discuss: a named product or feature, an event, a problem, a price, or a comparison with a named competitor
 (like "Settlement delays", "Card limit increases", "Free tier limits", "Series B funding", "Ramp vs Brex pricing").
@@ -223,6 +228,7 @@ Write the company name exactly as given and use it instead of "the company". The
 when citing a rating, name the site or sites it comes from, for example "App Store and Google Play users rate smallcase 4.6 out of 5 across 145,850 ratings".
 Tone is "pos" for findings that are good for the company, "neg" for findings that are bad for it, and "neu" for the rest.
 Skip any finding based on fewer than 5 posts or reviews.
+When reviews.complaints is not empty, include one "neg" takeaway on the most common complaint, with its count and total, for example "Slow support is the most common complaint on Trustpilot, raised in 6 of the 14 complaints read".
 When hiring.complete is false, the open roles are the ones found on job sites, so say "at least". When it is true, they are all the roles on the company's own careers page.
 Name a team as having the most openings only when hiring.leadingTeam gives it; otherwise do not single out any team or role. Never call a team or role the fastest growing: the facts hold no growth figures for hiring.
 When citing social mood, give the largest group first, and call it largely or mostly positive or negative only when that group is more than half of the posts.

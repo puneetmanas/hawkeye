@@ -265,7 +265,7 @@ export async function runReadout(lk, emit = () => {}, saved = {}) {
       const keptSite = (x) => (x && verification.reviewSites.includes(x) ? x : null);
       return { trustpilot, apps: verification.apps, capterra: keptSite(capterra), g2: keptSite(g2) };
     },
-    social: async () => saved.social || collect.socialSearch(opts.terms, opts.exclude),
+    social: async () => saved.social || collect.socialSearch(opts.terms, opts.exclude, lk.page?.xHandle),
     trending: async () => saved.trending || collect.communitySearch(info.communities || [], info.communityTerms || []),
     news: async () => saved.news || collect.news(identity.searchName || opts.name, info.newsQuery, country)
   };
@@ -298,7 +298,7 @@ export async function runReadout(lk, emit = () => {}, saved = {}) {
   const tp = results.reviews?.trustpilot || null;
   const sources = reviewSources(results.reviews);
   const pool = { positive: mergeSide(sources, 'positive'), negative: mergeSide(sources, 'negative') };
-  const social = results.social || [];
+  const social = Object.assign((results.social || []).filter((p) => !collect.postedBy(p, lk.page?.xHandle)), { capped: results.social?.capped, xDown: results.social?.xDown });
   const communityPosts = (results.trending || []).slice().sort((a, b) => b.engagement - a.engagement);
   const newsItems = (results.news || []).slice(0, 16);
 
@@ -335,9 +335,41 @@ export function reviewSources(data) {
   return [...list, ...(data.capterra ? [data.capterra] : []), ...(data.apps || []), ...(data.g2 ? [data.g2] : [])].filter((x) => x.total || x.positive.length || x.negative.length);
 }
 
+const lowRating = (r) => Boolean(r.rating) && r.rating <= 3;
+
+const OPENS_HAPPY = /^\W*(?:honestly|so far|to be honest)?\W*(?:(?:there(?:['’]s| is| are| was)?|i have|i see)\s+)?(?:(?:absolutely|really|literally|almost)\s+)?(?:nothing\b(?! (?:major|big|serious|huge|significant|much))|none\b|n\/?a\b|nil\b|no (?:cons|complaints?|downsides?|dislikes?|issues?|problems?|negatives?)\b|i (?:haven['’]?t|have not|don['’]?t|do not|can['’]?t|cannot)\b[^.!?]{0,60}\b(?:any|anything|nothing|downsides?|dislikes?|cons|complaints?)\b)/i;
+
+const TURNS = /\b(but|though|although|however|except|only|wish|would|could|should|run|runs|ran|slow|expensive|cost|costs|credits?|tokens?|limits?|limited|missing|lacks?|oh|actually)\b/i;
+
+export function saysNoProblem(r) {
+  const text = String(r.text || '').trim();
+  return !lowRating(r) && OPENS_HAPPY.test(text) && text.length <= 110 && !TURNS.test(text);
+}
+
+const ENGLISH = /\b(the|and|is|it|to|for|with|of|was|this|that|are|my)\b/i;
+
+const SWEARS = /\b(?:fuck|shit|bitch|cunt|asshole|bastard)\w*/i;
+
+export const isRealComplaint = (r) => /-dislike/.test(String(r.id || '')) && ENGLISH.test(r.text || '') && !OPENS_HAPPY.test(r.text || '');
+
+export function reviewQuotes(kept, topThemes, side) {
+  const picks = topThemes.map((t) => reviewQuote(kept.filter((r) => r.theme === t.label), side)).filter(Boolean);
+  if (side !== 'negative') return picks;
+  const spare = kept.filter((r) => r.theme && lowRating(r) && !picks.includes(r) && !SWEARS.test(r.text || '')).sort((a, b) => a.rating - b.rating);
+  return picks.map((r) => (lowRating(r) ? r : spare.shift() || r));
+}
+
+export function reviewQuote(list, side) {
+  const pool = (side === 'negative' ? list.filter((r) => lowRating(r) || !OPENS_HAPPY.test(r.text || '')) : list).filter((r) => !SWEARS.test(r.text || ''));
+  const score = (r) => (side === 'negative' && lowRating(r) ? 4 : 0) + (ENGLISH.test(r.text || '') ? 2 : 0) + (r.text.length >= 30 && r.text.length <= 260 ? 1 : 0);
+  return pool.filter((r) => r.text).slice().sort((a, b) => score(b) - score(a) || (side === 'negative' ? (a.rating || 5) - (b.rating || 5) : 0))[0];
+}
+
 export function mergeSide(sources, key) {
   const per = sources.length > 1 ? 15 : 20;
-  return sources.flatMap((x) => x[key].filter((r) => `${r.title || ''} ${r.text || ''}`.trim().length >= 20).sort((a, b) => b.date - a.date).slice(0, per)).slice(0, 40);
+  const first = (r) => (key === 'negative' && lowRating(r) ? 1 : 0);
+  return sources.flatMap((x) => x[key].filter((r) => `${r.title || ''} ${r.text || ''}`.trim().length >= 20 && !(key === 'negative' && saysNoProblem(r)))
+    .sort((a, b) => first(b) - first(a) || b.date - a.date).slice(0, per)).slice(0, 40);
 }
 
 const listWords = (items) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
@@ -401,10 +433,12 @@ export function keepTakeaways(list, readout) {
   const thin = (readout.reviews?.sources || []).filter((x) => x.total < 5).map((x) => x.name.toLowerCase());
   const biggest = (text) => Math.max(0, ...(String(text).replace(/\d+\.\d+/g, ' ').replace(/out of 5\b/gi, ' ').match(/\d[\d,]*/g) || []).map((n) => Number(n.replace(/,/g, ''))));
   const name = readout.company.name;
+  const total = readout.reviews?.total;
+  const commas = (text) => (total > 999 ? text.replace(new RegExp(`\\b${total}\\b`, 'g'), numFmt.format(total)) : text);
   const ownName = (text) => (text.toLowerCase().startsWith(name.toLowerCase()) ? name + text.slice(name.length) : text);
   return list
     .filter((t) => t && t.text && biggest(t.text) >= 5 && !overstatesHiring(t.text, readout.hiring) && !overstatesMood(t.text, readout.conversations?.mood) && !thin.some((x) => String(t.text).toLowerCase().includes(x)))
-    .map((t) => ({ tone: TONE_RANK[t.tone] === undefined ? 'neu' : toneOf(t), text: ownName(sentence(t.text)) }))
+    .map((t) => ({ tone: TONE_RANK[t.tone] === undefined ? 'neu' : toneOf(t), text: commas(ownName(sentence(t.text))) }))
     .sort((x, y) => TONE_RANK[x.tone] - TONE_RANK[y.tone]);
 }
 
@@ -440,6 +474,14 @@ export function accusesOthers(text, ownNames) {
   const own = ownNames.map((n) => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '')).filter((n) => n.length > 2);
   return (String(text).match(/@\w+/g) || []).some((h) => !own.some((n) => h.toLowerCase().replace(/[^a-z0-9]/g, '').includes(n)));
 }
+
+export function speaksForCompany(text, name) {
+  const t = String(text || '');
+  const n = String(name || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\bwe(?:['’]ve| have| just)? (?:re)?(?:built|launched|shipped|released|made|added)\\b[^.!?\\n]{0,30}\\b${n}\\b|\\b(?:introducing|announcing|become an?|join|joined|joining) (?:the )?@?${n}\\b`, 'i').test(t);
+}
+
+const authorOf = (p) => (String(p.url || '').match(/^https:\/\/x\.com\/([^/]+)\/status/) || [])[1] || '';
 
 const quoteText = (s) => { const t = decodeEntities(String(s || '')).replace(/\s+/g, ' ').trim(); if (t.length <= 240) return t; const cut = t.slice(0, 240); return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 180))}…`; };
 
@@ -526,17 +568,17 @@ export function assemble(ctx) {
 
   let reviews = null;
   if (sources.length) {
-    const side = (list, themes, mismatched) => {
+    const side = (name, list, themes, mismatched) => {
       const bad = new Set(mismatched || []);
-      const kept = list.map((r, i) => ({ ...r, theme: sentence((themes || [])[i]) })).filter((_, i) => !bad.has(i));
+      const kept = list.map((r, i) => ({ ...r, theme: sentence((themes || [])[i]) })).filter((r, i) => !bad.has(i) || (name === 'negative' && isRealComplaint(r)));
       const counted = countBy(kept.map((r) => r.theme)).slice(0, 4);
-      const quotes = counted.slice(0, 2).map((t) => pickQuote(kept.filter((r) => r.theme === t.label), (r) => r.text)).filter(Boolean)
-        .map((r) => ({ text: quoteText(r.text), meta: `${r.rating ? `${r.rating} ${r.rating === 1 ? 'star' : 'stars'}, ` : ''}${r.source}, ${timeAgo(r.date, now).toLowerCase()}`, url: r.url || '' }));
+      const quotes = reviewQuotes(kept, counted.slice(0, 2), name)
+        .map((r) => ({ text: quoteText(r.text), meta: [r.rating && `${r.rating} ${r.rating === 1 ? 'star' : 'stars'}`, r.source, r.date && timeAgo(r.date, now).toLowerCase()].filter(Boolean).join(', '), url: r.url || '' }));
       const known = list.filter((r) => r.replied !== null && r.replied !== undefined);
       return { sample: kept.length, themes: counted, quotes, replied: known.filter((r) => r.replied).length, fetched: known.length };
     };
-    const pos = side(pool.positive, reviewAi?.positive, reviewAi?.mismatchedPositive);
-    const neg = side(pool.negative, reviewAi?.negative, reviewAi?.mismatchedNegative);
+    const pos = side('positive', pool.positive, reviewAi?.positive, reviewAi?.mismatchedPositive);
+    const neg = side('negative', pool.negative, reviewAi?.negative, reviewAi?.mismatchedNegative);
     const rated = sources.filter((x) => x.rating != null && x.total);
     const totalCount = rated.reduce((t, x) => t + x.total, 0);
     const average = totalCount ? rated.reduce((t, x) => t + Number(x.rating) * x.total, 0) / totalCount : null;
@@ -562,8 +604,9 @@ export function assemble(ctx) {
 
   const ownNames = [opts.name, lk.page?.xHandle];
   const own = { name: opts.name, host: lk.site.host, handle: lk.page?.xHandle || '', products: listFrom(info.products, 4) };
+  const promoters = new Set(social.filter((p) => speaksForCompany(p.text, opts.name)).map(authorOf).filter(Boolean));
   const rel = social.map((p, i) => ({ ...p, ...(labels[i] || {}) })).filter((p) => (p.relevant === true || p.relevant === 'true') && collect.namesCompany(p.text, own))
-    .map((p) => ({ ...p, quotable: p.quotable !== false && !accusesOthers(p.text, ownNames) }));
+    .map((p) => ({ ...p, quotable: p.quotable !== false && !speaksForCompany(p.text, opts.name) && !promoters.has(authorOf(p)) && !SWEARS.test(p.text) && !accusesOthers(p.text, ownNames) }));
   const platforms = (list) => (list?.xDown ? ['Reddit'] : ['Reddit', 'X']);
   let conversations = social.xDown && !social.length ? { relevant: 0, platforms: platforms(social), themes: [], where: [] } : null;
   if (social.length) {
@@ -583,7 +626,9 @@ export function assemble(ctx) {
       const tone = n.neu > n.pos && n.neu > n.neg ? 'neu' : n.pos >= n.neg ? 'pos' : 'neg';
       const fair = items.filter((p) => p.quotable);
       const pool = fair.filter((p) => p.mood === tone);
-      const q = pickQuote([pool, fair, items].find((list) => list.length), (p) => p.text);
+      const words = t.label.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3 && !opts.name.toLowerCase().includes(w));
+      const onTheme = (list) => list.filter((p) => words.some((w) => p.text.toLowerCase().includes(w)));
+      const q = pickQuote([onTheme(pool), pool, onTheme(fair), fair, items].find((list) => list.length), (p) => p.text);
       return { label: t.label, tone, count: t.count, share: `${Math.round((n[tone] / t.count) * 100)}% ${toneWord[tone]}`, quote: quoteText(q.text), where: `${q.platform}, ${timeAgo(q.date, now).toLowerCase()}`, url: q.url || '' };
     }).sort((a, b) => (a.tone === b.tone ? b.count - a.count : toneRank[a.tone] - toneRank[b.tone]));
     conversations = {
@@ -666,7 +711,7 @@ export function assemble(ctx) {
     coverage: [
       { section: 'Company and people', basis: `LinkedIn company page${posts.chosen.length ? `, and the latest posts of ${posts.chosen.length} leaders: the chief executive and founders, plus the senior people who post most recently` : ''}`, period: 'Last 90 days' },
       { section: 'Hiring', basis: complete ? `${numFmt.format(hiring?.total || 0)} roles listed on the company's careers page${hiring && hiring.analysed < hiring.total ? `, with teams, levels and cities from the ${hiring.analysed} newest` : ''}` : `${roles.length} roles found in job listings on LinkedIn and Wellfound`, period: complete ? 'Currently open' : 'Last 30 days' },
-      { section: 'Customer reviews', basis: reviews ? `${listWords(reviews.sources.map((x) => x.name))}: ratings from ${numFmt.format(reviews.total)} reviews, plus the newest positive and negative reviews from each` : 'No review profile was found on Trustpilot, the App Store or Google Play', period: 'Newest reviews' },
+      { section: 'Customer reviews', basis: reviews ? `${listWords(reviews.sources.map((x) => x.name))}: ratings from ${numFmt.format(reviews.total)} reviews, plus the newest praise and complaints${reviews.sources.length > 1 ? ' from each' : ''}` : 'No review profile was found on Trustpilot, the App Store or Google Play', period: 'Newest reviews' },
       { section: 'Social sentiment', basis: `${rel.length} relevant posts about the company on ${platforms(social).join(' and ')}, from ${social.length} found`, period: 'Last 30 days' },
       { section: 'Trending keywords', basis: `${communityPosts.length} trending posts${placeNames.length ? ` in ${placeNames.join(', ')}` : ''}${ctx.trending?.xDown ? '' : ' and top posts on X'} about the company's market`, period: 'Last 30 days' },
       { section: 'News', basis: 'Published news coverage of the company and its sector, linked to each original article', period: 'Last 30 days' }
@@ -674,13 +719,15 @@ export function assemble(ctx) {
   };
 }
 
+const share = (side, noun) => (side.sample >= 5 ? side.themes.slice(0, 3).map((t) => `${t.label}: ${t.count} of the ${side.sample} ${noun} read`) : []);
+
 export function factsFor(r) {
   return {
     company: r.company.name,
     industry: r.company.industry,
     employees: r.company.employees,
     hiring: r.hiring && { openRoles: r.hiring.total, newInLast30Days: r.hiring.newRoles, complete: r.hiring.complete, pace: r.hiring.pace, leadingTeam: r.hiring.leadingTeam, teams: r.hiring.leadingTeam ? r.hiring.functions.slice(0, 3) : undefined, spread: r.hiring.leadingTeam ? undefined : 'no team is clearly ahead' },
-    reviews: r.reviews && { rating: r.reviews.rating, total: r.reviews.total, bySource: r.reviews.sources.filter((x) => x.total >= 5).map((x) => `${x.name}: ${x.rating} from ${x.total}`), liked: r.reviews.positive.themes.slice(0, 3), disliked: r.reviews.negative.themes.slice(0, 3) },
+    reviews: r.reviews && { rating: r.reviews.rating, total: r.reviews.total, bySource: r.reviews.sources.filter((x) => x.total >= 5).map((x) => `${x.name}: ${x.rating} from ${x.total}`), praise: share(r.reviews.positive, 'positive reviews'), complaints: share(r.reviews.negative, 'complaints') },
     social: r.conversations && r.conversations.relevant >= 20 && { relevantPosts: r.conversations.relevant, mood: r.conversations.mood, themes: r.conversations.themes.map((t) => `${t.label} (${t.count}, ${t.share})`) },
     communityTalk: r.keywords && r.keywords.topics.map((t) => t.label),
     news: r.news.map((n) => `${n.type}: ${n.headline}`),

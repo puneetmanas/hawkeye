@@ -28,7 +28,7 @@ export function parseG2(markdown, slug) {
       if (!summary) continue;
     }
     const dates = (parts[i - 1].match(/\b(\d{1,2}\/\d{1,2}\/\d{4})\b/g) || []);
-    const date = new Date(dates[dates.length - 1] || Date.now());
+    const date = dates.length ? new Date(dates[dates.length - 1]) : null;
     const stars = Number((chunk.match(/\n\s*([0-5](?:\.5)?)\/5\s*\n/) || [])[1]) || null;
     const title = ((chunk.match(/"([^"\n]{4,160})"/) || [])[1] || '').trim();
     const base = { rating: stars, title, date, replied: null, url: `https://www.g2.com/products/${slug}/reviews/${slug}-review-${id}`, source: 'G2' };
@@ -37,7 +37,7 @@ export function parseG2(markdown, slug) {
       if ((stars && stars <= 3) || CONCERN.test(summary)) dislike = summary;
     }
     if (like) positive.push({ ...base, id: `${id}-like`, text: like });
-    if (dislike) negative.push({ ...base, rating: null, id: `${id}-dislike`, text: dislike });
+    if (dislike) negative.push({ ...base, id: `${id}-${summary ? 'mixed' : 'dislike'}`, text: dislike });
   }
   return { rating, total, positive, negative };
 }
